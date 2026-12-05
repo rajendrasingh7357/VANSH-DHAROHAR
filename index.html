@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>वंश धरोहर | अपने पुरखों का इतिहास</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fff8ed;
+  color: #402719;
+}
+header {
+  background: #713c20;
+  color: white;
+  padding: 22px 12px;
+  text-align: center;
+}
+header h1 { margin: 0; font-size: 28px; }
+header p { margin-bottom: 0; }
+main {
+  max-width: 600px;
+  margin: 25px auto;
+  padding: 18px;
+}
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px #ddd;
+  margin-bottom: 20px;
+}
+h2 { color: #713c20; }
+input, select, button {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+button {
+  background: #713c20;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+.person {
+  background: #fff0d9;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌳 वंश धरोहर</h1>
+<p>अपने पुरखों का इतिहास स्थायी रूप से सुरक्षित करें</p>
+</header>
+
+<main>
+<div class="card">
+<h2>हमारा उद्देश्य</h2>
+<p>अपने परिवार, पूर्वजों और आने वाली पीढ़ियों का इतिहास सुरक्षित रखें। अपनी वंशावली को डिजिटल रूप में संजोएँ।</p>
+</div>
+
+<div class="card">
+<h2>परिवार का विवरण</h2>
+<input id="area" placeholder="गाँव / क्षेत्र का नाम">
+<input id="family" placeholder="परिवार का नाम">
+<input id="name" placeholder="व्यक्ति का पूरा नाम">
+<input id="father" placeholder="पिता का नाम">
+<input id="mother" placeholder="माता का नाम">
+<select id="religion">
+<option value="">धर्म चुनें</option>
+<option>हिंदू</option>
+<option>मुस्लिम</option>
+<option>सिख</option>
+<option>जैन</option>
+<option>ईसाई</option>
+<option>अन्य</option>
+</select>
+<input id="kul" placeholder="कुलदेवी / कुलदेवता / आराध्य (वैकल्पिक)">
+<button onclick="addPerson()">नाम जोड़ें</button>
+</div>
+
+<div class="card">
+<h2>परिवार के सदस्य</h2>
+<div id="records">अभी कोई सदस्य नहीं जोड़ा गया है।</div>
+</div>
+</main>
+
+<footer>
+वंश धरोहर | परिवार की विरासत, पीढ़ियों के लिए
+</footer>
+
+<script>
+function addPerson() {
+  let name = document.getElementById("name").value;
+  let father = document.getElementById("father").value;
+  let mother = document.getElementById("mother").value;
+  let area = document.getElementById("area").value;
+  let family = document.getElementById("family").value;
+  let religion = document.getElementById("religion").value;
+  let kul = document.getElementById("kul").value;
+
+  if (!name) {
+    alert("कृपया व्यक्ति का नाम भरें।");
+    return;
+  }
+
+  let div = document.createElement("div");
+  div.className = "person";
+  div.textContent = "नाम: " + name +
+    " | पिता: " + father +
+    " | माता: " + mother +
+    " | गाँव: " + area +
+    " | परिवार: " + family +
+    " | धर्म: " + religion +
+    " | आराध्य: " + kul;
+
+  let records = document.getElementById("records");
+  if (records.textContent.includes("अभी कोई सदस्य")) {
+    records.textContent = "";
+  }
+  records.appendChild(div);
+
+  document.getElementById("name").value = "";
+  document.getElementById("father").value = "";
+  document.getElementById("mother").value = "";
+}
+</script>
+
+</body>
+</html>
