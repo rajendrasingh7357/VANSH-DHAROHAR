@@ -140,6 +140,25 @@ function addPerson() {
   document.getElementById("mother").value = "";
 }
 </script>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
 
+  // Your web app's Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyAUiueaPi4ca1eh6W8v2EXdpM8lGTVhrfA",
+    authDomain: "vansh-dharohar-ac6a8.firebaseapp.com",
+    databaseURL: "https://vansh-dharohar-ac6a8-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "vansh-dharohar-ac6a8",
+    storageBucket: "vansh-dharohar-ac6a8.firebasestorage.app",
+    messagingSenderId: "777911608543",
+    appId: "1:777911608543:web:b19b90ab010d5bc2bfb56a"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+</script>
 </body>
 </html>
