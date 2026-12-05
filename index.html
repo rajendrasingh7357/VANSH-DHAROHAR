@@ -145,7 +145,7 @@ function addPerson() {
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
   // TODO: Add SDKs for Firebase products that you want to use
   // https://firebase.google.com/docs/web/setup#available-libraries
-
+import { getDatabase } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
   // Your web app's Firebase configuration
   const firebaseConfig = {
     apiKey: "AIzaSyAUiueaPi4ca1eh6W8v2EXdpM8lGTVhrfA",
@@ -159,6 +159,7 @@ function addPerson() {
 
   // Initialize Firebase
   const app = initializeApp(firebaseConfig);
+  const database = getDatabase(app);
 </script>
 </body>
 </html>
