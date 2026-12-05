@@ -105,7 +105,7 @@ footer {
 </footer>
 
 <script>
-function addPerson() {
+async function addPerson() {
   let name = document.getElementById("name").value;
   let father = document.getElementById("father").value;
   let mother = document.getElementById("mother").value;
@@ -118,7 +118,16 @@ function addPerson() {
     alert("कृपया व्यक्ति का नाम भरें।");
     return;
   }
-
+const newPersonRef = push(ref(database, "families"));
+await set(newPersonRef, {
+  name: name,
+  father: father,
+  mother: mother,
+  area: area,
+  family: family,
+  religion: religion,
+  kul: kul
+});
   let div = document.createElement("div");
   div.className = "person";
   div.textContent = "नाम: " + name +
@@ -146,6 +155,7 @@ function addPerson() {
   // TODO: Add SDKs for Firebase products that you want to use
   // https://firebase.google.com/docs/web/setup#available-libraries
 import { getDatabase } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+  import { ref, push, set } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
   // Your web app's Firebase configuration
   const firebaseConfig = {
     apiKey: "AIzaSyAUiueaPi4ca1eh6W8v2EXdpM8lGTVhrfA",
