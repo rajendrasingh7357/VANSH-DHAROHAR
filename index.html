@@ -4,15 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#713c20">
-<title>वंश धरोहर – सुधारा हुआ संस्करण</title>
+<title>वंश धरोहर – अपने पुरखों का इतिहास स्थायी रूप से सुरक्षित करें</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#fff8ed;color:#402719}
-header{background:#713c20;color:#fff;padding:22px 16px;text-align:center}
-header h1{margin:0 0 7px;font-size:27px}header p{margin:0;font-size:14px}
-main{max-width:900px;margin:18px auto;padding:0 12px 40px}
+header{background:linear-gradient(135deg,#3f2819,#76502d 55%,#345c35);color:#fff;padding:22px 16px;text-align:center;box-shadow:0 4px 18px #35211130}
+header h1{margin:0 0 7px;font-size:27px;letter-spacing:.4px;text-shadow:0 2px 5px #24160f66}
+header p{margin:0;font-size:14px}
+main{max-width:940px;margin:18px auto;padding:0 12px 48px}
 .card{background:#fff;border:1px solid #ead8c6;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 2px 8px #5b35110d}
-h2{font-size:19px;margin:0 0 14px;color:#713c20}h3{font-size:16px;margin:16px 0 8px}
+h2{font-size:19px;margin:0 0 14px;color:#713c20}
+h3{font-size:16px;margin:16px 0 8px;color:#5c321b}
 label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}
 input,select,textarea{width:100%;padding:12px;border:1px solid #d9c5b1;border-radius:9px;background:#fff;font-size:16px;color:#402719}
 textarea{min-height:82px;resize:vertical}
@@ -20,188 +22,339 @@ small,.hint{display:block;color:#806c5a;font-size:12px;margin-top:4px;font-weigh
 button{border:0;border-radius:9px;padding:12px 16px;font-size:15px;font-weight:700;cursor:pointer}
 button:disabled{opacity:.6;cursor:not-allowed}
 .primary{background:#713c20;color:#fff;width:100%;margin-top:16px}
-.secondary{background:#f1e4d6;color:#713c20}.danger{background:#fbe5df;color:#8a2417}
+.secondary{background:#f1e4d6;color:#713c20}
+.danger{background:#fbe5df;color:#8a2417}
+.badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:700;margin:2px 4px 2px 0;background:#f3e6d6;color:#683c20}
+.badge.ok{background:#e3f3e4;color:#235c2a}
+.badge.warn{background:#fff1d6;color:#805112}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}
-.status{padding:10px;border-radius:8px;background:#f7efe6;margin:10px 0;font-size:14px;white-space:pre-wrap}
-.hidden{display:none!important}.person{border:1px solid #ead8c6;border-radius:10px;padding:12px;margin:10px 0}
-.person strong{font-size:17px}.person p{margin:5px 0;font-size:14px;line-height:1.5}
-.photo-preview{max-width:150px;max-height:150px;display:block;margin-top:8px;border-radius:10px;object-fit:cover}
+.row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions button{flex:1;min-width:140px}
+.status{padding:10px;border-radius:8px;background:#f7efe6;margin:10px 0;font-size:14px;white-space:pre-wrap;line-height:1.5}
+.hidden{display:none!important}
+.person{border:1px solid #ead8c6;border-radius:10px;padding:12px;margin:10px 0}
+.person strong{font-size:17px}
+.person p{margin:5px 0;font-size:14px;line-height:1.5}
+.photo-preview{max-width:150px;max-height:150px;display:block;margin-top:8px;border-radius:10px;object-fit:cover;border:1px solid #d9c5b1}
 .photo-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .notice{font-size:13px;color:#6c5948;line-height:1.5}
-.tree{margin:10px 0 4px;padding:10px;border-left:3px solid #b88a65;background:#fff9f2;border-radius:7px}
-.tree-branch{margin:8px 0 8px 12px;padding:8px;border-left:2px solid #d8b99d}
-/* प्राकृतिक पीपल-पत्ता: नुकीला सिरा, हरी परतें और स्पष्ट नसें */
-.tree-person{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;position:relative;isolation:isolate;width:clamp(142px,42vw,184px);min-height:112px;padding:23px 24px 27px;margin:12px 7px;color:#164a27;font-weight:700;font-size:14px;text-align:center;line-height:1.25;border:0;background:radial-gradient(ellipse at 35% 25%,#f2ffcf 0%,#c9ed9c 35%,#83c66d 72%,#4d9a50 100%);clip-path:polygon(50% 0%,55% 10%,65% 16%,77% 23%,88% 34%,94% 47%,91% 60%,82% 70%,70% 78%,58% 86%,51% 100%,44% 87%,30% 81%,18% 73%,8% 62%,4% 49%,10% 36%,22% 25%,36% 15%);filter:drop-shadow(0 4px 5px #24552b55);text-shadow:0 1px 0 #f4ffd9;}
-.tree-person:before{content:"";position:absolute;z-index:-1;left:50%;top:13%;height:76%;width:2px;background:linear-gradient(#5a9b4c,#327b3d);transform:rotate(1deg);opacity:.8;}
-.tree-person:after{content:"";position:absolute;z-index:-1;inset:18% 18% 23%;background:repeating-linear-gradient(160deg,transparent 0 13px,#438b49 14px 15px,transparent 16px 25px);opacity:.28;clip-path:polygon(50% 0,100% 30%,80% 80%,50% 100%,20% 80%,0 30%);pointer-events:none}
-.tree-person[data-gender="पुरुष"]{outline:2px solid #3979b8;outline-offset:-7px}
-.tree-person[data-gender="महिला"]{outline:2px solid #c45d82;outline-offset:-7px}
-.tree-person .leaf-number{position:absolute;bottom:16px;right:29%;font-size:10px;font-weight:700;color:#285b31;background:#f4ffd9bb;border-radius:20px;padding:2px 6px}
-.tree{margin:10px 0 4px;padding:14px 10px;border-left:3px solid #b88a65;background:#fff9f2;border-radius:7px}
-.tree-branch{margin:12px 0 12px 12px;padding:8px;border-left:2px solid #d8b99d}
-.tree-stage{padding:12px;text-align:center;background:linear-gradient(#f4fbef,#fff9f0);border:1px solid #d6e7c8;border-radius:14px;overflow:auto}
-.tree-stage .tree-branch{border-left:0;margin:8px 0;padding:10px;border-top:2px solid #b6d49d}
-.tree-stage .tree-person{cursor:pointer}
+.editing-note{background:#fff4cf;color:#765018;padding:10px;border-radius:8px;margin:10px 0}
 .religion-bg{position:relative;isolation:isolate;border-radius:12px;overflow:hidden}
 .religion-bg:before{content:attr(data-symbol);position:absolute;inset:0;z-index:-1;display:flex;align-items:center;justify-content:center;font-size:clamp(75px,18vw,150px);font-weight:700;color:#967e4d;opacity:.09;pointer-events:none;white-space:pre-wrap;text-align:center}
-.editing-note{background:#fff4cf;color:#765018;padding:10px;border-radius:8px;margin:10px 0}
-@media(max-width:560px){.row,.photo-row{grid-template-columns:1fr}header h1{font-size:24px}}
-
-/* वंश-वृक्ष का नया प्राकृतिक रूप */
-header{background:linear-gradient(135deg,#3f2819,#76502d 55%,#345c35);box-shadow:0 4px 18px #35211130}
-header h1{letter-spacing:.4px;text-shadow:0 2px 5px #24160f66}
-.tree-stage{position:relative;overflow:auto;background:radial-gradient(ellipse at 50% 10%,#f4ffe8,#e6f1d9 52%,#f7eddb);border:1px solid #c4d5b0;min-height:240px;padding:22px 12px}
-.tree-stage:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:12px;transform:translateX(-50%);background:linear-gradient(90deg,#694326,#a8794b 45%,#58351f);border-radius:20px;opacity:.16;pointer-events:none}
-.tree-generation{position:relative;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 4px;border-bottom:1px dashed #b8c99f}
-.tree-generation:last-child{border-bottom:0}
-.tree-generation-label{width:100%;font-size:12px;color:#6d7556;font-weight:700;text-align:center;letter-spacing:.3px}
-.tree-person{width:clamp(145px,40vw,190px);min-height:118px;margin:5px 2px;padding:24px 24px 28px;display:inline-flex;flex-direction:column;gap:3px;border:0;clip-path:polygon(50% 0%,56% 9%,67% 16%,80% 25%,91% 38%,95% 51%,89% 64%,78% 75%,64% 84%,52% 100%,40% 87%,26% 80%,14% 69%,6% 56%,7% 43%,17% 30%,31% 20%,43% 11%);background:radial-gradient(ellipse at 35% 25%,#f7ffd9,#c9e99b 42%,#80bd68 78%,#4b9149);box-shadow:0 5px 12px #294b2b44;color:#194628;text-shadow:0 1px #f4ffdf;cursor:pointer;position:relative;}
-.tree-person:before{content:"";position:absolute;left:50%;top:14%;height:72%;width:2px;background:#4b8b45;opacity:.55;pointer-events:none}
-.tree-person[data-gender="पुरुष"]{outline:3px solid #4b82bd;outline-offset:-8px}
-.tree-person[data-gender="महिला"]{outline:3px solid #c76b91;outline-offset:-8px}
-.tree-person .leaf-religion{font-size:17px;line-height:1.1;color:#74531d;text-shadow:0 1px 2px #fff9;z-index:1}
-.tree-person .leaf-name{font-size:14px;font-weight:800;z-index:1;overflow-wrap:anywhere}
-.tree-person .leaf-meta{font-size:10px;font-weight:700;opacity:.85;z-index:1}
-.add-leaf{background:radial-gradient(ellipse at 35% 25%,#f5f5cfaa,#b9c99c99 60%,#8aab7c88);color:#526344;border:1px dashed #78956b;font-weight:700;cursor:pointer}
-.add-leaf .leaf-plus{font-size:25px;line-height:1;color:#416b3d}
-.tree-person:focus-visible{outline:3px solid #d18a32;outline-offset:3px}
+/* स्वीकृत सूखा पीपल-वृक्ष: प्राकृतिक भूरा तना, जड़ें और कागज़ी पत्ती कार्ड (अपरिवर्तित आधार डिज़ाइन) */
+.tree-card{background:linear-gradient(145deg,#fffaf0,#f3e7d2);border:1px solid #d8c2a3;border-radius:16px;padding:14px;margin:14px 0;box-shadow:0 5px 16px #42532b12}
 .tree-toolbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0 14px}
-.tree-toolbar button{background:#e5efd9;color:#345b31}
-.tree-card{background:linear-gradient(145deg,#fffdf5,#f4f8ec);border:1px solid #d6dfc9;border-radius:16px;padding:14px;margin:14px 0;box-shadow:0 5px 16px #42532b12}
-.religion-preview-symbol{font-size:28px;display:inline-block;margin-right:8px;color:#80602b;vertical-align:middle}
-/* धुंधला पीपल-पत्ता: अगली/पिछली पीढ़ी जोड़ने का स्पष्ट स्थान */
-.tree-person.blurred-leaf{background:radial-gradient(ellipse at 35% 25%,#fbffe9cc,#dcebc4b8 48%,#b7d0a6a8 100%);border:1px dashed #78966d;opacity:.78;filter:saturate(.72);box-shadow:0 3px 9px #47633a22;color:#536b4c}
-.tree-person.blurred-leaf:after{content:"";position:absolute;inset:5px;border-radius:48%;background:#ffffff30;backdrop-filter:blur(1.2px);pointer-events:none}
-.tree-person.blurred-leaf .leaf-plus{font-size:25px;color:#557b4e;z-index:1}
-.tree-generation{width:100%}
-.tree-branch{position:relative;border-left:0;border-top:2px solid #b6c99f;margin:12px 0;padding:12px 4px 4px}
-.tree-branch-title{font-size:12px;color:#6b7657;font-weight:700;margin:0 0 6px}
-.tree-children-row{display:flex;justify-content:center;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.tree-toolbar button{background:#ead9bf;color:#68472a}
+.tree-viewport{overflow:auto;border-radius:18px;border:1px solid #d6bea0;background:#f8f0df;position:relative}
+.tree-zoom-inner{transform-origin:top center;transition:transform .15s ease}
+.tree-stage{position:relative;isolation:isolate;overflow:visible;background:linear-gradient(180deg,#f8f0df 0%,#f5ead7 68%,#e9d5b8 100%);min-height:360px;padding:26px 12px 62px;text-align:center}
+.tree-stage:before{content:"";position:absolute;z-index:-2;left:50%;top:0;bottom:0;width:18px;transform:translateX(-50%);border-radius:50% 50% 12% 12%;background:linear-gradient(90deg,#59371f 0%,#8b6038 28%,#b08353 52%,#79502e 76%,#4c2f1d 100%);opacity:.8;box-shadow:inset 2px 0 3px #e4c59a66,inset -3px 0 4px #3b241b66}
+.tree-stage:after{content:"";position:absolute;z-index:-2;left:50%;bottom:2px;width:min(78%,520px);height:76px;transform:translateX(-50%);background:linear-gradient(166deg,transparent 0 43%,#805633 44% 47%,transparent 48%),linear-gradient(194deg,transparent 0 43%,#805633 44% 47%,transparent 48%),linear-gradient(180deg,transparent 0 43%,#805633 44% 48%,transparent 49%),linear-gradient(158deg,transparent 0 55%,#a77b4e 56% 59%,transparent 60%),linear-gradient(202deg,transparent 0 55%,#a77b4e 56% 59%,transparent 60%);opacity:.85;pointer-events:none}
+.tree-generation{position:relative;z-index:1;width:100%;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;padding:14px 4px 22px;border:0}
+.tree-generation:after{content:"";position:absolute;bottom:5px;left:50%;width:2px;height:22px;background:#79502e;opacity:.8}
+.tree-generation-label{width:100%;font-size:12px;color:#755337;text-shadow:0 1px #fff8e9;font-weight:700;text-align:center;letter-spacing:.3px}
+.tree-branch{position:relative;z-index:1;border:0;border-top:2px solid #8b633e;margin:8px 0 14px;padding:16px 4px 4px;background:transparent}
+.tree-branch:before{content:"";position:absolute;left:50%;top:-14px;height:14px;border-left:2px solid #8b633e}
+.tree-branch-title{font-size:12px;font-weight:700;color:#765336;background:#f8efdfcc;display:table;margin:0 auto 8px;padding:3px 9px;border-radius:12px}
+.tree-child-branch{position:relative;border-left:2px solid #9b7148;margin:0 5px;padding:0 5px}
+.tree-person{position:relative;z-index:2;width:clamp(142px,40vw,184px);min-height:112px;margin:8px 5px;padding:22px 23px 25px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#50351f;background:radial-gradient(ellipse at 38% 28%,#fffdf4 0%,#f2e5c9 58%,#d8bd91 100%);border:0;clip-path:polygon(50% 0%,56% 8%,68% 16%,81% 26%,92% 39%,96% 51%,89% 64%,77% 76%,64% 85%,52% 100%,40% 88%,26% 80%,13% 69%,5% 56%,7% 43%,18% 29%,32% 19%,44% 10%);box-shadow:0 4px 9px #563b2450;text-shadow:none;filter:drop-shadow(0 3px 3px #60452b55);cursor:pointer;text-align:center;line-height:1.25}
+.tree-person:before{content:"";position:absolute;left:50%;top:13%;height:76%;width:1.5px;background:linear-gradient(#9c754a,#b18b5d 50%,#795332);opacity:.72;pointer-events:none}
+.tree-person:after{content:"";position:absolute;inset:20% 18% 23%;background:repeating-linear-gradient(160deg,transparent 0 12px,#a9875d 13px 14px,transparent 15px 24px);opacity:.24;clip-path:polygon(50% 0,100% 30%,80% 80%,50% 100%,20% 80%,0 30%);pointer-events:none}
+.tree-person[data-gender="पुरुष"]{outline:2px solid #52799b;outline-offset:-8px}
+.tree-person[data-gender="महिला"]{outline:2px solid #a86678;outline-offset:-8px}
+.tree-person:focus-visible{outline:3px solid #d18a32;outline-offset:3px}
+.tree-person .leaf-religion{font-size:17px;color:#74502b;z-index:3}
+.tree-person .leaf-name{font-size:14px;font-weight:800;color:#49301e;z-index:3;overflow-wrap:anywhere}
+.tree-person .leaf-meta,.tree-person .leaf-number{font-size:10px;color:#725337;z-index:3}
+.tree-person .leaf-number{position:absolute;bottom:13px;right:27%;background:#fff8e8bb;border-radius:20px;padding:2px 6px}
+.tree-person .leaf-avatar{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1.5px solid #8b633e;z-index:3}
+.tree-person.unpaid-lock{opacity:.72;filter:grayscale(.35) drop-shadow(0 2px 2px #60452b44)}
+.tree-person.add-leaf,.tree-person.blurred-leaf{background:radial-gradient(ellipse at 35% 25%,#fffdf1cc,#e8d9bdbb 55%,#c8b18eaa 100%);color:#6f573d;border:1px dashed #a88b67;filter:drop-shadow(0 2px 2px #60452b33)}
+.tree-person.add-leaf .leaf-plus,.tree-person.blurred-leaf .leaf-plus{color:#8b6947;font-size:24px;z-index:3}
 
-@media(max-width:560px){.tree-generation{gap:5px}.tree-person{width:145px;min-height:108px;margin:4px 0;padding-left:21px;padding-right:21px}.tree-stage{padding:14px 5px}}
-  </style>
+@media(max-width:640px){
+  .row,.row-3,.photo-row{grid-template-columns:1fr}
+  header h1{font-size:24px}
+  .tree-stage{padding:18px 4px 54px}
+  .tree-person{width:142px;min-height:104px;margin:5px 1px;padding-left:19px;padding-right:19px}
+  .tree-generation{gap:3px}
+}
+</style>
 </head>
 <body>
-<header><h1>वंश धरोहर</h1><p>अपने पुरखों का इतिहास स्थायी रूप से सुरक्षित करें</p></header>
+<header>
+  <h1>वंश धरोहर</h1>
+  <p>अपने पुरखों का इतिहास स्थायी रूप से सुरक्षित करें</p>
+</header>
+
 <main>
+<!-- 1. खाता और सुरक्षा -->
 <section class="card" id="loginPanel">
-<h2>खाता</h2>
-<div id="loginStatus" class="status">कृपया Google खाते से लॉगिन करें।</div>
-<div class="actions">
-<button id="loginBtn" class="secondary" type="button">Google से लॉगिन</button>
-<button id="logoutBtn" class="secondary hidden" type="button">लॉगआउट</button>
-</div>
-<p class="notice">अभी रिकॉर्ड केवल उसी लॉगिन खाते में दिखाई देते हैं जिससे वे जोड़े गए हैं। दूसरे परिवारों/खातों के साथ साझा वंश-वृक्ष अभी चालू नहीं है। OTP, फिंगरप्रिंट और वास्तविक ऑनलाइन भुगतान अभी सक्रिय नहीं हैं।</p>
+  <h2>खाता और सुरक्षा</h2>
+  <div id="loginStatus" class="status">कृपया Google खाते से लॉगिन करें।</div>
+  <div class="actions">
+    <button id="loginBtn" class="secondary" type="button">Google से लॉगिन</button>
+    <button id="biometricBtn" class="secondary hidden" type="button">डिवाइस बायोमेट्रिक लॉक जाँचें</button>
+    <button id="toggleAdminBtn" class="secondary hidden" type="button">एडमिन / नियंत्रण पैनल</button>
+    <button id="logoutBtn" class="secondary hidden" type="button">लॉगआउट</button>
+  </div>
+  <p class="notice">बायोमेट्रिक केवल आपके मोबाइल डिवाइस की स्थानीय सुरक्षा के लिए है; सर्वर पर कोई फिंगरप्रिंट डेटा नहीं रखा जाता। मोबाइल OTP और पेमेंट गेटवे वास्तविक सर्वर कॉन्फ़िगरेशन के बाद ही सक्रिय माने जाएँगे।</p>
 </section>
 
-<section class="card hidden" id="personEntryPanel">
-<h2>परिवार और व्यक्ति का विवरण</h2>
-<div id="editingNote" class="editing-note hidden">आप रिकॉर्ड में सुधार कर रहे हैं। सेव करने पर यही रिकॉर्ड अपडेट होगा। <button type="button" id="cancelEdit" class="secondary">सुधार रद्द करें</button></div>
-
-<section class="card" id="securityPaymentPanel">
-<h2>मोबाइल OTP और भुगतान सुरक्षा (सेटअप चरण)</h2>
-<p class="notice">इस संस्करण में योगदान राशि और योगदानकर्ता का रिकॉर्ड रखा जाता है। असली OTP भेजना और ऑनलाइन भुगतान स्वीकार करना अभी Firebase Phone Authentication तथा पेमेंट गेटवे के कॉन्फ़िगरेशन के बाद ही चालू होगा।</p>
-<div class="grid">
-<div>
-<label for="securityPhone">मोबाइल नंबर</label>
-<input id="securityPhone" type="tel" inputmode="numeric" placeholder="10 अंकों का मोबाइल नंबर" maxlength="10">
-<button type="button" class="secondary" id="otpSetupInfo">OTP लॉगिन सेटअप जानकारी</button>
-<div class="status" id="otpStatus">OTP भेजने की सुविधा अभी सर्वर/ Firebase सेटअप से जोड़नी बाकी है। यह बटन नकली OTP नहीं भेजेगा।</div>
-</div>
-<div>
-<label>भुगतान सुरक्षा</label>
-<div class="status religion-bg" data-symbol="₹ ✓">अभी राशि केवल रिकॉर्ड में दर्ज होगी। भुगतान की वास्तविक पुष्टि पेमेंट गेटवे के सर्वर से मिलने पर ही सफल मानी जाएगी।</div>
-<p><strong>सुरक्षा नियम:</strong> भुगतान का स्क्रीनशॉट या स्वयं लिखी राशि भुगतान सफल होने का प्रमाण नहीं है।</p>
-</div>
-</div>
-</section>
-<form id="personForm">
-<div class="row">
-<div><label for="area">क्षेत्र / गाँव</label><input id="area" placeholder="उदाहरण: छांयण, पोकरण" required></div>
-<div><label for="family">परिवार का नाम</label><input id="family" placeholder="उदाहरण: चौधरी परिवार" required></div>
-</div>
-<label for="name">व्यक्ति का पूरा नाम</label><input id="name" placeholder="उदाहरण: मोहन सिंह" required>
-<div class="photo-row">
-<div>
-<label for="personPhoto">व्यक्ति की फोटो (वैकल्पिक)</label><input id="personPhoto" type="file" accept="image/jpeg,image/png,image/webp">
-<small>गैलरी या कैमरे से फोटो चुनें। अधिकतम 10 MB मूल फोटो; अपलोड से पहले छोटा किया जाएगा।</small>
-<img id="personPreview" class="photo-preview hidden" alt="व्यक्ति की फोटो का पूर्वावलोकन">
-<button type="button" class="secondary hidden" id="clearPersonPhoto">चुनी हुई फोटो हटाएँ</button>
-</div>
-<div>
-<label for="familyPhoto">परिवार की सामूहिक फोटो (वैकल्पिक)</label><input id="familyPhoto" type="file" accept="image/jpeg,image/png,image/webp">
-<small>परिवार की एक सामूहिक फोटो चुनें।</small>
-<img id="familyPreview" class="photo-preview hidden" alt="परिवार की फोटो का पूर्वावलोकन">
-<button type="button" class="secondary hidden" id="clearFamilyPhoto">चुनी हुई फोटो हटाएँ</button>
-</div>
-</div>
-<div class="row">
-<div><label for="father">पिता का नाम</label><input id="father" placeholder="उदाहरण: श्री राम सिंह"></div>
-<div><label for="mother">माता का नाम</label><input id="mother" placeholder="उदाहरण: श्रीमती कमला देवी"></div>
-</div>
-<div class="row">
-<div><label for="gender">लिंग</label><select id="gender"><option value="">चुनें</option><option>पुरुष</option><option>महिला</option><option>अन्य / बताना नहीं चाहते</option></select></div>
-<div><label for="familySystem">परिवार व्यवस्था</label><select id="familySystem"><option value="पितृसत्तात्मक">पितृसत्तात्मक</option><option value="मातृसत्तात्मक">मातृसत्तात्मक</option></select></div>
-</div>
-<label for="primaryParentId" id="primaryParentLabel">मुख्य वंश-रेखा के पूर्वज पिता</label>
-<select id="primaryParentId"><option value="">सूची से चुनें (यदि पहले से दर्ज हैं)</option></select>
-<small id="primaryParentHint">पितृसत्तात्मक में पिता और मातृसत्तात्मक में माता मुख्य वंश-रेखा होंगे।</small>
-<label for="otherParentId">दूसरे अभिभावक / जीवनसाथी का रिकॉर्ड</label>
-<select id="otherParentId"><option value="">सूची से चुनें (वैकल्पिक)</option></select>
-<small>बच्चे का रिकॉर्ड जोड़ते समय दोनों अभिभावकों के रिकॉर्ड चुनें। एक व्यक्ति के अलग-अलग जीवनसाथियों से हुई संतान के लिए हर बार संबंधित दूसरे अभिभावक को चुनें। इससे संतान की शाखाएँ अलग दिखाई जाएँगी।</small>
-<div class="row">
-<div><label for="sons">पुत्रों के नाम (जानकारी हेतु)</label><textarea id="sons" placeholder="1. उदाहरण: सुरेश&#10;2. उदाहरण: रमेश"></textarea></div>
-<div><label for="daughters">पुत्रियों के नाम (जानकारी हेतु)</label><textarea id="daughters" placeholder="1. उदाहरण: सीता&#10;2. उदाहरण: गीता"></textarea></div>
-</div>
-<label for="spouses">जीवनसाथी के नाम (जानकारी हेतु)</label><textarea id="spouses" placeholder="एक से अधिक जीवनसाथी हों तो हर नाम अलग पंक्ति में लिखें।"></textarea>
-<small>अलग-अलग जीवनसाथियों की संतान शाखाएँ दिखाने के लिए हर जीवनसाथी का अलग व्यक्ति-रिकॉर्ड जोड़ें। फिर हर बच्चे के रिकॉर्ड में मुख्य अभिभावक और उसी विवाह/जोड़ी के दूसरे अभिभावक को चुनें।</small>
-<label for="marriagePlace">विवाह का स्थान</label><input id="marriagePlace" placeholder="उदाहरण: गाँव / शहर का नाम">
-<label for="religion">धर्म</label>
-<select id="religion"><option value="">चुनें</option><option>हिन्दू</option><option>मुस्लिम</option><option>सिख</option><option>जैन</option><option>ईसाई</option><option>बौद्ध</option><option>अन्य</option><option>बताना नहीं चाहते</option></select>
-<label for="tradition" id="traditionLabel">धार्मिक परंपरा / आराध्य</label><input id="tradition" placeholder="अपनी परंपरा का नाम">
-<div id="lineageRolePanel" class="card">
-<h3>वंश में व्यक्ति की भूमिका</h3>
-<div class="row">
-<div><label for="isSuccessor">क्या यह व्यक्ति वंश उत्तराधिकारी है?</label><select id="isSuccessor"><option value="नहीं">नहीं / अन्य शाखा</option><option value="हाँ">हाँ / मुख्य उत्तराधिकारी</option></select><small>उत्तराधिकारी का दर्जा परिवार की पुष्टि के बाद ही मान्य होगा।</small></div>
-<div><label for="lineageBranch">वंश शाखा</label><select id="lineageBranch"><option value="मुख्य शाखा">मुख्य वंश शाखा</option><option value="अन्य शाखा">अन्य / पार्श्व शाखा</option></select></div>
-<div><label for="successorApproval">उत्तराधिकारी की पारिवारिक पुष्टि</label><select id="successorApproval"><option value="लंबित">अभी पुष्टि लंबित</option><option value="पुष्ट">परिवार से पुष्टि हो गई</option><option value="अस्वीकृत">परिवार ने पुष्टि नहीं की</option></select><small>पुष्टि केवल परिवार की सहमति के बाद चुनें। ऐप स्वयं उत्तराधिकारी प्रमाणित नहीं करता।</small></div>
-</div>
-<label for="lineageContinues">इस परिवार की चुनी हुई परंपरा में वंश आगे किससे चलेगा?</label><select id="lineageContinues"><option value="पुत्रों से">पुत्रों से (पितृसत्तात्मक)</option><option value="पुत्रियों से">पुत्रियों से (मातृसत्तात्मक)</option></select>
-<div id="feePreview" class="status">शुल्क श्रेणी: अन्य शाखा / सामान्य नाम। मुख्य उत्तराधिकारी की पुष्टि होने पर मुख्य शाखा की अधिक शुल्क श्रेणी लागू होगी। वास्तविक भुगतान राशि अभी तय/सक्रिय नहीं है।</div>
-</div>
-<div id="religionPreview" class="status religion-bg" data-symbol="">धर्म चुनते ही उसके अनुरूप हल्का धार्मिक चिन्ह बैकग्राउंड में दिखेगा।</div>
-<div class="row">
-<div><label for="caste">जाति (वैकल्पिक)</label><input id="caste" placeholder="यदि बताना चाहें"></div>
-<div><label for="subCaste">उपजाति (वैकल्पिक)</label><input id="subCaste" placeholder="यदि बताना चाहें"></div>
-</div>
-<label for="notes">विशेष जानकारी / जीवन परिचय</label><textarea id="notes" placeholder="जन्म स्थान, उपलब्धियाँ, पुरानी यादें आदि"></textarea>
-<h3>योगदान का विवरण (केवल रिकॉर्ड)</h3>
-<div class="row">
-<div><label for="contributor">योगदान करने वाले का नाम</label><input id="contributor" placeholder="उदाहरण: सुरेश कुमार"></div>
-<div><label for="amount">योगदान राशि (₹)</label><input id="amount" type="number" min="0" step="1" placeholder="उदाहरण: 50"></div>
-</div>
-<small>यह केवल लिखित हिसाब है। ऑनलाइन भुगतान/रसीद की सुविधा अभी नहीं है।</small>
-<label><input id="consent" type="checkbox" style="width:auto"> मेरे पास इस जानकारी और फोटो को जोड़ने की अनुमति है।</label>
-<label><input id="privacy" type="checkbox" style="width:auto"> मैं समझता/समझती हूँ कि जाति/उपजाति जैसी जानकारी वैकल्पिक है और इसे खाली छोड़ सकता/सकती हूँ।</label>
-<button class="primary" id="saveBtn" type="submit">व्यक्ति का रिकॉर्ड सुरक्षित करें</button>
-</form>
-<div id="formStatus" class="status hidden"></div>
-</section>
+<!-- 2. पीपल वंश-वृक्ष (मुख्य पहचान) -->
 <section class="card tree-card hidden" id="familyTreePanel">
-<h2>🌳 आपका पीपल वंश-वृक्ष</h2>
-<p class="notice">लॉगिन सफल हुआ। आपका वंशवृक्ष यहाँ खुलेगा। पत्ते पर टैप करके व्यक्ति का विवरण देखें।</p>
-<div class="tree-toolbar"><button type="button" id="treeAddPersonBtn">＋ नया व्यक्ति / पूर्वज जोड़ें</button></div>
-<div id="familyTree"><p class="notice">लॉगिन करने के बाद आपका वंश-वृक्ष यहाँ दिखाई देगा।</p></div>
+  <h2>🌳 आपका पीपल वंश-वृक्ष</h2>
+  <p class="notice">सूखे पीपल के वृक्ष की जड़ों से निकला तना और शाखाएँ। किसी भी पत्ते पर टैप करके व्यक्ति का पूरा विवरण देखें या "नया पत्ता जोड़ें" पर टैप करके पिछली/अगली पीढ़ी जोड़ें।</p>
+  <div class="tree-toolbar">
+    <button type="button" id="treeAddPersonBtn">＋ नया व्यक्ति / पूर्वज जोड़ें</button>
+    <button type="button" id="zoomOutBtn">🔍− छोटा करें</button>
+    <button type="button" id="zoomResetBtn">100% सामान्य</button>
+    <button type="button" id="zoomInBtn">🔍+ बड़ा करें</button>
+    <button type="button" id="exportBackupBtn">💾 डेटा बैकअप डाउनलोड (JSON)</button>
+  </div>
+  <div class="tree-viewport" id="treeViewport">
+    <div class="tree-zoom-inner" id="treeZoomInner">
+      <div id="familyTree"><p class="notice">लॉगिन करने के बाद आपका वंश-वृक्ष यहाँ दिखाई देगा।</p></div>
+    </div>
+  </div>
 </section>
 
+<!-- 3. मिलते-जुलते रिकॉर्ड और सहमति चेतावनी -->
+<section class="card hidden" id="similarityPanel">
+  <h2>🔗 संभावित मिलते-जुलते पारिवारिक रिकॉर्ड (2–3 पीढ़ी जाँच)</h2>
+  <p class="notice">ऐप कभी भी दो परिवारों के रिकॉर्ड अपने-आप नहीं जोड़ता। दोनों परिवारों की अलग-अलग सहमति के बाद ही शाखाएँ जुड़ेंगी।</p>
+  <div id="similarityList"></div>
+</section>
+
+<!-- 4. व्यक्ति और परिवार का विस्तृत फॉर्म -->
+<section class="card hidden" id="personEntryPanel">
+  <h2>परिवार और व्यक्ति का विवरण</h2>
+  <div id="editingNote" class="editing-note hidden">
+    आप रिकॉर्ड में सुधार कर रहे हैं। सेव करने पर यही रिकॉर्ड अपडेट होगा।
+    <button type="button" id="cancelEdit" class="secondary">सुधार रद्द करें</button>
+  </div>
+
+  <div id="quotaSummary" class="status">परिवार कोटा लोड हो रहा है...</div>
+
+  <form id="personForm">
+    <div class="row-3">
+      <div><label for="area">क्षेत्र / तहसील *</label><input id="area" placeholder="उदाहरण: पोकरण, जैसलमेर" required></div>
+      <div><label for="village">गाँव *</label><input id="village" placeholder="उदाहरण: छांयण" required></div>
+      <div><label for="family">परिवार का नाम *</label><input id="family" placeholder="उदाहरण: चौधरी परिवार" required></div>
+    </div>
+
+    <div class="row">
+      <div><label for="name">व्यक्ति का पूरा नाम *</label><input id="name" placeholder="उदाहरण: मोहन सिंह" required></div>
+      <div><label for="birthOrCommonName">जन्म नाम या प्रचलित नाम (वैकल्पिक)</label><input id="birthOrCommonName" placeholder="उदाहरण: मदन / मोती"></div>
+    </div>
+
+    <div class="photo-row">
+      <div>
+        <label for="personPhoto">व्यक्ति की फोटो (वैकल्पिक)</label>
+        <input id="personPhoto" type="file" accept="image/jpeg,image/png,image/webp">
+        <small>अधिकतम 10 MB मूल फोटो; अपलोड से पहले स्वतः छोटा किया जाएगा।</small>
+        <img id="personPreview" class="photo-preview hidden" alt="व्यक्ति की फोटो का पूर्वावलोकन">
+        <button type="button" class="secondary hidden" id="clearPersonPhoto">चुनी हुई फोटो हटाएँ</button>
+      </div>
+      <div>
+        <label for="familyPhoto">परिवार की सामूहिक फोटो (वैकल्पिक)</label>
+        <input id="familyPhoto" type="file" accept="image/jpeg,image/png,image/webp">
+        <small>परिवार की एक सामूहिक फोटो चुनें।</small>
+        <img id="familyPreview" class="photo-preview hidden" alt="परिवार की फोटो का पूर्वावलोकन">
+        <button type="button" class="secondary hidden" id="clearFamilyPhoto">चुनी हुई फोटो हटाएँ</button>
+      </div>
+    </div>
+    <div class="row">
+      <div><label for="father">पिता का नाम</label><input id="father" placeholder="उदाहरण: श्री राम सिंह"></div>
+      <div><label for="mother">माता का नाम</label><input id="mother" placeholder="उदाहरण: श्रीमती कमला देवी"></div>
+    </div>
+
+    <div class="row">
+      <div><label for="birthDate">जन्म तिथि / वर्ष (वैकल्पिक)</label><input id="birthDate" placeholder="उदाहरण: 15-08-1952 या संवत् 2009"></div>
+      <div><label for="birthPlace">जन्म स्थान (वैकल्पिक)</label><input id="birthPlace" placeholder="उदाहरण: छांयण, पोकरण"></div>
+    </div>
+
+    <div class="row">
+      <div><label for="deathDate">मृत्यु तिथि / वर्ष (वैकल्पिक)</label><input id="deathDate" placeholder="उदाहरण: 12-03-2018 (यदि स्वर्गवासी हों)"></div>
+      <div><label for="deathPlace">मृत्यु स्थान (वैकल्पिक)</label><input id="deathPlace" placeholder="उदाहरण: जोधपुर / छांयण"></div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="gender">लिंग</label>
+        <select id="gender">
+          <option value="">चुनें</option>
+          <option value="पुरुष">पुरुष</option>
+          <option value="महिला">महिला</option>
+          <option value="अन्य / बताना नहीं चाहते">अन्य / बताना नहीं चाहते</option>
+        </select>
+      </div>
+      <div>
+        <label for="familySystem">परिवार व्यवस्था</label>
+        <select id="familySystem">
+          <option value="पितृसत्तात्मक">पितृसत्तात्मक</option>
+          <option value="मातृसत्तात्मक">मातृसत्तात्मक</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="primaryParentId" id="primaryParentLabel">मुख्य वंश-रेखा के पूर्वज पिता</label>
+    <select id="primaryParentId"><option value="">सूची से चुनें (यदि पहले से दर्ज हैं)</option></select>
+    <small id="primaryParentHint">पितृसत्तात्मक में पिता और मातृसत्तात्मक में माता मुख्य वंश-रेखा होंगे।</small>
+
+    <label for="otherParentId">दूसरे अभिभावक / जीवनसाथी का रिकॉर्ड</label>
+    <select id="otherParentId"><option value="">सूची से चुनें (वैकल्पिक)</option></select>
+    <small>एक व्यक्ति के अलग-अलग जीवनसाथियों से हुई संतान के लिए हर बार संबंधित दूसरे अभिभावक को चुनें ताकि शाखाएँ अलग दिखाई जाएँ।</small>
+
+    <div class="row">
+      <div><label for="sons">पुत्रों के नाम (जानकारी हेतु)</label><textarea id="sons" placeholder="1. उदाहरण: सुरेश&#10;2. उदाहरण: रमेश"></textarea></div>
+      <div><label for="daughters">पुत्रियों के नाम (जानकारी हेतु)</label><textarea id="daughters" placeholder="1. उदाहरण: सीता&#10;2. उदाहरण: गीता"></textarea></div>
+    </div>
+
+    <div class="row">
+      <div><label for="spouses">जीवनसाथी / पति का नाम</label><textarea id="spouses" placeholder="एक से अधिक विवाह/जीवनसाथी हों तो हर नाम अलग पंक्ति में लिखें।"></textarea></div>
+      <div>
+        <label for="marriagePlace">विवाह का स्थान</label>
+        <input id="marriagePlace" placeholder="उदाहरण: गाँव / शहर का नाम">
+        <label for="marriageNotes">विवाह से संबंधित वैकल्पिक जानकारी</label>
+        <input id="marriageNotes" placeholder="उदाहरण: विवाह वर्ष, मामा पक्ष आदि">
+      </div>
+    </div>
+
+    <label for="religion">धर्म</label>
+    <select id="religion">
+      <option value="">चुनें</option>
+      <option value="हिन्दू">हिन्दू</option>
+      <option value="मुस्लिम">मुस्लिम</option>
+      <option value="सिख">सिख</option>
+      <option value="जैन">जैन</option>
+      <option value="ईसाई">ईसाई</option>
+      <option value="बौद्ध">बौद्ध</option>
+      <option value="अन्य">अन्य</option>
+      <option value="बताना नहीं चाहते">बताना नहीं चाहते</option>
+    </select>
+
+    <div id="hinduDeityRow" class="row-3 hidden">
+      <div><label for="ishtDevta">इष्ट देवता (वैकल्पिक)</label><input id="ishtDevta" placeholder="उदाहरण: श्री रामदेव जी / शिवजी"></div>
+      <div><label for="kuldevi">कुलदेवी (वैकल्पिक)</label><input id="kuldevi" placeholder="उदाहरण: माता करणी / सच्चियाय माता"></div>
+      <div><label for="kuldevta">कुलदेवता (वैकल्पिक)</label><input id="kuldevta" placeholder="उदाहरण: श्री भैरव जी / कुलदेवता"></div>
+    </div>
+
+    <label for="tradition" id="traditionLabel">धार्मिक परंपरा / आराध्य</label>
+    <input id="tradition" placeholder="अपनी परंपरा का नाम">
+    <div id="religionPreview" class="status religion-bg" data-symbol="">धर्म चुनते ही उसके अनुरूप धार्मिक चिह्न पत्ते पर दिखाई देगा।</div>
+    <div id="lineageRolePanel" class="card">
+      <h3>वंश में व्यक्ति की भूमिका और सत्यापन</h3>
+      <div class="row-3">
+        <div>
+          <label for="isSuccessor">क्या यह व्यक्ति वंश उत्तराधिकारी है?</label>
+          <select id="isSuccessor">
+            <option value="नहीं">नहीं / अन्य शाखा</option>
+            <option value="हाँ">हाँ / मुख्य उत्तराधिकारी</option>
+          </select>
+        </div>
+        <div>
+          <label for="lineageBranch">वंश शाखा</label>
+          <select id="lineageBranch">
+            <option value="मुख्य शाखा">मुख्य वंश शाखा</option>
+            <option value="अन्य शाखा">अन्य / पार्श्व शाखा (चाचा, ताऊ, भाई आदि)</option>
+          </select>
+        </div>
+        <div>
+          <label for="successorApproval">उत्तराधिकारी की पारिवारिक पुष्टि</label>
+          <select id="successorApproval">
+            <option value="लंबित">अभी पुष्टि लंबित</option>
+            <option value="पुष्ट">परिवार से पुष्टि हो गई</option>
+            <option value="अस्वीकृत">परिवार ने पुष्टि नहीं की</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="lineageContinues">वंश आगे किससे चलेगा?</label>
+          <select id="lineageContinues">
+            <option value="पुत्रों से">पुत्रों से (पितृसत्तात्मक)</option>
+            <option value="पुत्रियों से">पुत्रियों से (मातृसत्तात्मक)</option>
+          </select>
+        </div>
+        <div>
+          <label for="verificationStatus">ऐतिहासिक सत्यापन स्थिति (भुगतान से अलग)</label>
+          <select id="verificationStatus">
+            <option value="असत्यापित">असत्यापित / प्रारंभिक प्रविष्टि</option>
+            <option value="लंबित">पारिवारिक सत्यापन लंबित</option>
+            <option value="सत्यापित">परिवार द्वारा ऐतिहासिक रूप से सत्यापित</option>
+          </select>
+        </div>
+      </div>
+      <div id="feePreview" class="status">शुल्क श्रेणी: सामान्य / अन्य शाखा। वास्तविक भुगतान गेटवे पुष्टि के बाद ही सफल माना जाएगा।</div>
+    </div>
+
+    <div class="row">
+      <div><label for="caste">जाति (वैकल्पिक)</label><input id="caste" placeholder="यदि बताना चाहें"></div>
+      <div><label for="subCaste">उपजाति (वैकल्पिक)</label><input id="subCaste" placeholder="यदि बताना चाहें"></div>
+    </div>
+    <label><input id="hideCastePublicly" type="checkbox" style="width:auto"> जाति और उपजाति को निजी रखें (अन्य शाखाओं या PDF में न दिखाएँ)।</label>
+
+    <label for="notes">जीवन की विशेष जानकारी / परिचय</label>
+    <textarea id="notes" placeholder="जन्म स्थान, उपलब्धियाँ, पारिवारिक यादें आदि"></textarea>
+
+    <h3>योगदान और भुगतान का विवरण</h3>
+    <div class="row-3">
+      <div><label for="contributor">योगदान करने वाले का नाम *</label><input id="contributor" placeholder="उदाहरण: सुरेश कुमार"></div>
+      <div><label for="amount">योगदान राशि (₹)</label><input id="amount" type="number" min="0" step="1" placeholder="उदाहरण: 50"></div>
+      <div>
+        <label for="paymentStatus">भुगतान स्थिति</label>
+        <select id="paymentStatus">
+          <option value="निःशुल्क बोनस">निःशुल्क बोनस (पहला नाम)</option>
+          <option value="लंबित">भुगतान लंबित (पेमेंट गेटवे शेष)</option>
+          <option value="भुगतान पूर्ण">भुगतान पूर्ण (रसीद उपलब्ध)</option>
+        </select>
+      </div>
+    </div>
+    <small>एक से अधिक व्यक्ति एक ही नाम में योगदान कर सकते हैं—संपादन करने पर नया योगदान पिछले योगदानों की सूची में जुड़ जाएगा। वास्तविक ऑनलाइन भुगतान गेटवे अभी कॉन्फ़िगर होना बाकी है।</small>
+
+    <label><input id="consent" type="checkbox" style="width:auto"> मेरे पास इस व्यक्ति की जानकारी और फोटो जोड़ने की पारिवारिक सहमति है।</label>
+    <label><input id="privacy" type="checkbox" style="width:auto"> मैं समझता/समझती हूँ कि जाति/उपजाति वैकल्पिक है और ऐतिहासिक सत्यापन भुगतान से अलग है।</label>
+
+    <button class="primary" id="saveBtn" type="submit">व्यक्ति का रिकॉर्ड सुरक्षित करें</button>
+  </form>
+  <div id="formStatus" class="status hidden"></div>
+</section>
+
+<!-- 5. रिकॉर्ड खोज, फ़िल्टर और सूची -->
 <section class="card hidden" id="peopleRecordsPanel">
-<h2>मेरे सुरक्षित किए गए रिकॉर्ड</h2>
-<p class="notice">किसी व्यक्ति के नाम पर टैप करके विवरण और उसकी वंश-शाखाएँ देखें। अलग जीवनसाथियों से हुई संतानों को अलग शाखाओं में दिखाने के लिए बच्चे के रिकॉर्ड में दोनों सही अभिभावक चुनना जरूरी है।</p>
-<div id="peopleList"><p class="notice">लॉगिन करने के बाद रिकॉर्ड यहाँ दिखाई देंगे।</p></div>
+  <h2>मेरे सुरक्षित किए गए रिकॉर्ड और खोज</h2>
+  <div class="row-3">
+    <div><label for="searchQuery">नाम / पिता / माता से खोजें</label><input id="searchQuery" placeholder="नाम लिखें..."></div>
+    <div><label for="filterArea">क्षेत्र / गाँव फ़िल्टर</label><select id="filterArea"><option value="">सभी क्षेत्र / गाँव</option></select></div>
+    <div><label for="filterFamily">परिवार फ़िल्टर</label><select id="filterFamily"><option value="">सभी परिवार</option></select></div>
+  </div>
+  <div class="actions">
+    <button type="button" class="secondary" id="toggleDeletedBtn">🗑️ हटाए गए रिकॉर्ड (रिकवरी) दिखाएँ</button>
+    <button type="button" class="secondary" id="toggleAuditBtn">📜 सुधार और बदलाव का इतिहास</button>
+  </div>
+  <div id="auditLogBox" class="status hidden"></div>
+  <div id="deletedListBox" class="hidden"></div>
+  <div id="peopleList" style="margin-top:12px"><p class="notice">लॉगिन करने के बाद रिकॉर्ड यहाँ दिखाई देंगे।</p></div>
+</section>
+
+<!-- 6. एडमिन और नियंत्रण पैनल -->
+<section class="card hidden" id="adminPanel">
+  <h2>⚙️ एडमिन और शुल्क / कोटा नियंत्रण पैनल</h2>
+  <p class="notice">यहाँ से शुल्क श्रेणियाँ, मुफ्त नाम बोनस, 10 मुफ्त सुधार सीमा और OTP/पेमेंट गेटवे सेटअप स्थिति नियंत्रित की जाती है। बिना पारिवारिक अनुमति किसी परिवार के रिकॉर्ड में बदलाव निषिद्ध है।</p>
+  <div class="row-3">
+    <div><label for="cfgMainFee">पुष्ट मुख्य उत्तराधिकारी शुल्क (₹)</label><input id="cfgMainFee" type="number" min="0" value="101"></div>
+    <div><label for="cfgBranchFee">अन्य शाखा शुल्क (₹)</label><input id="cfgBranchFee" type="number" min="0" value="51"></div>
+    <div><label for="cfgFreeEdits">निःशुल्क सुधार सीमा</label><input id="cfgFreeEdits" type="number" min="1" value="10"></div>
+  </div>
+  <div class="actions">
+    <button type="button" class="secondary" id="saveAdminCfgBtn">शुल्क व सीमा नियम सुरक्षित करें</button>
+    <button type="button" class="secondary" id="otpSetupInfo">मोबाइल OTP व पेमेंट गेटवे स्थिति</button>
+  </div>
+  <div id="adminStatus" class="status">मोबाइल OTP भेजना और ऑनलाइन पेमेंट गेटवे अभी Firebase Phone Auth तथा पेमेंट सर्वर से जोड़ना शेष है।</div>
 </section>
 </main>
-
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
@@ -229,387 +382,785 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth: {persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},
   accessToken: async () => auth.currentUser ? await auth.currentUser.getIdToken() : null
 });
+
+let allPeopleRaw = {};
 let currentPeople = {};
+let deletedPeople = {};
+let auditLogs = [];
+let adminSettings = { mainFee: 101, branchFee: 51, freeEdits: 10 };
 let editingId = null;
 let pendingAncestorForId = null;
 let personFile = null, familyFile = null;
-const $ = id => document.getElementById(id);
-const status = (id,msg,error=false) => {
-  const el=$(id); el.textContent=msg; el.classList.remove("hidden");
-  el.style.background=error?"#fbe5df":"#f7efe6";
-};
-const val = id => $(id).value.trim();
+let zoomLevel = 1;
 
+const $ = id => document.getElementById(id);
+const status = (id, msg, error=false) => {
+  const el = $(id); el.textContent = msg; el.classList.remove("hidden");
+  el.style.background = error ? "#fbe5df" : "#f7efe6";
+};
+const val = id => $(id) ? $(id).value.trim() : "";
+
+/* 1. लॉगिन और बायोमेट्रिक डिवाइस जाँच */
 async function login(){
-  try { await signInWithPopup(auth,provider); }
+  try { await signInWithPopup(auth, provider); }
   catch(e){
     if(["popup-blocked","popup-closed-by-user","operation-not-supported-in-this-environment"].includes(e.code)){
-      try{await signInWithRedirect(auth,provider);}catch(err){status("loginStatus","लॉगिन समस्या: "+err.message,true);}
+      try{ await signInWithRedirect(auth, provider); }catch(err){ status("loginStatus","लॉगिन समस्या: "+err.message,true); }
     } else status("loginStatus","लॉगिन समस्या: "+e.message,true);
   }
 }
-$("loginBtn").addEventListener("click",login);
-$("logoutBtn").addEventListener("click",async()=>{try{await signOut(auth);}catch(e){status("loginStatus",e.message,true);}});
-try{await getRedirectResult(auth);}catch(e){status("loginStatus","लॉगिन समस्या: "+e.message,true);}
+$("loginBtn").addEventListener("click", login);
+$("logoutBtn").addEventListener("click", async()=>{ try{ await signOut(auth); }catch(e){ status("loginStatus",e.message,true); } });
+try{ await getRedirectResult(auth); }catch(e){ status("loginStatus","लॉगिन समस्या: "+e.message,true); }
 
-function preview(file,imgId,clearId,kind){
-  const img=$(imgId),clear=$(clearId);
+$("biometricBtn").addEventListener("click", async()=>{
+  if(window.PublicKeyCredential && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()){
+    status("loginStatus","इस डिवाइस पर फिंगरप्रिंट / बायोमेट्रिक सुरक्षा उपलब्ध है (केवल स्थानीय डिवाइस सुरक्षा, सर्वर पर कोई डेटा नहीं)।");
+  } else {
+    status("loginStatus","इस ब्राउज़र/डिवाइस पर बायोमेट्रिक प्रमाणीकरण उपलब्ध नहीं है।",true);
+  }
+});
+
+$("toggleAdminBtn").addEventListener("click", ()=>$("adminPanel").classList.toggle("hidden"));
+
+/* 2. ज़ूम और पैन नियंत्रण */
+function applyZoom(){
+  $("treeZoomInner").style.transform = `scale(${zoomLevel})`;
+}
+$("zoomInBtn").addEventListener("click", ()=>{ zoomLevel = Math.min(1.6, +(zoomLevel+0.15).toFixed(2)); applyZoom(); });
+$("zoomOutBtn").addEventListener("click", ()=>{ zoomLevel = Math.max(0.6, +(zoomLevel-0.15).toFixed(2)); applyZoom(); });
+$("zoomResetBtn").addEventListener("click", ()=>{ zoomLevel = 1; applyZoom(); });
+
+/* 3. डेटा बैकअप डाउनलोड */
+$("exportBackupBtn").addEventListener("click", ()=>{
+  if(!auth.currentUser) return;
+  const payload = {
+    app: "वंश धरोहर",
+    exportedAt: new Date().toISOString(),
+    user: auth.currentUser.email || auth.currentUser.uid,
+    recordsCount: Object.keys(currentPeople).length,
+    people: allPeopleRaw,
+    auditLogs
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `vansh-dharohar-backup-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
+/* 4. फोटो पूर्वावलोकन और संपीड़न */
+function preview(file, imgId, clearId, kind){
+  const img=$(imgId), clear=$(clearId);
   if(img.dataset.url) URL.revokeObjectURL(img.dataset.url);
-  if(!file){img.src="";img.dataset.url="";img.classList.add("hidden");clear.classList.add("hidden");if(kind==="person")personFile=null;else familyFile=null;return;}
-  const url=URL.createObjectURL(file);img.src=url;img.dataset.url=url;img.classList.remove("hidden");clear.classList.remove("hidden");
-  if(kind==="person")personFile=file;else familyFile=file;
+  if(!file){ img.src=""; img.dataset.url=""; img.classList.add("hidden"); clear.classList.add("hidden"); if(kind==="person")personFile=null; else familyFile=null; return; }
+  const url=URL.createObjectURL(file); img.src=url; img.dataset.url=url; img.classList.remove("hidden"); clear.classList.remove("hidden");
+  if(kind==="person") personFile=file; else familyFile=file;
 }
-$("personPhoto").addEventListener("change",e=>preview(e.target.files[0]||null,"personPreview","clearPersonPhoto","person"));
-$("familyPhoto").addEventListener("change",e=>preview(e.target.files[0]||null,"familyPreview","clearFamilyPhoto","family"));
-$("clearPersonPhoto").addEventListener("click",()=>{$("personPhoto").value="";preview(null,"personPreview","clearPersonPhoto","person");});
-$("clearFamilyPhoto").addEventListener("click",()=>{$("familyPhoto").value="";preview(null,"familyPreview","clearFamilyPhoto","family");});
-  function religionSymbol(r){return ({"हिन्दू":"ॐ","मुस्लिम":"☾","सिख":"☬","जैन":"अहिंसा","ईसाई":"✝","बौद्ध":"☸","अन्य":"✧","बताना नहीं चाहते":""})[r]||"";}
-function applyReligionBackground(el,r){el.classList.add("religion-bg");el.dataset.symbol=religionSymbol(r);}
-function updateTradition(){
-  const r=val("religion"),symbol=religionSymbol(r);
-  const preview=$("religionPreview");if(preview){applyReligionBackground(preview,r);preview.textContent=symbol?`${symbol}  ${r} धर्म का चिह्न इस व्यक्ति के पत्ते पर दिखाई देगा।`:"धर्म चुनते ही उसके अनुरूप धार्मिक चिह्न पत्ते पर दिखाई देगा।";}
-  $("traditionLabel").textContent=r==="हिन्दू"?"इष्ट देवता / कुलदेवी / कुलदेवता":"धार्मिक परंपरा / आराध्य (वैकल्पिक)";
-  $("tradition").placeholder=r==="हिन्दू"?"उदाहरण: माता करणी, शिवजी, कुलदेवी का नाम":"अपनी धार्मिक परंपरा या आराध्य का नाम";
+$("personPhoto").addEventListener("change", e=>preview(e.target.files[0]||null,"personPreview","clearPersonPhoto","person"));
+$("familyPhoto").addEventListener("change", e=>preview(e.target.files[0]||null,"familyPreview","clearFamilyPhoto","family"));
+$("clearPersonPhoto").addEventListener("click", ()=>{$("personPhoto").value="";preview(null,"personPreview","clearPersonPhoto","person");});
+$("clearFamilyPhoto").addEventListener("click", ()=>{$("familyPhoto").value="";preview(null,"familyPreview","clearFamilyPhoto","family");});
+
+/* 5. धर्म चिह्न और पारंपरिक फ़ील्ड */
+function religionSymbol(r){
+  return ({"हिन्दू":"ॐ","मुस्लिम":"☾","सिख":"☬","जैन":"अहिंसा","ईसाई":"✝","बौद्ध":"☸","अन्य":"✧","बताना नहीं चाहते":""})[r]||"";
 }
-$("religion").addEventListener("change",updateTradition);
+function applyReligionBackground(el, r){
+  el.classList.add("religion-bg");
+  el.dataset.symbol = religionSymbol(r);
+}
+function updateReligionUI(){
+  const r = val("religion"), symbol = religionSymbol(r);
+  const prev = $("religionPreview");
+  if(prev){
+    applyReligionBackground(prev, r);
+    prev.textContent = symbol ? `${symbol}  ${r} धर्म का चिह्न इस व्यक्ति के पत्ते पर दिखाई देगा।` : "धर्म चुनते ही उसके अनुरूप धार्मिक चिह्न पत्ते पर दिखाई देगा।";
+  }
+  $("hinduDeityRow").classList.toggle("hidden", r !== "हिन्दू");
+  const cfg = {
+    "हिन्दू": ["अन्य धार्मिक परंपरा / गोत्र / आराध्य (वैकल्पिक)", "उदाहरण: गौड़, राठौड़, या पारिवारिक परंपरा"],
+    "मुस्लिम": ["मज़हबी परंपरा / सिलसिला (वैकल्पिक)", "परिवार की सहमति से जानकारी लिखें"],
+    "सिख": ["गुरु परंपरा / जत्था (वैकल्पिक)", "परिवार की सहमति से जानकारी लिखें"],
+    "जैन": ["जैन संप्रदाय / परंपरा (वैकल्पिक)", "उदाहरण: श्वेतांबर, दिगंबर, तेरापंथ"],
+    "ईसाई": ["चर्च / संप्रदाय (वैकल्पिक)", "परिवार की सहमति से जानकारी लिखें"],
+    "बौद्ध": ["बौद्ध परंपरा / संप्रदाय (वैकल्पिक)", "परंपरा का नाम लिखें"],
+    "अन्य": ["धार्मिक परंपरा (वैकल्पिक)", "अपनी परंपरा लिखें"],
+    "बताना नहीं चाहते": ["धार्मिक जानकारी (वैकल्पिक)", "खाली छोड़ सकते हैं"]
+  };
+  const c = cfg[r] || ["धार्मिक परंपरा / आराध्य (वैकल्पिक)", "धर्म चुनकर संबंधित जानकारी लिखें"];
+  $("traditionLabel").textContent = c[0];
+  $("tradition").placeholder = c[1];
+}
+$("religion").addEventListener("change", updateReligionUI);
+
 function updateParentLabel(){
-  const m=val("familySystem")==="मातृसत्तात्मक";
-  $("primaryParentLabel").textContent=m?"मुख्य वंश-रेखा की पूर्वज माता":"मुख्य वंश-रेखा के पूर्वज पिता";
-  $("primaryParentHint").textContent=m?"मातृसत्तात्मक व्यवस्था में माता मुख्य वंश-रेखा होंगी।":"पितृसत्तात्मक व्यवस्था में पिता मुख्य वंश-रेखा होंगे।";
+  const m = val("familySystem") === "मातृसत्तात्मक";
+  $("primaryParentLabel").textContent = m ? "मुख्य वंश-रेखा की पूर्वज माता" : "मुख्य वंश-रेखा के पूर्वज पिता";
+  $("primaryParentHint").textContent = m ? "मातृसत्तात्मक व्यवस्था में माता मुख्य वंश-रेखा होंगी।" : "पितृसत्तात्मक व्यवस्था में पिता मुख्य वंश-रेखा होंगे।";
 }
-$("familySystem").addEventListener("change",updateParentLabel);
+$("familySystem").addEventListener("change", ()=>{
+  updateParentLabel();
+  $("lineageContinues").value = val("familySystem")==="मातृसत्तात्मक" ? "पुत्रियों से" : "पुत्रों से";
+  updateLineageFee();
+});
+
 function updateLineageFee(){
-  const successor=val("isSuccessor")==="हाँ",branch=val("lineageBranch"),approved=val("successorApproval")==="पुष्ट";
-  const main=successor&&branch==="मुख्य शाखा"&&approved;
-  $("feePreview").textContent=main?"शुल्क श्रेणी: परिवार से पुष्ट मुख्य वंश उत्तराधिकारी — अधिक शुल्क श्रेणी। वास्तविक राशि अभी तय/सक्रिय नहीं है।":"शुल्क श्रेणी: सामान्य / अन्य शाखा — कम शुल्क श्रेणी। उत्तराधिकारी की पुष्टि लंबित/अस्वीकृत हो तो अधिक शुल्क लागू नहीं होगा। वास्तविक राशि अभी तय/सक्रिय नहीं है।";
+  const successor = val("isSuccessor")==="हाँ", branch = val("lineageBranch"), approved = val("successorApproval")==="पुष्ट";
+  const main = successor && branch==="मुख्य शाखा" && approved;
+  const fee = main ? adminSettings.mainFee : adminSettings.branchFee;
+  $("feePreview").textContent = main
+    ? `शुल्क श्रेणी: परिवार से पुष्ट मुख्य वंश उत्तराधिकारी (प्रस्तावित श्रेणी ₹${fee})। वास्तविक ऑनलाइन पेमेंट गेटवे अभी सक्रिय नहीं है।`
+    : `शुल्क श्रेणी: सामान्य / अन्य शाखा (प्रस्तावित श्रेणी ₹${fee})। पहला नाम निःशुल्क बोनस में शामिल है।`;
 }
-$("isSuccessor").addEventListener("change",updateLineageFee);
-$("lineageBranch").addEventListener("change",updateLineageFee);
-$("successorApproval").addEventListener("change",updateLineageFee);
-$("familySystem").addEventListener("change",()=>{ $("lineageContinues").value=val("familySystem")==="मातृसत्तात्मक"?"पुत्रियों से":"पुत्रों से";updateLineageFee();});
-function updateReligionFields(){
-  const r=val("religion"),label=$("traditionLabel"),field=$("tradition");
-  const cfg={"हिन्दू":["इष्ट देवता / कुलदेवी / कुलदेवता","उदाहरण: माता करणी, शिवजी, कुलदेवी का नाम"],"मुस्लिम":["मज़हबी परंपरा / पारिवारिक धार्मिक जानकारी (वैकल्पिक)","परिवार की सहमति से धार्मिक जानकारी लिखें"],"सिख":["गुरु परंपरा / धार्मिक जानकारी (वैकल्पिक)","परिवार की सहमति से जानकारी लिखें"],"जैन":["जैन परंपरा / संप्रदाय (वैकल्पिक)","परंपरा या संप्रदाय का नाम लिखें"],"ईसाई":["चर्च / संप्रदाय / धार्मिक जानकारी (वैकल्पिक)","परिवार की सहमति से जानकारी लिखें"],"बौद्ध":["बौद्ध परंपरा / संप्रदाय (वैकल्पिक)","परंपरा या संप्रदाय का नाम लिखें"],"अन्य":["धर्म के अनुसार धार्मिक जानकारी (वैकल्पिक)","अपनी परंपरा / धार्मिक जानकारी लिखें"],"बताना नहीं चाहते":["धार्मिक जानकारी (वैकल्पिक)","खाली छोड़ सकते हैं"]};
-  const c=cfg[r]||["धार्मिक परंपरा / आराध्य (वैकल्पिक)","धर्म चुनकर संबंधित जानकारी लिखें"];label.textContent=c[0];field.placeholder=c[1];
-}
-$("religion").addEventListener("change",updateReligionFields);
-$("isSuccessor").addEventListener("change",updateLineageFee);$("lineageBranch").addEventListener("change",updateLineageFee);
-updateReligionFields();updateLineageFee();
+["isSuccessor","lineageBranch","successorApproval"].forEach(id=>$(id).addEventListener("change", updateLineageFee));
 
 function fillParents(){
-  const a=$("primaryParentId"),b=$("otherParentId"),oldA=a.value,oldB=b.value;
+  const a=$("primaryParentId"), b=$("otherParentId"), oldA=a.value, oldB=b.value;
   a.innerHTML='<option value="">सूची से चुनें (यदि पहले से दर्ज हैं)</option>';
   b.innerHTML='<option value="">सूची से चुनें (वैकल्पिक)</option>';
   Object.entries(currentPeople).forEach(([id,p])=>{
-    const text=`${p.name||"बिना नाम"} — ${p.family||""} (${p.area||""})`;
-    for(const select of [a,b]){const o=document.createElement("option");o.value=id;o.textContent=text;select.appendChild(o);}
+    const text = `${p.name||"बिना नाम"} — ${p.family||""} (${p.village||p.area||""})`;
+    for(const select of [a,b]){
+      const o=document.createElement("option"); o.value=id; o.textContent=text; select.appendChild(o);
+    }
   });
-  if(currentPeople[oldA])a.value=oldA;if(currentPeople[oldB])b.value=oldB;
+  if(currentPeople[oldA]) a.value=oldA;
+  if(currentPeople[oldB]) b.value=oldB;
 }
+
 async function compressImage(file){
-  if(!file)return null;
-  if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("केवल JPG, PNG या WebP फोटो चुनें।");
-  if(file.size>10*1024*1024)throw new Error("मूल फोटो 10 MB से बड़ी है। छोटी फोटो चुनें।");
-  if(!("createImageBitmap" in window))throw new Error("इस ब्राउज़र में फोटो छोटा करने की सुविधा उपलब्ध नहीं है।");
-  const bitmap=await createImageBitmap(file),max=1600,scale=Math.min(1,max/Math.max(bitmap.width,bitmap.height));
-  const canvas=document.createElement("canvas");canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);
-  canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close?.();
-  let q=.82,blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",q));
-  while(blob&&blob.size>4.5*1024*1024&&q>.42){q-=.1;blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",q));}
-  if(!blob||blob.size>4.5*1024*1024)throw new Error("फोटो 5 MB से कम नहीं हो पा रही। कृपया छोटी फोटो चुनें।");
+  if(!file) return null;
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)) throw new Error("केवल JPG, PNG या WebP फोटो चुनें।");
+  if(file.size > 10*1024*1024) throw new Error("मूल फोटो 10 MB से बड़ी है। छोटी फोटो चुनें।");
+  if(!("createImageBitmap" in window)) throw new Error("इस ब्राउज़र में फोटो छोटा करने की सुविधा उपलब्ध नहीं है।");
+  const bitmap = await createImageBitmap(file), max=1600, scale=Math.min(1, max/Math.max(bitmap.width,bitmap.height));
+  const canvas = document.createElement("canvas"); canvas.width=Math.round(bitmap.width*scale); canvas.height=Math.round(bitmap.height*scale);
+  canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height); bitmap.close?.();
+  let q=.82, blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",q));
+  while(blob && blob.size>4.5*1024*1024 && q>.42){ q-=.1; blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",q)); }
+  if(!blob || blob.size>4.5*1024*1024) throw new Error("फोटो 5 MB से कम नहीं हो पा रही। कृपया छोटी फोटो चुनें।");
   return blob;
 }
-async function uploadPhoto(file,kind){
-  if(!file)return null;
-  const blob=await compressImage(file),uid=auth.currentUser.uid;
-  const path=`${uid}/${Date.now()}-${kind}-${Math.random().toString(36).slice(2,8)}.jpg`;
-  const {error}=await supabase.storage.from(BUCKET).upload(path,blob,{contentType:"image/jpeg",upsert:false});
-  if(error)throw new Error("फोटो अपलोड नहीं हुई: "+error.message);
+async function uploadPhoto(file, kind){
+  if(!file) return null;
+  const blob = await compressImage(file), uid = auth.currentUser.uid;
+  const path = `${uid}/${Date.now()}-${kind}-${Math.random().toString(36).slice(2,8)}.jpg`;
+  const {error} = await supabase.storage.from(BUCKET).upload(path, blob, {contentType:"image/jpeg", upsert:false});
+  if(error) throw new Error("फोटो अपलोड नहीं हुई: "+error.message);
   return path;
 }
-  function numbered(text){
+async function signedUrl(path){
+  if(!path) return "";
+  const {data, error} = await supabase.storage.from(BUCKET).createSignedUrl(path, 3600);
+  if(error) return "";
+  return data.signedUrl;
+}
+
+function numbered(text){
   return text.split(/\n+/).map(s=>s.trim()).filter(Boolean).map((s,i)=>`${i+1}. ${s.replace(/^\d+[.)-]\s*/,"")}`).join("\n");
 }
-function autoNumberInput(id){const el=$(id);el.addEventListener("input",()=>{const lines=el.value.split(/\n/);el.value=lines.map((line,i)=>line.trim()?`${i+1}. ${line.replace(/^\d+[.)-]\s*/,"")}`:"").join("\n");});}
-autoNumberInput("sons");autoNumberInput("daughters");
-function beginEdit(id,p){
-  $("personEntryPanel").classList.remove("hidden");
-  editingId=id;const map={area:p.area,family:p.family,name:p.name,father:p.father,mother:p.mother,gender:p.gender,familySystem:p.familySystem,primaryParentId:p.primaryParentId,otherParentId:p.otherParentId,sons:p.sons,daughters:p.daughters,spouses:p.spouses,marriagePlace:p.marriagePlace,religion:p.religion,tradition:p.tradition,isSuccessor:p.isSuccessor,lineageBranch:p.lineageBranch,successorApproval:p.successorApproval||"लंबित",lineageContinues:p.lineageContinues,caste:p.caste,subCaste:p.subCaste,notes:p.notes,contributor:p.contributor,amount:p.amount};
-  Object.entries(map).forEach(([k,v])=>{if($(k))$(k).value=v||"";});
-  $("consent").checked=true;updateTradition();updateReligionFields();updateParentLabel();updateLineageFee();$("editingNote").classList.remove("hidden");$("saveBtn").textContent="बदले हुए रिकॉर्ड को सुरक्षित करें";$("personForm").scrollIntoView({behavior:"smooth",block:"start"});
+function autoNumberInput(id){
+  const el=$(id);
+  el.addEventListener("input", ()=>{
+    const lines=el.value.split(/\n/);
+    el.value=lines.map((line,i)=>line.trim()?`${i+1}. ${line.replace(/^\d+[.)-]\s*/,"")}`:"").join("\n");
+  });
 }
-function cancelEdit(){editingId=null;pendingAncestorForId=null;$('personForm').reset();$('editingNote').classList.add('hidden');$('saveBtn').textContent="व्यक्ति का रिकॉर्ड सुरक्षित करें";updateTradition();updateReligionFields();updateParentLabel();updateLineageFee();}
-$("cancelEdit").addEventListener("click",cancelEdit);
-function wouldCreateCycle(personId,parentId){
-  let id=parentId,seen=new Set();
-  while(id&&currentPeople[id]&&!seen.has(id)){
-    if(id===personId)return true;
-    seen.add(id);id=currentPeople[id].primaryParentId;
+autoNumberInput("sons"); autoNumberInput("daughters");
+
+function beginEdit(id, p){
+  $("personEntryPanel").classList.remove("hidden");
+  editingId = id;
+  const map = {
+    area:p.area, village:p.village||p.area, family:p.family, name:p.name, birthOrCommonName:p.birthOrCommonName,
+    father:p.father, mother:p.mother, birthDate:p.birthDate, birthPlace:p.birthPlace, deathDate:p.deathDate, deathPlace:p.deathPlace,
+    gender:p.gender, familySystem:p.familySystem, primaryParentId:p.primaryParentId, otherParentId:p.otherParentId,
+    sons:p.sons, daughters:p.daughters, spouses:p.spouses, marriagePlace:p.marriagePlace, marriageNotes:p.marriageNotes,
+    religion:p.religion, ishtDevta:p.ishtDevta, kuldevi:p.kuldevi, kuldevta:p.kuldevta, tradition:p.tradition,
+    isSuccessor:p.isSuccessor, lineageBranch:p.lineageBranch, successorApproval:p.successorApproval||"लंबित",
+    lineageContinues:p.lineageContinues, verificationStatus:p.verificationStatus||"असत्यापित",
+    caste:p.caste, subCaste:p.subCaste, notes:p.notes, contributor:p.contributor, amount:"", paymentStatus:p.paymentStatus||"निःशुल्क बोनस"
+  };
+  Object.entries(map).forEach(([k,v])=>{ if($(k)) $(k).value = v||""; });
+  $("hideCastePublicly").checked = Boolean(p.hideCastePublicly);
+  $("consent").checked = true;
+  updateReligionUI(); updateParentLabel(); updateLineageFee();
+  $("editingNote").classList.remove("hidden");
+  $("saveBtn").textContent = "बदले हुए रिकॉर्ड को सुरक्षित करें";
+  $("personForm").scrollIntoView({behavior:"smooth", block:"start"});
+}
+function cancelEdit(){
+  editingId=null; pendingAncestorForId=null;
+  $("personForm").reset();
+  $("editingNote").classList.add("hidden");
+  $("saveBtn").textContent="व्यक्ति का रिकॉर्ड सुरक्षित करें";
+  updateReligionUI(); updateParentLabel(); updateLineageFee();
+}
+$("cancelEdit").addEventListener("click", cancelEdit);
+function wouldCreateCycle(personId, parentId){
+  let id=parentId, seen=new Set();
+  while(id && currentPeople[id] && !seen.has(id)){
+    if(id===personId) return true;
+    seen.add(id); id=currentPeople[id].primaryParentId;
   }
   return false;
 }
+
+async function logAudit(action, personId, personName, beforeObj, afterObj){
+  if(!auth.currentUser) return;
+  const logRef = push(ref(db, `users/${auth.currentUser.uid}/auditLogs`));
+  await set(logRef, {
+    action, personId, personName,
+    changedBy: auth.currentUser.displayName || auth.currentUser.email || auth.currentUser.uid,
+    timestamp: new Date().toISOString(),
+    beforeSnapshot: beforeObj || null,
+    afterSnapshot: afterObj || null
+  });
+}
+
 async function savePerson(e){
   e.preventDefault();
-  if(!auth.currentUser){status("formStatus","पहले Google से लॉगिन करें।",true);return;}
-  if(!$("consent").checked){status("formStatus","रिकॉर्ड जोड़ने से पहले अनुमति वाला बॉक्स चुनें।",true);return;}
-  if(!val("name")||!val("family")||!val("area")){status("formStatus","व्यक्ति का नाम, परिवार का नाम और क्षेत्र भरना जरूरी है।",true);return;}
-  const primary=$("primaryParentId").value,other=$("otherParentId").value;
-  if(primary&&primary===other){status("formStatus","दोनों अभिभावक एक ही व्यक्ति नहीं हो सकते।",true);return;}
-  if(primary&&!currentPeople[primary]){status("formStatus","मुख्य वंश-पूर्वज का रिकॉर्ड उपलब्ध नहीं है। सूची से दोबारा चुनें।",true);return;}
-  if(other&&!currentPeople[other]){status("formStatus","दूसरे अभिभावक का रिकॉर्ड उपलब्ध नहीं है। सूची से दोबारा चुनें।",true);return;}
-  for(const [label,parentId] of [["मुख्य वंश-पूर्वज",primary],["दूसरे अभिभावक",other]]){
-    const parent=parentId?currentPeople[parentId]:null;
-    if(parent&&((parent.area&&parent.area!==val("area"))||(parent.family&&parent.family!==val("family")))){
-      status("formStatus",label+" उसी क्षेत्र और परिवार का नहीं है। गलत परिवारों के रिकॉर्ड आपस में न जोड़ें। क्षेत्र/परिवार जाँचें।",true);return;
+  if(!auth.currentUser){ status("formStatus","पहले Google से लॉगिन करें।",true); return; }
+  if(!$("consent").checked){ status("formStatus","रिकॉर्ड जोड़ने से पहले पारिवारिक सहमति वाला बॉक्स चुनें।",true); return; }
+  if(!val("name") || !val("family") || !val("area") || !val("village")){
+    status("formStatus","व्यक्ति का नाम, परिवार, गाँव और क्षेत्र भरना जरूरी है।",true); return;
+  }
+  const primary = $("primaryParentId").value, other = $("otherParentId").value;
+  if(primary && primary===other){ status("formStatus","दोनों अभिभावक एक ही व्यक्ति नहीं हो सकते।",true); return; }
+  if(primary && !currentPeople[primary]){ status("formStatus","मुख्य वंश-पूर्वज का रिकॉर्ड उपलब्ध नहीं है।",true); return; }
+  if(other && !currentPeople[other]){ status("formStatus","दूसरे अभिभावक का रिकॉर्ड उपलब्ध नहीं है।",true); return; }
+
+  for(const [label, parentId] of [["मुख्य वंश-पूर्वज",primary],["दूसरे अभिभावक",other]]){
+    const parent = parentId ? currentPeople[parentId] : null;
+    if(parent && parent.family && parent.family !== val("family")){
+      status("formStatus", label+" उसी परिवार का नहीं है। अलग परिवारों के रिकॉर्ड सीधे न जोड़ें।", true); return;
     }
   }
-  if(editingId&&primary&&wouldCreateCycle(editingId,primary)){
-    status("formStatus","यह संबंध वंशवृक्ष में चक्र बना देगा। किसी वंशज को अपना पूर्वज न चुनें।",true);return;
+  if(editingId && primary && wouldCreateCycle(editingId, primary)){
+    status("formStatus","यह संबंध वंशवृक्ष में चक्र बना देगा। किसी वंशज को अपना पूर्वज न चुनें।",true); return;
   }
-  // परिवार व्यवस्था के अनुसार चुने गए मुख्य पूर्वज का लिंग जाँचें।
   if(primary){
-    const selectedPrimary=currentPeople[primary];
-    const expected=val("familySystem")==="मातृसत्तात्मक"?"महिला":"पुरुष";
-    if(selectedPrimary && selectedPrimary.gender && selectedPrimary.gender!==expected){
-      status("formStatus",`आपने ${expected==="महिला"?"माता":"पिता"} को मुख्य वंश-पूर्वज चुना है, लेकिन चुने गए रिकॉर्ड में लिंग ${selectedPrimary.gender} दर्ज है। कृपया सही रिकॉर्ड चुनें या उस रिकॉर्ड का लिंग जाँचें।`,true);return;
+    const selectedPrimary = currentPeople[primary];
+    const expected = val("familySystem")==="मातृसत्तात्मक" ? "महिला" : "पुरुष";
+    if(selectedPrimary && selectedPrimary.gender && selectedPrimary.gender !== expected){
+      status("formStatus",`आपने ${expected==="महिला"?"माता":"पिता"} को मुख्य वंश-पूर्वज चुना है, लेकिन चुने गए रिकॉर्ड में लिंग ${selectedPrimary.gender} दर्ज है।`,true); return;
     }
   }
-  if(other){
-    const selectedOther=currentPeople[other];
-    const expectedOther=val("familySystem")==="मातृसत्तात्मक"?"पुरुष":"महिला";
-    if(selectedOther && selectedOther.gender && selectedOther.gender!==expectedOther){
-      status("formStatus",`दूसरे अभिभावक के रिकॉर्ड में लिंग ${selectedOther.gender} दर्ज है। कृपया सही रिकॉर्ड चुनें या लिंग जाँचें।`,true);return;
-    }
+
+  const totalEditsUsed = auditLogs.filter(x=>x.action==="संपादन").length;
+  if(editingId && totalEditsUsed >= adminSettings.freeEdits){
+    if(!confirm(`आपके ${adminSettings.freeEdits} निःशुल्क सुधार पूरे हो चुके हैं। क्या आप यह सुधार आगे बढ़ाना चाहते हैं?`)) return;
   }
-  const btn=$("saveBtn");btn.disabled=true;btn.textContent="रिकॉर्ड सुरक्षित हो रहा है...";
+
+  const btn = $("saveBtn"); btn.disabled=true; btn.textContent="रिकॉर्ड सुरक्षित हो रहा है...";
   try{
-    const personPhotoPath=await uploadPhoto(personFile,"person");
-    const familyPhotoPath=await uploadPhoto(familyFile,"family");
-    const record={
-      area:val("area"),family:val("family"),name:val("name"),
-      father:val("father"),mother:val("mother"),gender:val("gender"),familySystem:val("familySystem"),
-      primaryParentId:primary,otherParentId:other,sons:numbered($("sons").value),daughters:numbered($("daughters").value),
-      spouses:val("spouses"),marriagePlace:val("marriagePlace"),religion:val("religion"),tradition:val("tradition"),isSuccessor:val("isSuccessor"),lineageBranch:val("lineageBranch"),successorApproval:val("successorApproval"),lineageContinues:val("lineageContinues"),feeCategory:(val("isSuccessor")==="हाँ"&&val("lineageBranch")==="मुख्य शाखा"&&val("successorApproval")==="पुष्ट"?"पुष्ट मुख्य उत्तराधिकारी — अधिक शुल्क श्रेणी":"सामान्य / अन्य शाखा — कम शुल्क श्रेणी"),feeConfirmed:false,
-      caste:val("caste"),subCaste:val("subCaste"),notes:val("notes"),contributor:val("contributor"),
-      amount:Number($("amount").value||0),consent:true,privacyAcknowledged:$("privacy").checked,
-      personPhotoPath,familyPhotoPath,createdAt:new Date().toISOString(),createdBy:auth.currentUser.uid
+    const personPhotoPath = await uploadPhoto(personFile, "person");
+    const familyPhotoPath = await uploadPhoto(familyFile, "family");
+    const old = editingId ? (currentPeople[editingId]||{}) : {};
+    const newAmt = Number($("amount").value||0);
+    const prevContribs = Array.isArray(old.contributions) ? [...old.contributions] : [];
+    if(newAmt > 0 || val("contributor")){
+      prevContribs.push({
+        contributorName: val("contributor") || (auth.currentUser.displayName||"परिवार सदस्य"),
+        amount: newAmt,
+        status: val("paymentStatus"),
+        timestamp: new Date().toISOString()
+      });
+    }
+    const totalAmount = prevContribs.reduce((s,c)=>s+(Number(c.amount)||0), 0);
+
+    const record = {
+      area:val("area"), village:val("village"), family:val("family"),
+      name:val("name"), birthOrCommonName:val("birthOrCommonName"),
+      father:val("father"), mother:val("mother"),
+      birthDate:val("birthDate"), birthPlace:val("birthPlace"),
+      deathDate:val("deathDate"), deathPlace:val("deathPlace"),
+      gender:val("gender"), familySystem:val("familySystem"),
+      primaryParentId:primary, otherParentId:other,
+      sons:numbered($("sons").value), daughters:numbered($("daughters").value),
+      spouses:val("spouses"), marriagePlace:val("marriagePlace"), marriageNotes:val("marriageNotes"),
+      religion:val("religion"), ishtDevta:val("ishtDevta"), kuldevi:val("kuldevi"), kuldevta:val("kuldevta"), tradition:val("tradition"),
+      isSuccessor:val("isSuccessor"), lineageBranch:val("lineageBranch"), successorApproval:val("successorApproval"),
+      lineageContinues:val("lineageContinues"), verificationStatus:val("verificationStatus"),
+      feeCategory:(val("isSuccessor")==="हाँ"&&val("lineageBranch")==="मुख्य शाखा"&&val("successorApproval")==="पुष्ट"?"पुष्ट मुख्य उत्तराधिकारी — अधिक शुल्क श्रेणी":"सामान्य / अन्य शाखा — कम शुल्क श्रेणी"),
+      caste:val("caste"), subCaste:val("subCaste"), hideCastePublicly:$("hideCastePublicly").checked,
+      notes:val("notes"),
+      contributor: prevContribs.map(c=>c.contributorName).filter(Boolean).join(", "),
+      amount: totalAmount,
+      paymentStatus: val("paymentStatus"),
+      contributions: prevContribs,
+      consent: { accepted:true, version:"v2.0", consentBy: auth.currentUser.email||auth.currentUser.uid, timestamp: new Date().toISOString() },
+      privacyAcknowledged: $("privacy").checked,
+      personPhotoPath: personPhotoPath || old.personPhotoPath || null,
+      familyPhotoPath: familyPhotoPath || old.familyPhotoPath || null,
+      editCount: (old.editCount||0) + (editingId?1:0),
+      isDeleted: false,
+      createdAt: old.createdAt || new Date().toISOString(),
+      createdBy: old.createdBy || auth.currentUser.uid,
+      updatedAt: new Date().toISOString()
     };
-    const peopleRef=ref(db,`users/${auth.currentUser.uid}/people`);
+
+    const peopleRef = ref(db, `users/${auth.currentUser.uid}/people`);
     if(editingId){
-      const old=currentPeople[editingId]||{};record.createdAt=old.createdAt||record.createdAt;record.createdBy=old.createdBy||record.createdBy;
-      if(!personPhotoPath)record.personPhotoPath=old.personPhotoPath||null;if(!familyPhotoPath)record.familyPhotoPath=old.familyPhotoPath||null;
-      await set(child(peopleRef,editingId),record);
+      await set(child(peopleRef, editingId), record);
+      await logAudit("संपादन", editingId, record.name, old, record);
     }else{
-      const newRef=push(peopleRef);await set(newRef,record);
-      if(pendingAncestorForId&&currentPeople[pendingAncestorForId]){
-        const existing={...currentPeople[pendingAncestorForId],primaryParentId:newRef.key};
-        await set(child(peopleRef,pendingAncestorForId),existing);
+      const newRef = push(peopleRef);
+      await set(newRef, record);
+      await logAudit("नया रिकॉर्ड", newRef.key, record.name, null, record);
+      if(pendingAncestorForId && currentPeople[pendingAncestorForId]){
+        const existing = {...currentPeople[pendingAncestorForId], primaryParentId:newRef.key};
+        await set(child(peopleRef, pendingAncestorForId), existing);
       }
     }
-    pendingAncestorForId=null;
-    editingId=null;$('editingNote').classList.add('hidden');
-    status("formStatus","रिकॉर्ड सुरक्षित हो गया।");
-    $("personForm").reset();$("personPhoto").value="";$("familyPhoto").value="";
-    preview(null,"personPreview","clearPersonPhoto","person");preview(null,"familyPreview","clearFamilyPhoto","family");
-    updateTradition();updateParentLabel();await loadPeople();
-  }catch(err){status("formStatus","रिकॉर्ड सुरक्षित नहीं हो पाया: "+err.message,true);}
-  finally{btn.disabled=false;btn.textContent="व्यक्ति का रिकॉर्ड सुरक्षित करें";}
+
+    pendingAncestorForId = null; editingId = null;
+    $("editingNote").classList.add("hidden");
+    status("formStatus","रिकॉर्ड वास्तविक डेटाबेस में सुरक्षित हो गया।");
+    $("personForm").reset(); $("personPhoto").value=""; $("familyPhoto").value="";
+    preview(null,"personPreview","clearPersonPhoto","person");
+    preview(null,"familyPreview","clearFamilyPhoto","family");
+    updateReligionUI(); updateParentLabel();
+    await loadPeople();
+  }catch(err){
+    status("formStatus","रिकॉर्ड सुरक्षित नहीं हो पाया: "+err.message,true);
+  }finally{
+    btn.disabled=false; btn.textContent="व्यक्ति का रिकॉर्ड सुरक्षित करें";
+  }
 }
-$("personForm").addEventListener("submit",savePerson);
-$("treeAddPersonBtn").addEventListener("click",()=>{
-  if(!auth.currentUser){status("loginStatus","वंशवृक्ष खोलने के लिए पहले लॉगिन करें।",true);return;}
+$("personForm").addEventListener("submit", savePerson);
+
+$("treeAddPersonBtn").addEventListener("click", ()=>{
+  if(!auth.currentUser){ status("loginStatus","वंशवृक्ष खोलने के लिए पहले लॉगिन करें।",true); return; }
   cancelEdit();
   $("personEntryPanel").classList.remove("hidden");
-  $("personForm").scrollIntoView({behavior:"smooth",block:"start"});
+  $("personForm").scrollIntoView({behavior:"smooth", block:"start"});
   $("name").focus({preventScroll:true});
 });
 
-
-function addDetail(box,label,value){
-  if(value===undefined||value===null||String(value).trim()==="")return;
-  const p=document.createElement("p"),b=document.createElement("b");b.textContent=label+": ";p.append(b,document.createTextNode(String(value)));box.appendChild(p);
+/* 6. 2-3 पीढ़ी समानता जाँच (परिवारों के बीच मिलते-जुलते रिकॉर्ड) */
+function checkPotentialDuplicates(){
+  const entries = Object.entries(currentPeople);
+  const matches = [];
+  for(let i=0; i<entries.length; i++){
+    for(let j=i+1; j<entries.length; j++){
+      const [idA, a] = entries[i], [idB, b] = entries[j];
+      if(!a.name || !b.name) continue;
+      const sameName = a.name.toLowerCase() === b.name.toLowerCase();
+      const sameFather = a.father && b.father && a.father.toLowerCase() === b.father.toLowerCase();
+      const diffFamily = a.family !== b.family;
+      if(sameName && (sameFather || diffFamily)){
+        matches.push({ idA, a, idB, b, reason: sameFather ? "नाम और पिता का नाम समान (2 पीढ़ी मिलान)" : "अलग परिवारों में समान नाम" });
+      }
+    }
+  }
+  const panel = $("similarityPanel"), list = $("similarityList");
+  if(!matches.length){ panel.classList.add("hidden"); return; }
+  panel.classList.remove("hidden");
+  list.innerHTML = "";
+  matches.forEach(m=>{
+    const div = document.createElement("div"); div.className = "person";
+    div.innerHTML = `<strong>${m.a.name}</strong> — <span class="badge warn">${m.reason}</span>
+      <p><b>परिवार 1:</b> ${m.a.family} (${m.a.village||m.a.area}) | पिता: ${m.a.father||"—"}</p>
+      <p><b>परिवार 2:</b> ${m.b.family} (${m.b.village||m.b.area}) | पिता: ${m.b.father||"—"}</p>
+      <p class="notice">स्थिति: दोनों परिवारों की अलग-अलग पारिवारिक सहमति लंबित है। जब तक दोनों पक्ष पुष्टि नहीं करते, दोनों रिकॉर्ड और भुगतान इतिहास पूरी तरह अलग रहेंगे।</p>`;
+    const rejectBtn = document.createElement("button");
+    rejectBtn.type = "button"; rejectBtn.className = "secondary";
+    rejectBtn.textContent = "गलत मिलान अस्वीकार करें (अलग रखें)";
+    rejectBtn.addEventListener("click", ()=>div.remove());
+    div.appendChild(rejectBtn);
+    list.appendChild(div);
+  });
 }
-function personName(id){return currentPeople[id]?.name||"नाम उपलब्ध नहीं";}
-function childrenOf(id){
-  // मुख्य वंश-रेखा केवल primaryParentId से चलेगी। otherParentId शाखा/जीवनसाथी
-  // की पहचान के लिए है; दोनों से recursion करने पर वही बच्चा दो बार दिखता था।
-  return Object.entries(currentPeople).filter(([,p])=>p.primaryParentId===id);
-}
+/* 7. स्वीकृत पीपल वंश-वृक्ष रेंडरिंग */
+function personName(id){ return currentPeople[id]?.name || "नाम उपलब्ध नहीं"; }
+function childrenOf(id){ return Object.entries(currentPeople).filter(([,p])=>p.primaryParentId===id); }
 function branchGroups(id){
   const groups={};
   childrenOf(id).forEach(([childId,p])=>{
-    const coParent=p.primaryParentId===id?p.otherParentId:p.primaryParentId;
-    const key=coParent||"unknown";
-    (groups[key] ||= []).push({id:childId,person:p});
+    const coParent = p.primaryParentId===id ? p.otherParentId : p.primaryParentId;
+    const key = coParent || "unknown";
+    (groups[key] ||= []).push({id:childId, person:p});
   });
   return groups;
 }
-function appendTree(box,id,depth=0,visited=new Set()){
-  if(depth>8||visited.has(id))return;
-  const nextVisited=new Set(visited);nextVisited.add(id);
-  const groups=branchGroups(id),keys=Object.keys(groups);
-  if(!keys.length){const p=document.createElement("p");p.className="notice";p.textContent="इस व्यक्ति के नीचे अभी कोई संतान-रिकॉर्ड लिंक नहीं है।";box.appendChild(p);return;}
-  Object.entries(groups).forEach(([coParent,children])=>{
-    const branch=document.createElement("div");branch.className="tree-branch";
-    const heading=document.createElement("p");heading.className="notice";
-    heading.textContent=coParent==="unknown"?"दूसरे अभिभावक का रिकॉर्ड नहीं चुना गया":"दूसरी शाखा / जीवनसाथी: "+personName(coParent);
-    branch.appendChild(heading);
-    children.forEach(({id:childId,person})=>{
-      const item=document.createElement("div");item.className="tree-person";item.dataset.gender=person.gender||"";item.textContent=person.name||"बिना नाम";item.title="व्यक्ति का नाम — पीपल पत्ता";
-      const number=document.createElement("span");number.className="leaf-number";number.textContent=(person.gender==="महिला"?"बेटी ":person.gender==="पुरुष"?"बेटा ":"संतान ")+String(children.indexOf(children.find(x=>x.id===childId))+1);item.appendChild(number);branch.appendChild(item);
-      const sub=document.createElement("div");sub.className="tree";
-      appendTree(sub,childId,depth+1,nextVisited);branch.appendChild(sub);
-    });
-    box.appendChild(branch);
+
+function makeLeaf(id, p, relation=""){
+  const leaf = document.createElement("button");
+  leaf.type = "button";
+  leaf.className = "tree-person";
+  if(p.paymentStatus === "लंबित") leaf.classList.add("unpaid-lock");
+  leaf.dataset.gender = p.gender || "";
+
+  const symbol = document.createElement("span");
+  symbol.className = "leaf-religion";
+  symbol.textContent = religionSymbol(p.religion);
+
+  const name = document.createElement("span");
+  name.className = "leaf-name";
+  name.textContent = p.name || "बिना नाम";
+
+  const meta = document.createElement("span");
+  meta.className = "leaf-meta";
+  const badgeText = p.isSuccessor==="हाँ" && p.successorApproval==="पुष्ट" ? "पुष्ट उत्तराधिकारी" : (p.isSuccessor==="हाँ" ? "उत्तराधिकारी (लंबित)" : relation);
+  meta.textContent = [badgeText, p.gender, p.paymentStatus==="लंबित"?"🔒 लंबित":""].filter(Boolean).join(" • ");
+
+  leaf.append(symbol, name, meta);
+  leaf.title = `${p.name||"व्यक्ति"} — टैप करके पूरा विवरण देखें`;
+  leaf.addEventListener("click", ()=>{
+    const card = document.querySelector(`[data-person-card="${id}"]`);
+    if(card){
+      card.scrollIntoView({behavior:"smooth", block:"center"});
+      const b = card.querySelector(".person-open");
+      if(b) b.click();
+    }
   });
-}
-function makeLeaf(id,p,relation=""){
-  const leaf=document.createElement("button");leaf.type="button";leaf.className="tree-person";leaf.dataset.gender=p.gender||"";
-  const symbol=document.createElement("span");symbol.className="leaf-religion";symbol.textContent=religionSymbol(p.religion);symbol.setAttribute("aria-label",p.religion||"धर्म नहीं चुना");
-  const name=document.createElement("span");name.className="leaf-name";name.textContent=p.name||"बिना नाम";
-  const meta=document.createElement("span");meta.className="leaf-meta";meta.textContent=[relation,p.gender,p.isSuccessor==="हाँ"?"वंश उत्तराधिकारी":p.lineageBranch].filter(Boolean).join(" • ");
-  leaf.append(symbol,name,meta);leaf.title=`${p.name||"व्यक्ति"} — ${p.religion||"धर्म नहीं चुना"}`;
-  leaf.addEventListener("click",()=>{const card=document.querySelector(`[data-person-card="${id}"]`);if(card){card.scrollIntoView({behavior:"smooth",block:"center"});const b=card.querySelector(".person-open");if(b)b.click();}});
   return leaf;
 }
-function makeAddLeaf(parentId,system,relation,mode="child"){
-  const leaf=document.createElement("button");leaf.type="button";leaf.className="tree-person add-leaf blurred-leaf";
-  const plus=document.createElement("span");plus.className="leaf-plus";plus.textContent="＋";
-  const label=document.createElement("span");label.className="leaf-name";label.textContent="नया पत्ता जोड़ें";
-  const meta=document.createElement("span");meta.className="leaf-meta";meta.textContent=relation;
-  leaf.append(plus,label,meta);
-  leaf.addEventListener("click",()=>{
-    cancelEdit();pendingAncestorForId=mode==="ancestor"?parentId:null;
-    $("personEntryPanel").classList.remove("hidden");$("familySystem").value=system;updateParentLabel();fillParents();
-    const anchorPerson=currentPeople[parentId];
-    if(anchorPerson){$("area").value=anchorPerson.area||"";$("family").value=anchorPerson.family||"";}
-    if(mode==="child"&&parentId){$("primaryParentId").value=parentId;}
-    if(mode==="ancestor"){$("primaryParentId").value="";$("otherParentId").value="";}
-    const expected=system==="मातृसत्तात्मक"?"महिला":"पुरुष";$("gender").value=expected;
-    $("personForm").scrollIntoView({behavior:"smooth",block:"start"});$("name").focus();
-  });return leaf;
+
+function makeAddLeaf(parentId, system, relation, mode="child"){
+  const leaf = document.createElement("button");
+  leaf.type = "button";
+  leaf.className = "tree-person add-leaf blurred-leaf";
+  const plus = document.createElement("span"); plus.className = "leaf-plus"; plus.textContent = "＋";
+  const label = document.createElement("span"); label.className = "leaf-name"; label.textContent = "नया पत्ता जोड़ें";
+  const meta = document.createElement("span"); meta.className = "leaf-meta"; meta.textContent = relation;
+  leaf.append(plus, label, meta);
+  leaf.addEventListener("click", ()=>{
+    cancelEdit();
+    pendingAncestorForId = mode==="ancestor" ? parentId : null;
+    $("personEntryPanel").classList.remove("hidden");
+    $("familySystem").value = system;
+    updateParentLabel(); fillParents();
+    const anchorPerson = currentPeople[parentId];
+    if(anchorPerson){
+      $("area").value = anchorPerson.area || "";
+      $("village").value = anchorPerson.village || anchorPerson.area || "";
+      $("family").value = anchorPerson.family || "";
+    }
+    if(mode==="child" && parentId) $("primaryParentId").value = parentId;
+    if(mode==="ancestor"){ $("primaryParentId").value = ""; $("otherParentId").value = ""; }
+    $("gender").value = system==="मातृसत्तात्मक" ? "महिला" : "पुरुष";
+    $("personForm").scrollIntoView({behavior:"smooth", block:"start"});
+    $("name").focus();
+  });
+  return leaf;
 }
-function renderLineage(box,id,depth=0,visited=new Set()){
-  if(depth>20||visited.has(id)||!currentPeople[id])return;
-  const p=currentPeople[id],system=p.familySystem||"पितृसत्तात्मक",expected=system==="मातृसत्तात्मक"?"महिला":"पुरुष";
-  const generation=document.createElement("div");generation.className="tree-generation";
-  const label=document.createElement("div");label.className="tree-generation-label";label.textContent=depth===0?"वंश की जड़ / आरंभिक पूर्वज":`पीढ़ी ${depth+1}`;generation.appendChild(label);
-  if(depth===0)generation.appendChild(makeAddLeaf(id,system,expected==="पुरुष"?"पिछले पुरुष पूर्वज जोड़ें":"पिछली महिला पूर्वज जोड़ें","ancestor"));
-  generation.appendChild(makeLeaf(id,p,depth===0?"मूल पूर्वज":"वंश की कड़ी"));
-  generation.appendChild(makeAddLeaf(id,system,expected==="पुरुष"?"अगली पीढ़ी: पुत्र":"अगली पीढ़ी: पुत्री","child"));
+
+function renderLineage(box, id, depth=0, visited=new Set()){
+  if(depth>20 || visited.has(id) || !currentPeople[id]) return;
+  const p = currentPeople[id], system = p.familySystem || "पितृसत्तात्मक", expected = system==="मातृसत्तात्मक" ? "महिला" : "पुरुष";
+  const generation = document.createElement("div"); generation.className = "tree-generation";
+  const label = document.createElement("div"); label.className = "tree-generation-label";
+  label.textContent = depth===0 ? "वंश की जड़ / आरंभिक पूर्वज" : `पीढ़ी ${depth+1}`;
+  generation.appendChild(label);
+
+  if(depth===0) generation.appendChild(makeAddLeaf(id, system, expected==="पुरुष"?"पिछले पुरुष पूर्वज जोड़ें":"पिछली महिला पूर्वज जोड़ें", "ancestor"));
+  generation.appendChild(makeLeaf(id, p, depth===0?"मूल पूर्वज":"वंश की कड़ी"));
+  generation.appendChild(makeAddLeaf(id, system, expected==="पुरुष"?"अगली पीढ़ी: पुत्र":"अगली पीढ़ी: पुत्री", "child"));
   box.appendChild(generation);
-  const nextVisited=new Set(visited);nextVisited.add(id);
-  const groups=branchGroups(id);
-  Object.entries(groups).forEach(([coParent,children])=>{
-    const branch=document.createElement("div");branch.className="tree-branch";
-    const heading=document.createElement("p");heading.className="tree-branch-title";
-    heading.textContent=coParent==="unknown"?"संतान की शाखा — दूसरा अभिभावक दर्ज नहीं":"जीवनसाथी / दूसरी शाखा: "+personName(coParent);
+
+  const nextVisited = new Set(visited); nextVisited.add(id);
+  const groups = branchGroups(id);
+  Object.entries(groups).forEach(([coParent, children])=>{
+    const branch = document.createElement("div"); branch.className = "tree-branch";
+    const heading = document.createElement("p"); heading.className = "tree-branch-title";
+    heading.textContent = coParent==="unknown" ? "संतान की शाखा" : "जीवनसाथी / विवाह शाखा: " + personName(coParent);
     branch.appendChild(heading);
-    children.forEach(({id:childId,person})=>{
-      if(nextVisited.has(childId))return;
-      const childWrap=document.createElement("div");childWrap.className="tree-child-branch";
-      renderLineage(childWrap,childId,depth+1,nextVisited);
+    children.forEach(({id:childId})=>{
+      if(nextVisited.has(childId)) return;
+      const childWrap = document.createElement("div"); childWrap.className = "tree-child-branch";
+      renderLineage(childWrap, childId, depth+1, nextVisited);
       branch.appendChild(childWrap);
     });
     box.appendChild(branch);
   });
 }
+
 function renderFamilyTree(){
-  const host=$("familyTree");if(!host)return;host.innerHTML="";
-  const entries=Object.entries(currentPeople);if(!entries.length){host.innerHTML='<div class="tree-card"><p class="notice">अभी इस खाते में कोई वंश रिकॉर्ड नहीं है। अपना पहला पूर्वज जोड़कर वंशवृक्ष शुरू करें।</p></div>';return;}
-  const roots=entries.filter(([id,p])=>!p.primaryParentId||!currentPeople[p.primaryParentId]);
-  const groups=new Map();roots.forEach(([id,p])=>{const key=[p.area||"",p.family||""].join("| ");if(!groups.has(key))groups.set(key,[]);groups.get(key).push([id,p]);});
-  groups.forEach((people,key)=>{
-    const title=document.createElement("h3");title.textContent=key.replace("|", " — ");host.appendChild(title);
+  const host = $("familyTree"); if(!host) return;
+  host.innerHTML = "";
+  const entries = Object.entries(currentPeople);
+  if(!entries.length){
+    host.innerHTML = '<div class="tree-card"><p class="notice">अभी इस खाते में कोई वंश रिकॉर्ड नहीं है। ऊपर "नया व्यक्ति / पूर्वज जोड़ें" दबाकर अपना पहला पूर्वज जोड़ें।</p></div>';
+    return;
+  }
+  const roots = entries.filter(([,p])=>!p.primaryParentId || !currentPeople[p.primaryParentId]);
+  const groups = new Map();
+  roots.forEach(([id,p])=>{
+    const key = [p.village||p.area||"", p.family||""].join(" — ");
+    if(!groups.has(key)) groups.set(key, []);
+    groups.get(key).push([id,p]);
+  });
+  groups.forEach((people, key)=>{
+    const title = document.createElement("h3"); title.textContent = key; host.appendChild(title);
     people.forEach(([id,p])=>{
-      const stage=document.createElement("div");stage.className="tree-stage";applyReligionBackground(stage,p.religion);
-      renderLineage(stage,id);host.appendChild(stage);
+      const stage = document.createElement("div"); stage.className = "tree-stage";
+      applyReligionBackground(stage, p.religion);
+      renderLineage(stage, id);
+      host.appendChild(stage);
     });
   });
-  if(!roots.length){host.innerHTML='<p class="notice">वंश की जड़ नहीं मिल पाई। कृपया पूर्वज के रिकॉर्ड में मुख्य अभिभावक लिंक जाँचें।</p>';}
 }
-async function showDetails(id,p,container){
-  const box=document.createElement("div");box.className="person";
-  applyReligionBackground(box,p.religion);
-  const title=document.createElement("strong");title.textContent=p.name||"बिना नाम";box.appendChild(title);
-  const editBtn=document.createElement("button");editBtn.type="button";editBtn.className="secondary";editBtn.textContent="रिकॉर्ड सुधारें";editBtn.addEventListener("click",()=>beginEdit(id,p));box.appendChild(editBtn);
-  const deleteBtn=document.createElement("button");deleteBtn.type="button";deleteBtn.className="danger";deleteBtn.textContent="रिकॉर्ड हटाएँ";deleteBtn.style.marginLeft="8px";deleteBtn.addEventListener("click",async()=>{
-    const linked=Object.entries(currentPeople).filter(([childId,x])=>childId!==id&&(x.primaryParentId===id||x.otherParentId===id));
-    if(linked.length){alert("यह रिकॉर्ड अभी नहीं हटाया जा सकता। इससे जुड़े "+linked.length+" व्यक्ति के रिकॉर्ड हैं। पहले उनके अभिभावक संबंध ठीक करें, ताकि वंशवृक्ष की शाखा न टूटे।");return;}
-    if(!confirm(`क्या ${p.name||"इस व्यक्ति"} का रिकॉर्ड हटाना चाहते हैं? यह वापस नहीं आएगा।`))return;
-    try{await set(child(ref(db,`users/${auth.currentUser.uid}/people`),id),null);status("formStatus","रिकॉर्ड हटाया गया।");await loadPeople();}
-    catch(err){status("formStatus","रिकॉर्ड नहीं हट पाया: "+err.message,true);}
-  });box.appendChild(deleteBtn);
-  [["क्षेत्र",p.area],["परिवार",p.family],["पिता",p.father],["माता",p.mother],["लिंग",p.gender],["परिवार व्यवस्था",p.familySystem],
-   ["मुख्य वंश-पूर्वज",p.primaryParentId?personName(p.primaryParentId):""],["दूसरे अभिभावक",p.otherParentId?personName(p.otherParentId):""],
-   ["पुत्रों के नाम",p.sons],["पुत्रियों के नाम",p.daughters],["जीवनसाथी",p.spouses],["विवाह स्थान",p.marriagePlace],
-   ["धर्म",p.religion],["धार्मिक परंपरा / आराध्य",p.tradition],["वंश उत्तराधिकारी",p.isSuccessor],["उत्तराधिकारी की पारिवारिक पुष्टि",p.successorApproval],["वंश शाखा",p.lineageBranch],["वंश आगे किससे चलेगा",p.lineageContinues],["शुल्क श्रेणी",p.feeCategory],["जाति",p.caste],["उपजाति",p.subCaste],
-   ["विशेष जानकारी",p.notes],["योगदानकर्ता",p.contributor],["योगदान राशि",p.amount?"₹"+p.amount:""]].forEach(([k,v])=>addDetail(box,k,v));
-  const [personPhoto,familyPhoto]=await Promise.all([signedUrl(p.personPhotoPath),signedUrl(p.familyPhotoPath)]);
-  for(const [url,alt] of [[personPhoto,"व्यक्ति की फोटो"],[familyPhoto,"परिवार की फोटो"]]){
-    if(url){const img=document.createElement("img");img.src=url;img.alt=alt;img.className="photo-preview";box.appendChild(img);}
-  }
-  const tree=document.createElement("div");tree.className="tree tree-stage";applyReligionBackground(tree,p.religion);
-  const ancestors=[];let pid=p.primaryParentId,guard=0,seen=new Set([id]);
-  while(pid&&currentPeople[pid]&&guard++<30&&!seen.has(pid)){seen.add(pid);ancestors.push(personName(pid));pid=currentPeople[pid].primaryParentId;}
-  addDetail(tree,"मुख्य वंश-रेखा के पूर्वज",ancestors.length?ancestors.join(" ← "):"पूर्वज रिकॉर्ड उपलब्ध नहीं");
-  const heading=document.createElement("h3");heading.textContent="संतान की शाखाएँ";tree.appendChild(heading);
-  appendTree(tree,id);
-  box.appendChild(tree);container.appendChild(box);
+/* 8. व्यक्ति का पूरा विवरण, संपादन, सॉफ्ट-डिलीट और रिकवरी */
+function addDetail(box, label, value){
+  if(value===undefined || value===null || String(value).trim()==="") return;
+  const p = document.createElement("p"), b = document.createElement("b");
+  b.textContent = label + ": ";
+  p.append(b, document.createTextNode(String(value)));
+  box.appendChild(p);
 }
-async function loadPeople(){
-  if(!auth.currentUser)return;
-  $("peopleList").textContent="रिकॉर्ड लोड हो रहे हैं...";
-  try{
-    const snap=await get(child(ref(db),`users/${auth.currentUser.uid}/people`));
-    currentPeople=snap.exists()?snap.val():{};fillParents();
-    const list=$("peopleList");list.innerHTML="";
-    const entries=Object.entries(currentPeople).reverse();
-    if(!entries.length){list.innerHTML='<p class="notice">अभी कोई रिकॉर्ड नहीं है। ऊपर फॉर्म भरकर पहला व्यक्ति जोड़ें।</p>';renderFamilyTree();return;}
-    entries.forEach(([id,p])=>{
-      const card=document.createElement("div");card.className="person";card.dataset.personCard=id;applyReligionBackground(card,p.religion);
-      const btn=document.createElement("button");btn.type="button";btn.className="secondary";btn.style.width="100%";
-      btn.classList.add("person-open");btn.textContent=`${religionSymbol(p.religion)?religionSymbol(p.religion)+"  ":""}${p.name||"बिना नाम"} — ${p.family||""}`;
-      const details=document.createElement("div");details.className="hidden";
-      btn.addEventListener("click",async()=>{
-        if(details.classList.contains("hidden")){
-          details.innerHTML='<p class="notice">विवरण लोड हो रहा है...</p>';details.classList.remove("hidden");
-          try{details.innerHTML="";await showDetails(id,p,details);}catch(err){details.textContent="विवरण नहीं खुला: "+err.message;}
-        }else details.classList.add("hidden");
-      });
 
-                    addDetail(card,"क्षेत्र",p.area);card.append(btn,details);list.appendChild(card);
-    });
-    renderFamilyTree();
-  }catch(err){$("peopleList").textContent="रिकॉर्ड लोड नहीं हो पाए: "+err.message;}
+async function showDetails(id, p, container){
+  const box = document.createElement("div"); box.className = "person";
+  applyReligionBackground(box, p.religion);
+
+  const title = document.createElement("strong"); title.textContent = p.name || "बिना नाम";
+  box.appendChild(title);
+
+  const vBadge = document.createElement("span");
+  vBadge.className = "badge " + (p.verificationStatus==="सत्यापित" ? "ok" : "warn");
+  vBadge.textContent = "सत्यापन: " + (p.verificationStatus || "असत्यापित");
+  box.appendChild(document.createTextNode(" "));
+  box.appendChild(vBadge);
+
+  const pBadge = document.createElement("span");
+  pBadge.className = "badge " + (p.paymentStatus==="भुगतान पूर्ण"||p.paymentStatus==="निःशुल्क बोनस" ? "ok" : "warn");
+  pBadge.textContent = "भुगतान: " + (p.paymentStatus || "निःशुल्क बोनस");
+  box.appendChild(pBadge);
+
+  const btnBar = document.createElement("div"); btnBar.className = "actions";
+  const editBtn = document.createElement("button"); editBtn.type="button"; editBtn.className="secondary"; editBtn.textContent="रिकॉर्ड सुधारें";
+  editBtn.addEventListener("click", ()=>beginEdit(id, p));
+
+  const deleteBtn = document.createElement("button"); deleteBtn.type="button"; deleteBtn.className="danger"; deleteBtn.textContent="रिकॉर्ड हटाएँ (रिकवरी योग्य)";
+  deleteBtn.addEventListener("click", async()=>{
+    const linked = Object.entries(currentPeople).filter(([childId,x])=>childId!==id && (x.primaryParentId===id || x.otherParentId===id));
+    if(linked.length){
+      alert("यह रिकॉर्ड अभी नहीं हटाया जा सकता। इससे जुड़े "+linked.length+" व्यक्ति के रिकॉर्ड हैं। पहले उनके अभिभावक संबंध बदलें।"); return;
+    }
+    if(!confirm(`क्या "${p.name}" का रिकॉर्ड हटाना चाहते हैं? आप इसे बाद में 'हटाए गए रिकॉर्ड' से वापस ला सकते हैं।`)) return;
+    try{
+      const updated = {...p, isDeleted:true, deletedAt:new Date().toISOString()};
+      await set(child(ref(db,`users/${auth.currentUser.uid}/people`), id), updated);
+      await logAudit("हटाया गया", id, p.name, p, updated);
+      status("formStatus","रिकॉर्ड सुरक्षित रूप से हटाया गया (रिकवरी सूची में उपलब्ध)।");
+      await loadPeople();
+    }catch(err){ status("formStatus","रिकॉर्ड नहीं हट पाया: "+err.message, true); }
+  });
+  btnBar.append(editBtn, deleteBtn);
+  box.appendChild(btnBar);
+
+  const casteText = p.hideCastePublicly ? "गोपनियता नियंत्रण से छिपाया गया" : p.caste;
+  const subCasteText = p.hideCastePublicly ? "गोपनियता नियंत्रण से छिपाया गया" : p.subCaste;
+
+  [
+    ["क्षेत्र", p.area], ["गाँव", p.village], ["परिवार", p.family],
+    ["जन्म / प्रचलित नाम", p.birthOrCommonName],
+    ["पिता", p.father], ["माता", p.mother],
+    ["जन्म तिथि", p.birthDate], ["जन्म स्थान", p.birthPlace],
+    ["मृत्यु तिथि", p.deathDate], ["मृत्यु स्थान", p.deathPlace],
+    ["लिंग", p.gender], ["परिवार व्यवस्था", p.familySystem],
+    ["मुख्य वंश-पूर्वज", p.primaryParentId ? personName(p.primaryParentId) : ""],
+    ["दूसरे अभिभावक", p.otherParentId ? personName(p.otherParentId) : ""],
+    ["पुत्रों के नाम", p.sons], ["पुत्रियों के नाम", p.daughters],
+    ["जीवनसाथी / पति", p.spouses], ["विवाह स्थान", p.marriagePlace], ["विवाह जानकारी", p.marriageNotes],
+    ["धर्म", p.religion], ["इष्ट देवता", p.ishtDevta], ["कुलदेवी", p.kuldevi], ["कुलदेवता", p.kuldevta],
+    ["धार्मिक परंपरा", p.tradition],
+    ["वंश उत्तराधिकारी", p.isSuccessor], ["उत्तराधिकारी पुष्टि", p.successorApproval],
+    ["वंश शाखा", p.lineageBranch], ["वंश आगे किससे चलेगा", p.lineageContinues],
+    ["जाति", casteText], ["उपजाति", subCasteText],
+    ["विशेष जानकारी", p.notes],
+    ["योगदानकर्ता", p.contributor], ["कुल योगदान राशि", p.amount ? "₹"+p.amount : ""]
+  ].forEach(([k,v])=>addDetail(box, k, v));
+
+  if(Array.isArray(p.contributions) && p.contributions.length){
+    const cList = p.contributions.map(c=>`${c.contributorName} (₹${c.amount} - ${c.status})`).join(" | ");
+    addDetail(box, "सभी योगदानों का विवरण", cList);
+  }
+
+  const [personPhoto, familyPhoto] = await Promise.all([signedUrl(p.personPhotoPath), signedUrl(p.familyPhotoPath)]);
+  for(const [url, alt] of [[personPhoto,"व्यक्ति की फोटो"],[familyPhoto,"परिवार की फोटो"]]){
+    if(url){ const img=document.createElement("img"); img.src=url; img.alt=alt; img.className="photo-preview"; box.appendChild(img); }
+  }
+  container.appendChild(box);
 }
-onAuthStateChanged(auth,async user=>{
+
+/* 9. खोज, फ़िल्टर, ऑडिट लॉग व रिकवरी सूची */
+function populateFilters(){
+  const areas = new Set(), families = new Set();
+  Object.values(currentPeople).forEach(p=>{
+    if(p.village || p.area) areas.add(p.village || p.area);
+    if(p.family) families.add(p.family);
+  });
+  const fa = $("filterArea"), ff = $("filterFamily");
+  const oldA = fa.value, oldF = ff.value;
+  fa.innerHTML = '<option value="">सभी क्षेत्र / गाँव</option>';
+  ff.innerHTML = '<option value="">सभी परिवार</option>';
+  areas.forEach(a=>{ const o=document.createElement("option"); o.value=a; o.textContent=a; fa.appendChild(o); });
+  families.forEach(f=>{ const o=document.createElement("option"); o.value=f; o.textContent=f; ff.appendChild(o); });
+  fa.value = oldA; ff.value = oldF;
+}
+
+function renderFilteredList(){
+  const q = val("searchQuery").toLowerCase();
+  const areaF = val("filterArea"), famF = val("filterFamily");
+  const list = $("peopleList"); list.innerHTML = "";
+
+  const entries = Object.entries(currentPeople).reverse().filter(([,p])=>{
+    if(areaF && (p.village||p.area) !== areaF) return false;
+    if(famF && p.family !== famF) return false;
+    if(q){
+      const hay = [p.name, p.birthOrCommonName, p.father, p.mother, p.family, p.village, p.area].join(" ").toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if(!entries.length){
+    list.innerHTML = '<p class="notice">कोई मेल खाता रिकॉर्ड नहीं मिला।</p>';
+    return;
+  }
+
+  entries.forEach(([id,p])=>{
+    const card = document.createElement("div"); card.className = "person"; card.dataset.personCard = id;
+    applyReligionBackground(card, p.religion);
+    const btn = document.createElement("button"); btn.type = "button"; btn.className = "secondary person-open"; btn.style.width = "100%";
+    btn.textContent = `${religionSymbol(p.religion)?religionSymbol(p.religion)+" ":""}${p.name||"बिना नाम"} — ${p.family||""} (${p.village||p.area||""})`;
+    const details = document.createElement("div"); details.className = "hidden";
+    btn.addEventListener("click", async()=>{
+      if(details.classList.contains("hidden")){
+        details.innerHTML = '<p class="notice">विवरण लोड हो रहा है...</p>'; details.classList.remove("hidden");
+        try{ details.innerHTML = ""; await showDetails(id, p, details); }catch(err){ details.textContent = "विवरण नहीं खुला: "+err.message; }
+      } else details.classList.add("hidden");
+    });
+    card.append(btn, details);
+    list.appendChild(card);
+  });
+}
+["searchQuery","filterArea","filterFamily"].forEach(id=>$(id).addEventListener("input", renderFilteredList));
+
+$("toggleDeletedBtn").addEventListener("click", ()=>{
+  const box = $("deletedListBox");
+  box.classList.toggle("hidden");
+  if(box.classList.contains("hidden")) return;
+  box.innerHTML = "<h3>हटाए गए रिकॉर्ड (पुनः वापस लाएँ)</h3>";
+  const delEntries = Object.entries(deletedPeople);
+  if(!delEntries.length){ box.innerHTML += '<p class="notice">कोई हटाया गया रिकॉर्ड नहीं है।</p>'; return; }
+  delEntries.forEach(([id,p])=>{
+    const row = document.createElement("div"); row.className = "person";
+    row.innerHTML = `<strong>${p.name}</strong> (${p.family}) — हटाया गया: ${new Date(p.deletedAt).toLocaleString("hi-IN")}`;
+    const restoreBtn = document.createElement("button"); restoreBtn.type="button"; restoreBtn.className="secondary"; restoreBtn.style.marginLeft="10px";
+    restoreBtn.textContent = "♻️ रिकॉर्ड वापस लाएँ";
+    restoreBtn.addEventListener("click", async()=>{
+      const restored = {...p, isDeleted:false, deletedAt:null};
+      await set(child(ref(db,`users/${auth.currentUser.uid}/people`), id), restored);
+      await logAudit("पुनः स्थापित", id, p.name, p, restored);
+      await loadPeople();
+    });
+    row.appendChild(restoreBtn);
+    box.appendChild(row);
+  });
+});
+
+$("toggleAuditBtn").addEventListener("click", ()=>{
+  const box = $("auditLogBox");
+  box.classList.toggle("hidden");
+  if(box.classList.contains("hidden")) return;
+  if(!auditLogs.length){ box.textContent = "अभी तक कोई बदलाव इतिहास दर्ज नहीं है।"; return; }
+  box.innerHTML = "<strong>सुधार और गतिविधि इतिहास (नवीनतम पहले):</strong><br>" +
+    auditLogs.slice().reverse().slice(0,25).map(l=>`• [${new Date(l.timestamp).toLocaleString("hi-IN")}] <b>${l.action}</b>: ${l.personName} (द्वारा: ${l.changedBy})`).join("<br>");
+});
+
+/* 10. एडमिन सेटिंग्स सेव और लोड */
+$("saveAdminCfgBtn").addEventListener("click", async()=>{
+  if(!auth.currentUser) return;
+  adminSettings = {
+    mainFee: Number($("cfgMainFee").value||101),
+    branchFee: Number($("cfgBranchFee").value||51),
+    freeEdits: Number($("cfgFreeEdits").value||10)
+  };
+  await set(ref(db, `users/${auth.currentUser.uid}/adminSettings`), adminSettings);
+  updateLineageFee(); updateQuotaBanner();
+  status("adminStatus","एडमिन शुल्क और सुधार सीमा नियम सुरक्षित हो गए।");
+});
+$("otpSetupInfo").addEventListener("click", ()=>{
+  status("adminStatus","तकनीकी स्थिति: 1) Firebase Realtime Database सक्रिय है। 2) मोबाइल OTP के लिए Firebase Console में Phone Auth + reCAPTCHA चालू करना शेष है। 3) पेमेंट के लिए Razorpay/Cashfree सर्वर वेबहुक जोड़ना शेष है।");
+});
+
+function updateQuotaBanner(){
+  const count = Object.keys(currentPeople).length;
+  const editsUsed = auditLogs.filter(x=>x.action==="संपादन").length;
+  const remEdits = Math.max(0, adminSettings.freeEdits - editsUsed);
+  $("quotaSummary").textContent = `परिवार स्थिति: कुल ${count} सदस्य दर्ज (1 निःशुल्क बोनस नाम शामिल) • निःशुल्क सुधार शेष: ${remEdits}/${adminSettings.freeEdits}`;
+}
+
+async function loadPeople(){
+  if(!auth.currentUser) return;
+  $("peopleList").textContent = "रिकॉर्ड लोड हो रहे हैं...";
+  try{
+    const uid = auth.currentUser.uid;
+    const [snapPeople, snapLogs, snapCfg] = await Promise.all([
+      get(child(ref(db), `users/${uid}/people`)),
+      get(child(ref(db), `users/${uid}/auditLogs`)),
+      get(child(ref(db), `users/${uid}/adminSettings`))
+    ]);
+    allPeopleRaw = snapPeople.exists() ? snapPeople.val() : {};
+    currentPeople = {}; deletedPeople = {};
+    Object.entries(allPeopleRaw).forEach(([id,p])=>{
+      if(p && p.isDeleted) deletedPeople[id] = p;
+      else if(p) currentPeople[id] = p;
+    });
+    auditLogs = snapLogs.exists() ? Object.values(snapLogs.val()) : [];
+    if(snapCfg.exists()){
+      adminSettings = {...adminSettings, ...snapCfg.val()};
+      $("cfgMainFee").value = adminSettings.mainFee;
+      $("cfgBranchFee").value = adminSettings.branchFee;
+      $("cfgFreeEdits").value = adminSettings.freeEdits;
+    }
+
+    fillParents();
+    populateFilters();
+    renderFilteredList();
+    renderFamilyTree();
+    checkPotentialDuplicates();
+    updateQuotaBanner();
+    updateLineageFee();
+  }catch(err){
+    $("peopleList").textContent = "रिकॉर्ड लोड नहीं हो पाए: " + err.message;
+  }
+}
+
+onAuthStateChanged(auth, async user=>{
   if(user){
-    $("loginStatus").textContent="लॉगिन सफल: "+(user.displayName||user.email||"Google खाता");
-    $("loginBtn").classList.add("hidden");$("logoutBtn").classList.remove("hidden");
-    // लॉगिन के तुरंत बाद पेड़ को मुख्य स्क्रीन बनाएं।
+    $("loginStatus").textContent = "लॉगिन सफल: " + (user.displayName || user.email || "Google खाता");
+    $("loginBtn").classList.add("hidden");
+    $("logoutBtn").classList.remove("hidden");
+    $("biometricBtn").classList.remove("hidden");
+    $("toggleAdminBtn").classList.remove("hidden");
     $("familyTreePanel").classList.remove("hidden");
     $("peopleRecordsPanel").classList.remove("hidden");
     await loadPeople();
-    requestAnimationFrame(()=>$("familyTreePanel").scrollIntoView({behavior:"smooth",block:"start"}));
+    requestAnimationFrame(()=>$("familyTreePanel").scrollIntoView({behavior:"smooth", block:"start"}));
   }else{
-    $("loginStatus").textContent="कृपया Google से लॉगिन करें।";
-    $("loginBtn").classList.remove("hidden");$("logoutBtn").classList.add("hidden");
+    $("loginStatus").textContent = "कृपया Google से लॉगिन करें।";
+    $("loginBtn").classList.remove("hidden");
+    $("logoutBtn").classList.add("hidden");
+    $("biometricBtn").classList.add("hidden");
+    $("toggleAdminBtn").classList.add("hidden");
     $("familyTreePanel").classList.add("hidden");
     $("peopleRecordsPanel").classList.add("hidden");
     $("personEntryPanel").classList.add("hidden");
-    currentPeople={};
-    $("peopleList").innerHTML='<p class="notice">लॉगिन करने के बाद रिकॉर्ड यहाँ दिखाई देंगे।</p>';
-    $("familyTree").innerHTML='<p class="notice">लॉगिन के बाद वंशवृक्ष खुलेगा।</p>';
-    fillParents();
+    $("adminPanel").classList.add("hidden");
+    $("similarityPanel").classList.add("hidden");
+    currentPeople = {};
   }
 });
-updateTradition();updateParentLabel();
 
-document.getElementById("otpSetupInfo")?.addEventListener("click",()=>{
-  const status=document.getElementById("otpStatus");
-  status.textContent="अगला तकनीकी चरण: Firebase Authentication में Phone provider चालू करना, reCAPTCHA जोड़ना, और OTP भेजने/सत्यापन की प्रक्रिया को टेस्ट करना। अभी कोई OTP भेजा नहीं गया है।";
-});
+updateReligionUI();
+updateParentLabel();
 </script>
 </body>
 </html>
