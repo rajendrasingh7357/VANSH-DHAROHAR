@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -77,7 +78,7 @@ header h1{letter-spacing:.4px;text-shadow:0 2px 5px #24160f66}
 <body>
 <header><h1>वंश धरोहर</h1><p>अपने पुरखों का इतिहास स्थायी रूप से सुरक्षित करें</p></header>
 <main>
-<section class="card">
+<section class="card" id="loginPanel">
 <h2>खाता</h2>
 <div id="loginStatus" class="status">कृपया Google खाते से लॉगिन करें।</div>
 <div class="actions">
@@ -86,8 +87,7 @@ header h1{letter-spacing:.4px;text-shadow:0 2px 5px #24160f66}
 </div>
 <p class="notice">अभी रिकॉर्ड केवल उसी लॉगिन खाते में दिखाई देते हैं जिससे वे जोड़े गए हैं। दूसरे परिवारों/खातों के साथ साझा वंश-वृक्ष अभी चालू नहीं है।</p>
 </section>
-
-<section class="card">
+<section class="card hidden" id="personEntryPanel">
 <h2>परिवार और व्यक्ति का विवरण</h2>
 <div id="editingNote" class="editing-note hidden">आप रिकॉर्ड में सुधार कर रहे हैं। सेव करने पर यही रिकॉर्ड अपडेट होगा। <button type="button" id="cancelEdit" class="secondary">सुधार रद्द करें</button></div>
 
@@ -108,6 +108,7 @@ header h1{letter-spacing:.4px;text-shadow:0 2px 5px #24160f66}
 </div>
 </div>
 </section>
+
 <form id="personForm">
 <div class="row">
 <div><label for="area">क्षेत्र / गाँव</label><input id="area" placeholder="उदाहरण: छांयण, पोकरण" required></div>
@@ -171,19 +172,19 @@ header h1{letter-spacing:.4px;text-shadow:0 2px 5px #24160f66}
 <div id="formStatus" class="status hidden"></div>
 </section>
 
-<section class="card tree-card" id="familyTreePanel">
+<section class="card tree-card hidden" id="familyTreePanel">
 <h2>🌳 आपका पीपल वंश-वृक्ष</h2>
-<p class="notice">परिवार के पुराने पूर्वज तने की जड़ से और नई पीढ़ियाँ शाखाओं पर दिखाई देंगी। पत्ते पर टैप करके विवरण खोलें।</p>
-<div id="familyTree"><p class="notice">लॉगिन करने के बाद आपका वंश-वृक्ष यहाँ दिखाई देगा।</p></div>
+<p class="notice">लॉगिन सफल हुआ। आपका वंशवृक्ष यहाँ खुलेगा। पत्ते पर टैप करके व्यक्ति का विवरण देखें।</p>
+<div class="tree-toolbar"><button type="button" id="treeAddPersonBtn">＋ नया व्यक्ति / पूर्वज जोड़ें</button></div>
+<div id="familyTree"><p class="notice">लॉगिन करने के बाद आपका वंशवृक्ष यहाँ दिखाई देगा।</p></div>
 </section>
 
-<section class="card">
+<section class="card hidden" id="peopleRecordsPanel">
 <h2>मेरे सुरक्षित किए गए रिकॉर्ड</h2>
 <p class="notice">किसी व्यक्ति के नाम पर टैप करके विवरण और उसकी वंश-शाखाएँ देखें। अलग जीवनसाथियों से हुई संतानों को अलग शाखाओं में दिखाने के लिए बच्चे के रिकॉर्ड में दोनों सही अभिभावक चुनना जरूरी है।</p>
 <div id="peopleList"><p class="notice">लॉगिन करने के बाद रिकॉर्ड यहाँ दिखाई देंगे।</p></div>
 </section>
 </main>
-
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
@@ -271,6 +272,8 @@ function fillParents(){
   });
   if(currentPeople[oldA])a.value=oldA;if(currentPeople[oldB])b.value=oldB;
 }
+  </script>
+  
 async function compressImage(file){
   if(!file)return null;
   if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("केवल JPG, PNG या WebP फोटो चुनें।");
@@ -303,6 +306,7 @@ function numbered(text){
 function autoNumberInput(id){const el=$(id);el.addEventListener("input",()=>{const lines=el.value.split(/\n/);el.value=lines.map((line,i)=>line.trim()?`${i+1}. ${line.replace(/^\d+[.)-]\s*/,"")}`:"").join("\n");});}
 autoNumberInput("sons");autoNumberInput("daughters");
 function beginEdit(id,p){
+  $("personEntryPanel").classList.remove("hidden");
   editingId=id;const map={area:p.area,family:p.family,name:p.name,father:p.father,mother:p.mother,gender:p.gender,familySystem:p.familySystem,primaryParentId:p.primaryParentId,otherParentId:p.otherParentId,sons:p.sons,daughters:p.daughters,spouses:p.spouses,marriagePlace:p.marriagePlace,religion:p.religion,tradition:p.tradition,caste:p.caste,subCaste:p.subCaste,notes:p.notes,contributor:p.contributor,amount:p.amount};
   Object.entries(map).forEach(([k,v])=>{if($(k))$(k).value=v||"";});
   $("consent").checked=true;updateTradition();updateParentLabel();$("editingNote").classList.remove("hidden");$("saveBtn").textContent="बदले हुए रिकॉर्ड को सुरक्षित करें";$("personForm").scrollIntoView({behavior:"smooth",block:"start"});
@@ -367,7 +371,14 @@ async function savePerson(e){
   finally{btn.disabled=false;btn.textContent="व्यक्ति का रिकॉर्ड सुरक्षित करें";}
 }
 $("personForm").addEventListener("submit",savePerson);
-
+$("treeAddPersonBtn").addEventListener("click",()=>{
+  if(!auth.currentUser){status("loginStatus","वंशवृक्ष खोलने के लिए पहले लॉगिन करें।",true);return;}
+  cancelEdit();
+  $("personEntryPanel").classList.remove("hidden");
+  $("personForm").scrollIntoView({behavior:"smooth",block:"start"});
+  $("name").focus({preventScroll:true});
+});
+  
 function addDetail(box,label,value){
   if(value===undefined||value===null||String(value).trim()==="")return;
   const p=document.createElement("p"),b=document.createElement("b");b.textContent=label+": ";p.append(b,document.createTextNode(String(value)));box.appendChild(p);
@@ -438,7 +449,7 @@ function renderLineage(box,id,depth=0,visited=new Set()){
 }
 function renderFamilyTree(){
   const host=$("familyTree");if(!host)return;host.innerHTML="";
-  const entries=Object.entries(currentPeople);if(!entries.length){host.innerHTML='<p class="notice">अभी कोई परिवार रिकॉर्ड नहीं है। पहला पूर्वज जोड़ने के लिए ऊपर फॉर्म भरें।</p>';return;}
+  const entries=Object.entries(currentPeople);if(!entries.length){host.innerHTML='<div class="tree-card"><p class="notice">अभी इस खाते में कोई वंश रिकॉर्ड नहीं है। अपना पहला पूर्वज जोड़कर वंशवृक्ष शुरू करें।</p></div>';return;}
   const roots=entries.filter(([id,p])=>!p.primaryParentId||!currentPeople[p.primaryParentId]);
   const groups=new Map();roots.forEach(([id,p])=>{const key=[p.area||"",p.family||""].join("| ");if(!groups.has(key))groups.set(key,[]);groups.get(key).push([id,p]);});
   groups.forEach((people,key)=>{
@@ -450,6 +461,7 @@ function renderFamilyTree(){
   });
   if(!roots.length){host.innerHTML='<p class="notice">वंश की जड़ नहीं मिल पाई। कृपया पूर्वज के रिकॉर्ड में मुख्य अभिभावक लिंक जाँचें।</p>';}
 }
+  
 async function showDetails(id,p,container){
   const box=document.createElement("div");box.className="person";
   applyReligionBackground(box,p.religion);
@@ -500,19 +512,30 @@ async function loadPeople(){
 }
 onAuthStateChanged(auth,async user=>{
   if(user){
-    $("loginStatus").textContent="लॉगिन है: "+(user.displayName||user.email||"Google खाता");
-    $("loginBtn").classList.add("hidden");$("logoutBtn").classList.remove("hidden");await loadPeople();
+    $("loginStatus").textContent="लॉगिन सफल: "+(user.displayName||user.email||"Google खाता");
+    $("loginBtn").classList.add("hidden");$("logoutBtn").classList.remove("hidden");
+    // लॉगिन के तुरंत बाद पेड़ को मुख्य स्क्रीन बनाएं।
+    $("familyTreePanel").classList.remove("hidden");
+    $("peopleRecordsPanel").classList.remove("hidden");
+    await loadPeople();
+    requestAnimationFrame(()=>$("familyTreePanel").scrollIntoView({behavior:"smooth",block:"start"}));
   }else{
-    $("loginStatus").textContent="कृपया Google खाते से लॉगिन करें।";
-    $("loginBtn").classList.remove("hidden");$("logoutBtn").classList.add("hidden");currentPeople={};
-    $("peopleList").innerHTML='<p class="notice">लॉगिन करने के बाद रिकॉर्ड यहाँ दिखाई देंगे।</p>';fillParents();
+    $("loginStatus").textContent="कृपया Google से लॉगिन करें।";
+    $("loginBtn").classList.remove("hidden");$("logoutBtn").classList.add("hidden");
+    $("familyTreePanel").classList.add("hidden");
+    $("peopleRecordsPanel").classList.add("hidden");
+    $("personEntryPanel").classList.add("hidden");
+    currentPeople={};
+    $("peopleList").innerHTML='<p class="notice">लॉगिन करने के बाद रिकॉर्ड यहाँ दिखाई देंगे।</p>';
+    $("familyTree").innerHTML='<p class="notice">लॉगिन के बाद वंशवृक्ष खुलेगा।</p>';
+    fillParents();
   }
 });
 updateTradition();updateParentLabel();
 
 document.getElementById("otpSetupInfo")?.addEventListener("click",()=>{
   const status=document.getElementById("otpStatus");
-  status.textContent="अगला तकनीकी चरण: Firebase Authentication में Phone provider चालू करना, reCAPTCHA जोड़ना, और OTP भेजने/सत्यापन की प्रक्रिया को टेस्ट करना। अभी कोई OTP भेजा नहीं गया है।";
+  status.textContent="अगला तकनीकी चरण: Firebase Authentication में Phone provider चालू करना, reCAPTCHA जोड़ना, और OTP भेजने/सत्यापन की प्रक्रिया को टेस्ट करना। अभी कोई OTP नहीं भेजा गया है।";
 });
 </script>
 </body>
