@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -64,7 +63,7 @@ header h1{letter-spacing:.4px;text-shadow:0 2px 5px #24160f66}
 .tree-person .leaf-religion{font-size:17px;line-height:1.1;color:#74531d;text-shadow:0 1px 2px #fff9;z-index:1}
 .tree-person .leaf-name{font-size:14px;font-weight:800;z-index:1;overflow-wrap:anywhere}
 .tree-person .leaf-meta{font-size:10px;font-weight:700;opacity:.85;z-index:1}
-.add-leaf{background:radial-gradient(ellipse at 35% 25%,#f5f5cfaa,#b9c99c99 60%,#8aab7c88);color:#526344;border:1px dashed #78956b;filter:blur(.15px);font-weight:700;cursor:pointer}
+.add-leaf{background:radial-gradient(ellipse at 35% 25%,#f5f5cfaa,#b9c99c99 60%,#8aab7c88);color:#526344;border:1px dashed #78956b;font-weight:700;cursor:pointer}
 .add-leaf .leaf-plus{font-size:25px;line-height:1;color:#416b3d}
 .tree-person:focus-visible{outline:3px solid #d18a32;outline-offset:3px}
 .tree-toolbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0 14px}
@@ -85,8 +84,9 @@ header h1{letter-spacing:.4px;text-shadow:0 2px 5px #24160f66}
 <button id="loginBtn" class="secondary" type="button">Google से लॉगिन</button>
 <button id="logoutBtn" class="secondary hidden" type="button">लॉगआउट</button>
 </div>
-<p class="notice">अभी रिकॉर्ड केवल उसी लॉगिन खाते में दिखाई देते हैं जिससे वे जोड़े गए हैं। दूसरे परिवारों/खातों के साथ साझा वंश-वृक्ष अभी चालू नहीं है।</p>
+<p class="notice">अभी रिकॉर्ड केवल उसी लॉगिन खाते में दिखाई देते हैं जिससे वे जोड़े गए हैं। दूसरे परिवारों/खातों के साथ साझा वंश-वृक्ष अभी चालू नहीं है। OTP, फिंगरप्रिंट और वास्तविक ऑनलाइन भुगतान अभी सक्रिय नहीं हैं।</p>
 </section>
+
 <section class="card hidden" id="personEntryPanel">
 <h2>परिवार और व्यक्ति का विवरण</h2>
 <div id="editingNote" class="editing-note hidden">आप रिकॉर्ड में सुधार कर रहे हैं। सेव करने पर यही रिकॉर्ड अपडेट होगा। <button type="button" id="cancelEdit" class="secondary">सुधार रद्द करें</button></div>
@@ -108,7 +108,6 @@ header h1{letter-spacing:.4px;text-shadow:0 2px 5px #24160f66}
 </div>
 </div>
 </section>
-
 <form id="personForm">
 <div class="row">
 <div><label for="area">क्षेत्र / गाँव</label><input id="area" placeholder="उदाहरण: छांयण, पोकरण" required></div>
@@ -176,7 +175,7 @@ header h1{letter-spacing:.4px;text-shadow:0 2px 5px #24160f66}
 <h2>🌳 आपका पीपल वंश-वृक्ष</h2>
 <p class="notice">लॉगिन सफल हुआ। आपका वंशवृक्ष यहाँ खुलेगा। पत्ते पर टैप करके व्यक्ति का विवरण देखें।</p>
 <div class="tree-toolbar"><button type="button" id="treeAddPersonBtn">＋ नया व्यक्ति / पूर्वज जोड़ें</button></div>
-<div id="familyTree"><p class="notice">लॉगिन करने के बाद आपका वंशवृक्ष यहाँ दिखाई देगा।</p></div>
+<div id="familyTree"><p class="notice">लॉगिन करने के बाद आपका वंश-वृक्ष यहाँ दिखाई देगा।</p></div>
 </section>
 
 <section class="card hidden" id="peopleRecordsPanel">
@@ -185,6 +184,7 @@ header h1{letter-spacing:.4px;text-shadow:0 2px 5px #24160f66}
 <div id="peopleList"><p class="notice">लॉगिन करने के बाद रिकॉर्ड यहाँ दिखाई देंगे।</p></div>
 </section>
 </main>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
@@ -272,8 +272,6 @@ function fillParents(){
   });
   if(currentPeople[oldA])a.value=oldA;if(currentPeople[oldB])b.value=oldB;
 }
-  </script>
-  
 async function compressImage(file){
   if(!file)return null;
   if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("केवल JPG, PNG या WebP फोटो चुनें।");
@@ -378,7 +376,8 @@ $("treeAddPersonBtn").addEventListener("click",()=>{
   $("personForm").scrollIntoView({behavior:"smooth",block:"start"});
   $("name").focus({preventScroll:true});
 });
-  
+
+
 function addDetail(box,label,value){
   if(value===undefined||value===null||String(value).trim()==="")return;
   const p=document.createElement("p"),b=document.createElement("b");b.textContent=label+": ";p.append(b,document.createTextNode(String(value)));box.appendChild(p);
@@ -430,7 +429,7 @@ function makeAddLeaf(parentId,system,relation){
   const label=document.createElement("span");label.className="leaf-name";label.textContent="जोड़ें";
   const meta=document.createElement("span");meta.className="leaf-meta";meta.textContent=relation;
   leaf.append(plus,label,meta);leaf.addEventListener("click",()=>{
-    cancelEdit();$("familySystem").value=system;updateParentLabel();if(parentId){$("primaryParentId").value=parentId;}
+    cancelEdit();$("personEntryPanel").classList.remove("hidden");$("familySystem").value=system;updateParentLabel();fillParents();if(parentId){$("primaryParentId").value=parentId;}
     $("personForm").scrollIntoView({behavior:"smooth",block:"start"});$("name").focus();
   });return leaf;
 }
@@ -441,7 +440,7 @@ function renderLineage(box,id,depth=0,visited=new Set()){
   const label=document.createElement("div");label.className="tree-generation-label";label.textContent=depth===0?"वंश की जड़ / आरंभिक पूर्वज":`पीढ़ी ${depth+1}`;generation.appendChild(label);
   if(depth===0)generation.appendChild(makeAddLeaf("",system,"पुराना पूर्वज जोड़ें"));
   generation.appendChild(makeLeaf(id,p,depth===0?"मूल पूर्वज":"वंश की मुख्य कड़ी"));
-  const children=Object.entries(currentPeople).filter(([childId,c])=>childId!==id&&c.primaryParentId===id&&c.gender===expected);
+  const children=Object.entries(currentPeople).filter(([childId,c])=>childId!==id&&c.primaryParentId===id);
   generation.appendChild(makeAddLeaf(id,system,expected==="पुरुष"?"अगली पीढ़ी: पुत्र":"अगली पीढ़ी: पुत्री"));
   box.appendChild(generation);
   const nextVisited=new Set(visited);nextVisited.add(id);
@@ -461,7 +460,6 @@ function renderFamilyTree(){
   });
   if(!roots.length){host.innerHTML='<p class="notice">वंश की जड़ नहीं मिल पाई। कृपया पूर्वज के रिकॉर्ड में मुख्य अभिभावक लिंक जाँचें।</p>';}
 }
-  
 async function showDetails(id,p,container){
   const box=document.createElement("div");box.className="person";
   applyReligionBackground(box,p.religion);
@@ -535,7 +533,7 @@ updateTradition();updateParentLabel();
 
 document.getElementById("otpSetupInfo")?.addEventListener("click",()=>{
   const status=document.getElementById("otpStatus");
-  status.textContent="अगला तकनीकी चरण: Firebase Authentication में Phone provider चालू करना, reCAPTCHA जोड़ना, और OTP भेजने/सत्यापन की प्रक्रिया को टेस्ट करना। अभी कोई OTP नहीं भेजा गया है।";
+  status.textContent="अगला तकनीकी चरण: Firebase Authentication में Phone provider चालू करना, reCAPTCHA जोड़ना, और OTP भेजने/सत्यापन की प्रक्रिया को टेस्ट करना। अभी कोई OTP भेजा नहीं गया है।";
 });
 </script>
 </body>
