@@ -52,38 +52,38 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .tree-viewport{overflow:auto;border-radius:16px;border:2px solid #c4974b;background:#f5e6c8;position:relative;min-height:660px;box-shadow:inset 0 0 32px #9e723233}
 .tree-zoom-inner{transform-origin:top center;transition:transform .15s ease;min-width:100%}
 
-/* tree-bg.png आधारित मुख्य मंच: आधार पर वास्तविक चित्र, ऊपर नाम जुड़ने पर बढ़ती शाखाएँ */
-.tree-stage{position:relative;min-height:680px;padding:46px 12px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background-color:#f6e8cb;background-image:radial-gradient(circle at 50% 24%,#fffef999 0%,#f5e6c855 55%,transparent 100%),url('tree-bg.png');background-repeat:no-repeat;background-position:center bottom;background-size:100% auto}
+/* मुख्य वृक्ष मंच: अंतर्निर्मित कलात्मक कैनवास + गतिशील टहनियाँ */
+.tree-stage{position:relative;min-height:680px;padding:42px 10px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:#f5e6c8;overflow:hidden}
+.tree-art-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
 .branch-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 
-.tree-canopy{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:14px}
-.tree-branch{position:relative;z-index:2;margin:8px 0 10px;padding:10px 6px 2px;display:inline-block;min-width:210px}
-.tree-branch-title{font-size:11px;font-weight:700;color:#593312;background:#fffaf0f2;border:1px solid #c4974b;display:table;margin:0 auto 6px;padding:2px 10px;border-radius:12px;box-shadow:0 2px 4px #00000014}
-.tree-children-flex{display:flex;justify-content:center;align-items:flex-start;flex-wrap:wrap;gap:14px}
-.tree-child-branch{position:relative;padding:0 4px}
+.tree-canopy{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:8px}
+.tree-branch{position:relative;z-index:2;margin:6px 0 8px;padding:8px 4px 2px;display:inline-block;min-width:190px}
+.tree-branch-title{font-size:10.5px;font-weight:700;color:#593312;background:#fffaf0f2;border:1px solid #c4974b;display:table;margin:0 auto 5px;padding:2px 9px;border-radius:12px;box-shadow:0 2px 4px #00000014}
+.tree-children-flex{display:flex;justify-content:center;align-items:flex-start;flex-wrap:wrap;gap:10px}
+.tree-child-branch{position:relative;padding:0 3px}
 
-/* क्रीम-सुनहरा पीपल का पत्ता कार्ड */
-.tree-person{position:relative;z-index:3;width:clamp(146px,40vw,182px);min-height:122px;margin:4px;padding:22px 20px 26px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#3d220c;background:radial-gradient(ellipse at 38% 28%,#fffef9 0%,#f7e8c8 56%,#dcc086 94%,#c29a54 100%);border:0;clip-path:polygon(50% 0%,56% 8%,68% 16%,81% 26%,92% 39%,96% 51%,89% 64%,77% 76%,64% 85%,52% 100%,40% 88%,26% 80%,13% 69%,5% 56%,7% 43%,18% 29%,32% 19%,44% 10%);filter:drop-shadow(0 5px 8px #3b210966);cursor:pointer;text-align:center;line-height:1.25;transition:transform .15s ease}
+/* संतुलित आकार का क्रीम-सुनहरा पीपल का पत्ता कार्ड ताकि पीछे का पेड़ साफ़ दिखे */
+.tree-person{position:relative;z-index:3;width:136px;min-height:104px;margin:3px;padding:17px 14px 20px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#3d220c;background:radial-gradient(ellipse at 38% 28%,#fffef9 0%,#f7e8c8 56%,#dcc086 94%,#c29a54 100%);border:0;clip-path:polygon(50% 0%,56% 8%,68% 16%,81% 26%,92% 39%,96% 51%,89% 64%,77% 76%,64% 85%,52% 100%,40% 88%,26% 80%,13% 69%,5% 56%,7% 43%,18% 29%,32% 19%,44% 10%);filter:drop-shadow(0 4px 6px #3b210959);cursor:pointer;text-align:center;line-height:1.2;transition:transform .15s ease}
 .tree-person:hover{transform:scale(1.06)}
-.tree-person:before{content:"";position:absolute;left:50%;top:12%;height:78%;width:1.6px;background:linear-gradient(#b38642,#7a521d);opacity:.65;pointer-events:none}
-.tree-person:after{content:"";position:absolute;inset:20% 18% 23%;background:repeating-linear-gradient(160deg,transparent 0 12px,#a67c3c 13px 14px,transparent 15px 24px);opacity:.22;clip-path:polygon(50% 0,100% 30%,80% 80%,50% 100%,20% 80%,0 30%);pointer-events:none}
-.tree-person[data-gender="पुरुष"]{outline:2.5px solid #486b8a;outline-offset:-8px}
-.tree-person[data-gender="महिला"]{outline:2.5px solid #9e4f66;outline-offset:-8px}
-.tree-person .leaf-religion{font-size:19px;font-weight:800;color:#734614;text-shadow:0 1px 0 #fff;z-index:4}
-.tree-person .leaf-name{font-size:15px;font-weight:800;color:#381e09;z-index:4;overflow-wrap:anywhere}
-.tree-person .leaf-sub{font-size:10.5px;font-weight:700;color:#6e4920;background:#f2dfb8d9;padding:1px 8px;border-radius:10px;margin-top:2px;z-index:4}
+.tree-person:before{content:"";position:absolute;left:50%;top:12%;height:78%;width:1.4px;background:linear-gradient(#b38642,#7a521d);opacity:.6;pointer-events:none}
+.tree-person[data-gender="पुरुष"]{outline:2px solid #486b8a;outline-offset:-7px}
+.tree-person[data-gender="महिला"]{outline:2px solid #9e4f66;outline-offset:-7px}
+.tree-person .leaf-religion{font-size:16px;font-weight:800;color:#734614;line-height:1;z-index:4}
+.tree-person .leaf-name{font-size:13.5px;font-weight:800;color:#381e09;z-index:4;overflow-wrap:anywhere}
+.tree-person .leaf-sub{font-size:9.5px;font-weight:700;color:#6e4920;background:#f2dfb8e6;padding:1px 7px;border-radius:10px;margin-top:1px;z-index:4}
 
 /* धुंधला पत्ता: अगली या पिछली पीढ़ी जोड़ने हेतु */
-.tree-person.blurred-leaf{background:radial-gradient(ellipse at 35% 25%,#fffdf7eb,#f2e4c7d6 58%,#d9c196bd 100%);color:#5e4122;opacity:.92;filter:drop-shadow(0 4px 6px #3b210944)}
+.tree-person.blurred-leaf{background:radial-gradient(ellipse at 35% 25%,#fffdf7eb,#f2e4c7d6 58%,#d9c196bd 100%);color:#5e4122;opacity:.92;filter:drop-shadow(0 3px 5px #3b210944)}
 .tree-person.blurred-leaf:hover{opacity:1}
-.tree-person.blurred-leaf .leaf-name{color:#4d3318;font-weight:800;font-size:13.5px}
-.tree-person.blurred-leaf .leaf-add-tag{background:#784819;color:#fffdf7;font-size:11px;padding:2px 9px;border-radius:12px;margin-top:2px;z-index:4}
+.tree-person.blurred-leaf .leaf-name{color:#4d3318;font-weight:800;font-size:12.5px}
+.tree-person.blurred-leaf .leaf-add-tag{background:#784819;color:#fffdf7;font-size:10px;padding:1.5px 8px;border-radius:12px;margin-top:1px;z-index:4}
 
 /* तने पर पहली बार वंश शुरू करने का विशेष शाही पत्ता */
-.tree-person.start-leaf{width:214px;min-height:140px;background:radial-gradient(ellipse at 38% 28%,#fffef9 0%,#f7e5bc 52%,#cfa459 100%);outline:2.5px dashed #6e4118;outline-offset:-9px}
+.tree-person.start-leaf{width:184px;min-height:130px;background:radial-gradient(ellipse at 38% 28%,#fffef9 0%,#f7e5bc 52%,#cfa459 100%);outline:2px dashed #6e4118;outline-offset:-8px}
 
-.root-base-zone{position:relative;z-index:3;margin-top:34px;padding-top:6px;display:flex;flex-direction:column;align-items:center}
-.root-caption{font-size:11.5px;font-weight:800;color:#4a290e;background:#fffaf0f5;border:1.5px solid #c4974b;padding:2px 11px;border-radius:12px;margin-bottom:3px;box-shadow:0 2px 5px #00000022}
+.root-base-zone{position:relative;z-index:3;margin-top:26px;padding-top:4px;display:flex;flex-direction:column;align-items:center}
+.root-caption{font-size:11px;font-weight:800;color:#4a290e;background:#fffaf0f5;border:1.5px solid #c4974b;padding:2px 10px;border-radius:12px;margin-bottom:2px;box-shadow:0 2px 5px #00000022}
 
 .modal-backdrop{position:fixed;inset:0;background:#291708cc;z-index:999;display:flex;align-items:center;justify-content:center;padding:12px;overflow-y:auto}
 .modal-card{background:#fffdf7;border:2px solid #cfa968;border-radius:16px;max-width:680px;width:100%;max-height:90vh;overflow-y:auto;padding:18px;box-shadow:0 10px 30px #0000004d;position:relative}
@@ -91,7 +91,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 
 @media(max-width:600px){
   .row,.row-3,.photo-row{grid-template-columns:1fr}
-  .tree-person{width:142px;min-height:112px;margin:3px 1px;padding:20px 16px 23px}
+  .tree-person{width:124px;min-height:96px;margin:2px 1px;padding:15px 12px 18px}
 }
 </style>
 </head>
@@ -117,7 +117,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
     </div>
   </div>
 
-  <!-- मुख्य स्क्रीन: tree-bg.png आधारित पीपल वंश-वृक्ष -->
+  <!-- मुख्य स्क्रीन: अंतर्निर्मित कलात्मक शाही राजस्थानी पीपल वंश-वृक्ष -->
   <section class="tree-card hidden" id="familyTreePanel">
     <div class="tree-header-bar">
       <div>
@@ -294,166 +294,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
     <div id="formStatus" class="status hidden"></div>
   </div>
 </div>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { getDatabase, ref, push, set, get, child } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyAUiueaPi4ca1eh6W8v2EXdpM8lGTVhrfA",
-  authDomain: "vansh-dharohar-ac6a8.firebaseapp.com",
-  databaseURL: "https://vansh-dharohar-ac6a8-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "vansh-dharohar-ac6a8",
-  storageBucket: "vansh-dharohar-ac6a8.firebasestorage.app",
-  messagingSenderId: "777911608543",
-  appId: "1:777911608543:web:b19b90ab010d5bc2bfb56a"
-};
-const SUPABASE_URL = "https://xxlxnuckavbfszemzqph.supabase.co";
-const SUPABASE_KEY = "sb_publishable_QwbcdbKRimuYjLDaq9a00Q_RK0LITYK";
-const BUCKET = "family-photos";
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getDatabase(app);
-const provider = new GoogleAuthProvider();
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
-  auth: {persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},
-  accessToken: async () => auth.currentUser ? await auth.currentUser.getIdToken() : null
-});
-
-let allPeople = {};
-let activeTreeRootId = null;
-let editingId = null;
-let pendingAncestorForId = null;
-let personFile = null, familyFile = null;
-let zoomLevel = 1;
-
-const $ = id => document.getElementById(id);
-const val = id => $(id) ? $(id).value.trim() : "";
-const status = (id, msg, err=false) => {
-  const el = $(id); el.textContent = msg; el.classList.remove("hidden");
-  el.style.background = err ? "#fbe5df" : "#f7ecd6";
-};
-
-function formatNumberedLines(text){
-  const lines = text.split("\n");
-  let counter = 1;
-  return lines.map((line, idx) => {
-    const clean = line.replace(/^\d+[.)-]\s*/, "");
-    if(clean.trim() !== "") return `${counter++}. ${clean}`;
-    return idx === lines.length - 1 ? "" : "";
-  }).join("\n");
-}
-function attachAutoNumbering(id){
-  const el = $(id);
-  el.addEventListener("focus", ()=>{ if(!el.value.trim()) el.value = "1. "; });
-  el.addEventListener("keydown", e=>{
-    if(e.key === "Enter"){
-      e.preventDefault();
-      const currentLines = el.value.split("\n").filter(l=>l.replace(/^\d+[.)-]\s*/,"").trim()!=="");
-      const nextNum = currentLines.length + 1;
-      el.value = currentLines.map((l,i)=>`${i+1}. ${l.replace(/^\d+[.)-]\s*/,"").trim()}`).join("\n") + `\n${nextNum}. `;
-    }
-  });
-  el.addEventListener("blur", ()=>{ el.value = formatNumberedLines(el.value); });
-}
-attachAutoNumbering("sons");
-attachAutoNumbering("daughters");
-
-function religionSymbol(r){
-  return ({"हिन्दू":"ॐ","मुस्लिम":"☾","सिख":"☬","जैन":"अहिंसा","ईसाई":"✝","बौद्ध":"☸","अन्य":"✧","बताना नहीं चाहते":""})[r]||"";
-}
-function updateReligionFields(){
-  const r = val("religion");
-  const sym = religionSymbol(r);
-  const prev = $("religionLeafPreview");
-  prev.dataset.symbol = sym;
-  prev.textContent = sym
-    ? `${sym}  "${r}" धर्म चुना गया — पत्तों पर "${sym}" चिह्न दिखाई देगा।`
-    : "धर्म चुनते ही यहाँ और पेड़ के पत्तों पर उसका चिह्न दिखाई देगा।";
-
-  $("hinduDeityRow").classList.toggle("hidden", r !== "हिन्दू");
-
-  const tContainer = $("traditionContainer");
-  if(r === "बताना नहीं चाहते"){
-    tContainer.classList.add("hidden");
-    $("tradition").value = "";
-    return;
-  }
-  tContainer.classList.remove("hidden");
-
-  const labels = {
-    "हिन्दू": ["धार्मिक संप्रदाय / गोत्र (वैकल्पिक)", "उदाहरण: शैव, वैष्णव, राठौड़, गौड़"],
-    "मुस्लिम": ["मज़हबी परंपरा / सिलसिला / दरगाह आस्था (वैकल्पिक)", "उदाहरण: सुन्नी, शिया, चिश्ती सिलसिला"],
-    "सिख": ["गुरु परंपरा / धार्मिक आस्था (वैकल्पिक)", "उदाहरण: गुरु नानक देव जी परंपरा"],
-    "जैन": ["तीर्थंकर / संप्रदाय / जैन परंपरा (वैकल्पिक)", "उदाहरण: श्वेतांबर, दिगंबर, तेरापंथ"],
-    "ईसाई": ["चर्च / संप्रदाय / धार्मिक आस्था (वैकल्पिक)", "उदाहरण: कैथोलिक, प्रोटेस्टेंट"],
-    "बौद्ध": ["बौद्ध परंपरा / संप्रदाय (वैकल्पिक)", "उदाहरण: थेरवाद, महायान, नवयान"],
-    "अन्य": ["धार्मिक आस्था / परंपरा (वैकल्पिक)", "अपनी धार्मिक परंपरा लिखें"]
-  };
-  const cfg = labels[r] || ["धार्मिक आस्था / परंपरा (वैकल्पिक)", "पहले धर्म चुनें"];
-  $("traditionLabel").textContent = cfg[0];
-  $("tradition").placeholder = cfg[1];
-}
-$("religion").addEventListener("change", updateReligionFields);
-
-$("loginBtn").addEventListener("click", async()=>{
-  try { await signInWithPopup(auth, provider); }
-  catch(e){
-    if(["popup-blocked","popup-closed-by-user","operation-not-supported-in-this-environment"].includes(e.code)){
-      try{ await signInWithRedirect(auth, provider); }catch(err){ status("loginStatus","लॉगिन समस्या: "+err.message,true); }
-    } else status("loginStatus","लॉगिन समस्या: "+e.message,true);
-  }
-});
-$("logoutBtn").addEventListener("click", ()=>signOut(auth));
-try{ await getRedirectResult(auth); }catch(e){}
-
-const applyZoom = () => $("treeZoomInner").style.transform = `scale(${zoomLevel})`;
-$("zoomInBtn").addEventListener("click", ()=>{ zoomLevel = Math.min(1.5, +(zoomLevel+0.15).toFixed(2)); applyZoom(); });
-$("zoomOutBtn").addEventListener("click", ()=>{ zoomLevel = Math.max(0.65, +(zoomLevel-0.15).toFixed(2)); applyZoom(); });
-$("zoomResetBtn").addEventListener("click", ()=>{ zoomLevel = 1; applyZoom(); });
-
-$("exportBackupBtn").addEventListener("click", ()=>{
-  const blob = new Blob([JSON.stringify({app:"वंश धरोहर", exportedAt:new Date().toISOString(), people:allPeople}, null, 2)], {type:"application/json"});
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
-  a.download = `vansh-dharohar-${new Date().toISOString().slice(0,10)}.json`; a.click();
-});
-
-function preview(file, imgId, kind){
-  const img = $(imgId);
-  if(!file){ img.src=""; img.classList.add("hidden"); if(kind==="person") personFile=null; else familyFile=null; return; }
-  img.src = URL.createObjectURL(file); img.classList.remove("hidden");
-  if(kind==="person") personFile=file; else familyFile=file;
-}
-$("personPhoto").addEventListener("change", e=>preview(e.target.files[0]||null, "personPreview", "person"));
-$("familyPhoto").addEventListener("change", e=>preview(e.target.files[0]||null, "familyPreview", "family"));
-
-async function compressImage(file){
-  if(!file) return null;
-  if(file.size > 10*1024*1024) throw new Error("फोटो 10 MB से छोटी चुनें।");
-  const bitmap = await createImageBitmap(file), max=1400, scale=Math.min(1, max/Math.max(bitmap.width,bitmap.height));
-  const canvas = document.createElement("canvas"); canvas.width=Math.round(bitmap.width*scale); canvas.height=Math.round(bitmap.height*scale);
-  canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height); bitmap.close?.();
-  return await new Promise(res=>canvas.toBlob(res,"image/jpeg",0.8));
-}
-async function uploadPhoto(file, kind){
-  if(!file) return null;
-  const blob = await compressImage(file);
-  const path = `${auth.currentUser.uid}/${Date.now()}-${kind}.jpg`;
-  const {error} = await supabase.storage.from(BUCKET).upload(path, blob, {contentType:"image/jpeg"});
-  if(error) throw new Error(error.message);
-  return path;
-}
-async function signedUrl(path){
-  if(!path) return "";
-  const {data} = await supabase.storage.from(BUCKET).createSignedUrl(path, 3600);
-  return data?.signedUrl || "";
-}
-function parseLineNames(text){
-  if(!text) return [];
-  return text.split(/\n+/).map(s=>s.replace(/^\d+[.)-]\s*/,"").trim()).filter(Boolean);
-}
 function openPersonForm(opts={}){
   editingId = opts.editId || null;
   pendingAncestorForId = opts.ancestorForId || null;
@@ -640,7 +480,126 @@ function createBlurredLeaf(labelName, tagText, religion, onClick){
   btn.addEventListener("click", onClick);
   return btn;
 }
-/* हर नए सदस्य के जुड़ने पर अभिभावक के पत्ते से संतान के पत्ते तक छालदार टहनियाँ और सजावटी पीपल के पत्ते उगाना */
+/* सीधे पेज के अंदर शाही राजस्थानी पीपल वृक्ष पेंट करने वाला इंजन (अब बाहरी फ़ाइल गायब होने की कोई समस्या नहीं) */
+function paintRoyalTreeArt(canvas, stage){
+  const W = Math.max(stage.offsetWidth || 600, 360);
+  const H = Math.max(stage.offsetHeight || 680, 660);
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d");
+
+  // 1. चर्मपत्र / शाही क्रीम पृष्ठभूमि
+  const bg = ctx.createRadialGradient(W/2, H*0.35, 30, W/2, H*0.48, Math.max(W,H)*0.75);
+  bg.addColorStop(0, "#fffef8");
+  bg.addColorStop(0.58, "#f5e6c8");
+  bg.addColorStop(1, "#dfc08c");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // 2. राजस्थानी मेहराब और कोनों की सुनहरी रेखा
+  ctx.strokeStyle = "#b8893d";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(14, 130);
+  ctx.quadraticCurveTo(14, 14, 110, 14);
+  ctx.lineTo(W - 110, 14);
+  ctx.quadraticCurveTo(W - 14, 14, W - 14, 130);
+  ctx.stroke();
+
+  // 3. धरती का टीला
+  const hillTop = H - 115;
+  const hill = ctx.createLinearGradient(0, hillTop, 0, H);
+  hill.addColorStop(0, "#c7ad79");
+  hill.addColorStop(0.5, "#9c7444");
+  hill.addColorStop(1, "#6b4823");
+  ctx.fillStyle = hill;
+  ctx.beginPath();
+  ctx.moveTo(0, H);
+  ctx.lineTo(0, H - 55);
+  ctx.quadraticCurveTo(W/2, hillTop, W, H - 55);
+  ctx.lineTo(W, H);
+  ctx.closePath();
+  ctx.fill();
+
+  function limb(x1, y1, cx, cy, x2, y2, w1, w2){
+    const a = Math.atan2(y2-y1, x2-x1) + Math.PI/2;
+    const g = ctx.createLinearGradient(x1-w1, y1, x1+w1, y2);
+    g.addColorStop(0, "#42230d");
+    g.addColorStop(0.35, "#7d4f28");
+    g.addColorStop(0.65, "#9c6a3e");
+    g.addColorStop(1, "#381c09");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.moveTo(x1-Math.cos(a)*w1/2, y1-Math.sin(a)*w1/2);
+    ctx.quadraticCurveTo(cx-Math.cos(a)*(w1+w2)/4, cy-Math.sin(a)*(w1+w2)/4, x2-Math.cos(a)*w2/2, y2-Math.sin(a)*w2/2);
+    ctx.lineTo(x2+Math.cos(a)*w2/2, y2+Math.sin(a)*w2/2);
+    ctx.quadraticCurveTo(cx+Math.cos(a)*(w1+w2)/4, cy+Math.sin(a)*(w1+w2)/4, x1+Math.cos(a)*w1/2, y1+Math.sin(a)*w1/2);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  const cx = W / 2;
+  const base = H - 85;
+  const crownY = Math.min(H * 0.44, base - 250);
+
+  // 4. जमीन में गहरी फैली भूरी जड़ें
+  [[cx-22, base-10, cx-95, base+15, cx-195, base+42, 20, 4],
+   [cx+22, base-10, cx+95, base+15, cx+195, base+42, 20, 4],
+   [cx-14, base-4, cx-65, base+30, cx-135, base+62, 15, 3],
+   [cx+14, base-4, cx+65, base+30, cx+135, base+62, 15, 3],
+   [cx-4, base, cx-22, base+42, cx-42, base+76, 12, 2.5],
+   [cx+4, base, cx+22, base+42, cx+42, base+76, 12, 2.5]].forEach(r=>limb(...r));
+
+  // 5. मोटा छालदार मुख्य तना
+  limb(cx, base+4, cx-4, (base+crownY)/2, cx, crownY, 64, 38);
+  ctx.strokeStyle = "rgba(42,20,7,0.55)";
+  ctx.lineWidth = 2;
+  for(let i=-3; i<=3; i++){
+    ctx.beginPath();
+    ctx.moveTo(cx+i*7, base-2);
+    ctx.bezierCurveTo(cx+i*5, (base+crownY)/2+20, cx-i*4, (base+crownY)/2-20, cx+i*3, crownY+10);
+    ctx.stroke();
+  }
+
+  // 6. मुख्य व द्वितीयक शाखाएँ
+  const spread = Math.min(W * 0.42, 270);
+  [[cx-6, crownY+35, cx-spread*0.55, crownY-45, cx-spread, crownY-135, 26, 6],
+   [cx+6, crownY+35, cx+spread*0.55, crownY-45, cx+spread, crownY-135, 26, 6],
+   [cx-3, crownY+10, cx-spread*0.35, crownY-105, cx-spread*0.62, crownY-215, 20, 5],
+   [cx+3, crownY+10, cx+spread*0.35, crownY-105, cx+spread*0.62, crownY-215, 20, 5],
+   [cx, crownY, cx-2, crownY-130, cx, crownY-245, 16, 4],
+   [cx-spread*0.48, crownY-48, cx-spread*0.8, crownY-55, cx-spread*1.05, crownY-38, 12, 3],
+   [cx+spread*0.48, crownY-48, cx+spread*0.8, crownY-55, cx+spread*1.05, crownY-38, 12, 3]].forEach(b=>limb(...b));
+
+  // 7. सजावटी सुनहरे और धानी पीपल के पत्ते
+  function drawLeaf(x, y, sc, ang, gold){
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(sc, sc);
+    const g = ctx.createRadialGradient(-3, -7, 1, 0, 0, 24);
+    if(gold){ g.addColorStop(0,"#fff8db"); g.addColorStop(0.55,"#d9b162"); g.addColorStop(1,"#9e742b"); }
+    else{ g.addColorStop(0,"#eef5cf"); g.addColorStop(0.55,"#a6b865"); g.addColorStop(1,"#6b7d36"); }
+    ctx.fillStyle = g; ctx.strokeStyle = "#5c3f18"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0,-20);
+    ctx.bezierCurveTo(12,-14,18,-2,14,9); ctx.bezierCurveTo(9,16,3,19,0,29);
+    ctx.bezierCurveTo(-3,19,-9,16,-14,9); ctx.bezierCurveTo(-18,-2,-12,-14,0,-20);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = "rgba(82,53,18,0.45)"; ctx.lineWidth = 0.8;
+    ctx.beginPath(); ctx.moveTo(0,-21); ctx.lineTo(0,21);
+    ctx.moveTo(0,-7); ctx.lineTo(8,-12); ctx.moveTo(0,-1); ctx.lineTo(-8,-6); ctx.stroke();
+    ctx.restore();
+  }
+
+  let s = 37;
+  const rnd = () => { s = (s*16807)%2147483647; return (s-1)/2147483646; };
+  for(let i=0; i<140; i++){
+    const t = (i/140)*Math.PI*1.32 - Math.PI*1.16;
+    const lx = cx + Math.cos(t)*(65 + rnd()*spread*0.95);
+    const ly = (crownY - 75) + Math.sin(t)*(45 + rnd()*175);
+    if(ly > crownY + 35 || ly < 28) continue;
+    drawLeaf(lx, ly, 0.56 + rnd()*0.38, t + Math.PI/2 + (rnd()-0.5)*0.85, i%3!==1);
+  }
+}
+
+/* नए नाम जुड़ने पर अभिभावक के पत्ते से संतान के पत्ते तक छालदार टहनियाँ जोड़ना */
 function drawDynamicBranches(stage, svg){
   const rect = stage.getBoundingClientRect();
   if(!rect.width || !rect.height) return;
@@ -654,28 +613,16 @@ function drawDynamicBranches(stage, svg){
       </linearGradient>
     </defs>`;
 
-  function twigLeaf(x, y, ang, gold){
-    const fill = gold ? "#d4aa59" : "#8fa356";
-    return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${ang}) scale(0.58)">
-      <path d="M0,-20 C12,-13 18,-2 14,9 C10,16 3,20 0,29 C-3,20 -10,16 -14,9 C-18,-2 -12,-13 0,-20 Z" fill="${fill}" stroke="#5c3f18" stroke-width="1.2" opacity="0.88"/>
-      <path d="M0,-16 L0,21" stroke="#5c3f18" stroke-width="0.9" opacity="0.6"/>
-    </g>`;
-  }
-
   function connectLeaves(parentEl, childEl, thickness){
     if(!parentEl || !childEl) return;
     const pR = parentEl.getBoundingClientRect();
     const cR = childEl.getBoundingClientRect();
     const x1 = pR.left + pR.width/2 - rect.left;
-    const y1 = pR.top + 16 - rect.top;
+    const y1 = pR.top + 14 - rect.top;
     const x2 = cR.left + cR.width/2 - rect.left;
-    const y2 = cR.bottom - 16 - rect.top;
+    const y2 = cR.bottom - 14 - rect.top;
     const midY = (y1 + y2) / 2;
-    const midX = (x1 + x2) / 2;
     paths += `<path d="M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}" stroke="url(#dynBark)" stroke-width="${thickness}" fill="none" stroke-linecap="round"/>`;
-    // नई उगती हुई टहनी के दोनों ओर छोटे सजावटी पीपल के पत्ते
-    paths += twigLeaf(midX - 18, midY - 4, -40, true);
-    paths += twigLeaf(midX + 18, midY + 4, 40, false);
   }
 
   stage.querySelectorAll(".tree-child-branch").forEach(branchWrap => {
@@ -683,7 +630,7 @@ function drawDynamicBranches(stage, svg){
     const childRow = branchWrap.querySelector(":scope > .tree-branch > .tree-children-flex");
     if(!parentLeaf || !childRow) return;
     const childLeaves = childRow.querySelectorAll(":scope > .tree-child-branch > .self-leaf-row > .tree-person, :scope > .blurred-leaf");
-    childLeaves.forEach(cLeaf => connectLeaves(parentLeaf, cLeaf, 8.5));
+    childLeaves.forEach(cLeaf => connectLeaves(parentLeaf, cLeaf, 8));
   });
 
   svg.innerHTML = paths;
@@ -755,6 +702,10 @@ function renderSingleTree(){
   const stage = document.createElement("div");
   stage.className = "tree-stage";
 
+  const artCanvas = document.createElement("canvas");
+  artCanvas.className = "tree-art-canvas";
+  stage.appendChild(artCanvas);
+
   const branchSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   branchSvg.setAttribute("class", "branch-svg");
   stage.appendChild(branchSvg);
@@ -775,6 +726,7 @@ function renderSingleTree(){
     startLeaf.addEventListener("click", ()=>openPersonForm({ mode: "start" }));
     stage.appendChild(startLeaf);
     host.appendChild(stage);
+    requestAnimationFrame(()=>paintRoyalTreeArt(artCanvas, stage));
     return;
   }
 
@@ -829,12 +781,17 @@ function renderSingleTree(){
   stage.appendChild(rootZone);
 
   host.appendChild(stage);
-  requestAnimationFrame(()=>drawDynamicBranches(stage, branchSvg));
+  requestAnimationFrame(()=>{
+    paintRoyalTreeArt(artCanvas, stage);
+    drawDynamicBranches(stage, branchSvg);
+  });
 }
 
 window.addEventListener("resize", ()=>{
   const stage = document.querySelector(".tree-stage");
+  const art = document.querySelector(".tree-art-canvas");
   const svg = document.querySelector(".branch-svg");
+  if(stage && art) paintRoyalTreeArt(art, stage);
   if(stage && svg) drawDynamicBranches(stage, svg);
 });
 
