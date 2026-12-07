@@ -11,9 +11,8 @@ body{margin:0;font-family:Arial,sans-serif;background:#f5ecda;color:#3d2410}
 header{background:radial-gradient(circle at 50% 18%,#fffef9,#f3e2c0);color:#4a290e;padding:14px 12px;text-align:center;border-bottom:2.5px solid #c79c52;box-shadow:0 3px 12px #4a290e1a}
 header h1{margin:0 0 4px;font-size:26px;font-weight:900;color:#4a290e}
 header p{margin:0;font-size:13px;color:#6e4722;font-weight:700}
-.lang-strip{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:8px}
-.lang-btn{padding:5px 14px;border-radius:20px;font-size:12.5px;font-weight:700;border:1.5px solid #b58334;background:#fffdf7;color:#5c3514;cursor:pointer}
-.lang-btn.active{background:#784819;color:#fffdf7}
+.lang-strip{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.lang-strip select{width:auto;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:700;border:1.5px solid #b58334;background:#fffdf7;color:#4a290e;cursor:pointer}
 main{max-width:760px;margin:10px auto;padding:0 8px 40px}
 .card{background:#fffdf7;border:1.5px solid #d9be8f;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 3px 10px #5c3a1612}
 h2{font-size:18px;margin:0 0 12px;color:#5e3514}
@@ -27,6 +26,7 @@ button{border:0;border-radius:9px;padding:11px 15px;font-size:14px;font-weight:7
 button:disabled{opacity:.6;cursor:not-allowed}
 .primary{background:linear-gradient(180deg,#8a5322,#663a14);color:#fffdf7;width:100%;margin-top:16px;font-size:16px;padding:13px;border:1px solid #c99e54}
 .secondary{background:#f3e4c8;color:#5c3514;border:1px solid #d9be8f}
+.green-btn{background:#e8f5e9;color:#1b5e20;border:1.5px solid #81c784}
 .danger{background:#fbe5df;color:#8a2417;border:1px solid #e0a399}
 .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700;margin:2px 4px 2px 0;background:#f5e6ca;color:#5e3514;border:1px solid #d4b682}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -95,8 +95,17 @@ button:disabled{opacity:.6;cursor:not-allowed}
   <h1 id="hdrTitle">वंश धरोहर</h1>
   <p id="hdrSub">अपने पुरखों का इतिहास स्थायी रूप से सुरक्षित करें</p>
   <div class="lang-strip">
-    <button type="button" class="lang-btn active" id="langHiBtn">हिन्दी</button>
-    <button type="button" class="lang-btn" id="langEnBtn">English</button>
+    <span style="font-size:12.5px;font-weight:700;color:#5c3514">🌐 भाषा / Language:</span>
+    <select id="languageSelect">
+      <option value="hi">हिन्दी</option>
+      <option value="en">English</option>
+      <option value="raj">राजस्थानी (मारवाड़ी)</option>
+      <option value="gu">ગુજરાતી (Gujarati)</option>
+      <option value="mr">मराठी (Marathi)</option>
+      <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+      <option value="bn">বাংলা (Bengali)</option>
+      <option value="ta">தமிழ் (Tamil)</option>
+    </select>
   </div>
 </header>
 <main>
@@ -112,7 +121,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
     </div>
   </div>
 
-  <!-- दूसरे परिवार से आए साझा वंशावली विलय अनुरोध -->
   <div id="incomingMergeBox" class="hidden"></div>
 
   <section class="tree-card hidden" id="familyTreePanel">
@@ -146,7 +154,21 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </section>
 </main>
 
-<!-- साझा वंश विलय मॉडल (दोनों परिवारों की सहमति से शाखा जोड़ना) -->
+<!-- अतिरिक्त योगदान बढ़ाने का मॉडल -->
+<div class="modal-backdrop hidden" id="extraContribModal">
+  <div class="modal-card" style="max-width:440px">
+    <button type="button" class="modal-close" id="closeExtraModal">रद्द करें ✕</button>
+    <h2 id="extraModalTitle">➕ अतिरिक्त योगदान जोड़ें</h2>
+    <div class="status" id="extraPersonSummary"></div>
+    <label for="extraDonorName">योगदानकर्ता का नाम *</label>
+    <input id="extraDonorName" placeholder="अपना नाम लिखें">
+    <label for="extraAddAmount">अतिरिक्त राशि (₹) *</label>
+    <input id="extraAddAmount" type="number" min="1" value="51">
+    <button type="button" class="primary" id="confirmExtraBtn">योगदान जोड़ें व सेव करें</button>
+  </div>
+</div>
+
+<!-- साझा वंश विलय मॉडल -->
 <div class="modal-backdrop hidden" id="mergeModal">
   <div class="modal-card">
     <button type="button" class="modal-close" id="closeMergeModal">बंद करें ✕</button>
@@ -279,7 +301,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
           <div><label for="amount" id="lblAmt">राशि (न्यूनतम ₹51) *</label><input id="amount" type="number" min="51" value="51" required></div>
           <div><label for="paymentStatus" id="lblPayStat">भुगतान स्थिति</label><select id="paymentStatus"><option value="भुगतान पूर्ण">भुगतान पूर्ण (स्थायी)</option><option value="लंबित">भुगतान लंबित</option></select></div>
         </div>
-        <small id="payNoteSmall">नाम स्थायी करने का न्यूनतम शुल्क ₹51 है। आप अपनी स्वेच्छा से ₹51 से अधिक (जैसे ₹101, ₹251, ₹501) भी योगदान कर सकते हैं; जमा राशि पत्ते पर नाम के नीचे दिखेगी।</small>
+        <small id="payNoteSmall">नाम स्थायी करने का न्यूनतम शुल्क ₹51 है। आप स्वेच्छा से अधिक भी योगदान कर सकते हैं; जमा राशि पत्ते पर नाम के नीचे दिखेगी।</small>
       </div>
       <input type="hidden" id="primaryParentId">
       <label><input id="consent" type="checkbox" style="width:auto" required> <span id="lblConsent">मेरे पास इस व्यक्ति की जानकारी जोड़ने की पारिवारिक सहमति है।</span></label>
@@ -317,7 +339,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
 });
 
 let currentLang = localStorage.getItem("vansh_lang") || "hi";
-let allPeople = {}, activeTreeRootId = null, editingId = null, pendingAncestorForId = null, personFile = null, familyFile = null, zoomLevel = 1;
+let allPeople = {}, activeTreeRootId = null, editingId = null, pendingAncestorForId = null, extraContribPersonId = null, personFile = null, familyFile = null, zoomLevel = 1;
 const $ = id => document.getElementById(id);
 const val = id => $(id) ? $(id).value.trim() : "";
 const status = (id, msg, err=false) => { const el = $(id); el.textContent = msg; el.classList.remove("hidden"); el.style.background = err ? "#fbe5df" : "#f7ecd6"; };
@@ -330,6 +352,7 @@ const I18N = {
     searchBtn: "🔍 खोज व सूची", clearBtn: "🗑️ टेस्ट डेटा साफ़ करें", logoutBtn: "लॉगआउट",
     viewDetails: "विवरण देखें", addTag: "जोड़ें", paidAmt: "स्थायी ₹", gen: "पीढ़ी",
     sons: "पुत्र", daughters: "पुत्रियाँ", startTree: "वंश शुरू करें", tapHere: "यहाँ टैप करें",
+    extraBtn: "➕ अतिरिक्त योगदान बढ़ाएँ", editBtn: "✏️ जानकारी सुधारें / संतान जोड़ें",
     lblArea: "क्षेत्र / तहसील *", lblVillage: "गाँव *", lblFamily: "परिवार का नाम *",
     lblSys: "परिवार की प्रकृति *", lblGender: "लिंग *", lblName: "व्यक्ति का पूरा नाम *",
     lblNick: "प्रचलित / जन्म नाम (वैकल्पिक)", lblFather: "पिता का नाम", lblMother: "माता का नाम",
@@ -350,6 +373,7 @@ const I18N = {
     searchBtn: "🔍 Search & List", clearBtn: "🗑️ Clear Test Data", logoutBtn: "Logout",
     viewDetails: "View Details", addTag: "Add", paidAmt: "Verified ₹", gen: "Generation",
     sons: "Sons", daughters: "Daughters", startTree: "Start Lineage", tapHere: "Tap Here",
+    extraBtn: "➕ Add Extra Contribution", editBtn: "✏️ Edit Details / Add Children",
     lblArea: "Area / Tehsil *", lblVillage: "Village *", lblFamily: "Family Name *",
     lblSys: "Lineage System *", lblGender: "Gender *", lblName: "Full Name *",
     lblNick: "Common / Birth Name (Optional)", lblFather: "Father's Name", lblMother: "Mother's Name",
@@ -362,6 +386,71 @@ const I18N = {
     lblAmt: "Amount (Min ₹51) *", lblPayStat: "Payment Status",
     lblConsent: "I have family consent to record this person's details.",
     saveBtn: "Pay ₹51+ & Save Permanently"
+  },
+  raj: {
+    hdrTitle: "वंश धरोहर", hdrSub: "आपणा पुरखां रो इतिहास सदा सारू सुरक्षित राखो",
+    loginPrompt: "भाषा चुन'र Google खाता सूं लॉगिन करो सा।", loggedInAs: "लॉगिन: ",
+    loginBtn: "Google सूं लॉगिन", mergeBtn: "🤝 साझो वंश जोड़ो", pdfBtn: "📄 वंशावली PDF (₹5)",
+    searchBtn: "🔍 नाम खोजो", clearBtn: "🗑️ टेस्ट डेटा हटाओ", logoutBtn: "लॉगआउट",
+    viewDetails: "विवरण देखो", addTag: "जोड़ो", paidAmt: "स्थायी ₹", gen: "पीढ़ी",
+    sons: "बेटा", daughters: "बेटियां", startTree: "वंश शुरू करो", tapHere: "अठे दबाओ",
+    extraBtn: "➕ वत्ता योगदान बढ़ाओ", editBtn: "✏️ जानकारी सुधारो / संतान जोड़ो",
+    lblArea: "क्षेत्र / तहसील *", lblVillage: "गाँव *", lblFamily: "परिवार रो नाम *",
+    lblSys: "वंश री रीत *", lblGender: "लिंग *", lblName: "पूरो नाम *",
+    lblNick: "घर रो नाम (वैकल्पिक)", lblFather: "पिता रो नाम", lblMother: "माता रो नाम",
+    lblSpouse: "जीवनसाथी रो नाम", lblMarriage: "ब्याव री जगह",
+    lblSons: "बेटां रा नाम", lblDaughters: "बेटियां रा नाम",
+    lblBirth: "जन्म साल", lblDeath: "स्वर्गवास साल",
+    lblReligion: "धर्म चुनो", lblCaste: "जाति", lblSubCaste: "उपजाति / गोत्र",
+    lblPPhoto: "व्यक्ति री फोटो", lblFPhoto: "परिवार री फोटो", lblNotes: "विशेष बातां",
+    payBoxTitle: "नाम स्थायी करण रो शुल्क (कम सूं कम ₹51)", lblContrib: "योगदानकर्ता रो नाम *",
+    lblAmt: "राशि (कम सूं कम ₹51) *", lblPayStat: "भुगतान स्थिति",
+    lblConsent: "म्हारे कनै परिवार री सहमति है।", saveBtn: "₹51+ भुगतान व जानकारी सेव करो"
+  },
+  gu: {
+    hdrTitle: "વંશ ધરોહર", hdrSub: "તમારા પૂર્વજોનો ઇતિહાસ કાયમી ધોરણે સુરક્ષિત કરો",
+    loginPrompt: "કૃપા કરીને ભાષા પસંદ કરી Google થી લોગિન કરો.", loggedInAs: "લોગિન: ",
+    loginBtn: "Google થી લોગિન", mergeBtn: "🤝 સહિયારો વંશ જોડો", pdfBtn: "📄 વંશાવળી PDF (₹5)",
+    searchBtn: "🔍 શોધો", clearBtn: "🗑️ ટેસ્ટ ડેટા સાફ કરો", logoutBtn: "લોગઆઉટ",
+    viewDetails: "વિગત જુઓ", addTag: "ઉમેરો", paidAmt: "કાયમી ₹", gen: "પેઢી",
+    sons: "પુત્રો", daughters: "પુત્રીઓ", startTree: "વંશ શરૂ કરો", tapHere: "અહીં ટેપ કરો",
+    extraBtn: "➕ વધારાનું યોગદાન ઉમેરો", editBtn: "✏️ વિગત સુધારો / સંતાન ઉમેરો"
+  },
+  mr: {
+    hdrTitle: "वंश धरोहर", hdrSub: "तुमच्या पूर्वजांचा इतिहास कायमस्वरूपी जतन करा",
+    loginPrompt: "कृपया भाषा निवडून Google खात्याने लॉगिन करा.", loggedInAs: "लॉगिन: ",
+    loginBtn: "Google ने लॉगिन करा", mergeBtn: "🤝 सामायिक वंश जोडा", pdfBtn: "📄 वंशावळ PDF (₹5)",
+    searchBtn: "🔍 शोधा", clearBtn: "🗑️ चाचणी डेटा पुसा", logoutBtn: "लॉगआउट",
+    viewDetails: "माहिती पहा", addTag: "जोडा", paidAmt: "कायम ₹", gen: "पिढी",
+    sons: "मुले", daughters: "मुली", startTree: "वंश सुरू करा", tapHere: "येथे टॅप करा",
+    extraBtn: "➕ अतिरिक्त योगदान वाढवा", editBtn: "✏️ माहिती बदला / मुले जोडा"
+  },
+  pa: {
+    hdrTitle: "ਵੰਸ਼ ਧਰੋਹਰ", hdrSub: "ਆਪਣੇ ਪੁਰਖਿਆਂ ਦਾ ਇਤਿਹਾਸ ਸਦਾ ਲਈ ਸੁਰੱਖਿਅਤ ਕਰੋ",
+    loginPrompt: "ਕਿਰਪਾ ਕਰਕੇ ਭਾਸ਼ਾ ਚੁਣ ਕੇ Google ਨਾਲ ਲੌਗਇਨ ਕਰੋ।", loggedInAs: "ਲੌਗਇਨ: ",
+    loginBtn: "Google ਨਾਲ ਲੌਗਇਨ", mergeBtn: "🤝 ਸਾਂਝਾ ਵੰਸ਼ ਜੋੜੋ", pdfBtn: "📄 ਵੰਸ਼ਾਵਲੀ PDF (₹5)",
+    searchBtn: "🔍 ਖੋਜੋ", clearBtn: "🗑️ ਟੈਸਟ ਡਾਟਾ ਮਿਟਾਓ", logoutBtn: "ਲੌਗਆਉਟ",
+    viewDetails: "ਵੇਰਵਾ ਵੇਖੋ", addTag: "ਜੋੜੋ", paidAmt: "ਪੱਕਾ ₹", gen: "ਪੀੜ੍ਹੀ",
+    sons: "ਪੁੱਤਰ", daughters: "ਧੀਆਂ", startTree: "ਵੰਸ਼ ਸ਼ੁਰੂ ਕਰੋ", tapHere: "ਇੱਥੇ ਦਬਾਓ",
+    extraBtn: "➕ ਵਾਧੂ ਯੋਗਦਾਨ ਵਧਾਓ", editBtn: "✏️ ਜਾਣਕਾਰੀ ਸੁਧਾਰੋ"
+  },
+  bn: {
+    hdrTitle: "বংশ ধরোহর", hdrSub: "আপনার পূর্বপুরুষদের ইতিহাস স্থায়ীভাবে সংরক্ষণ করুন",
+    loginPrompt: "অনুগ্রহ করে ভাষা নির্বাচন করে Google দিয়ে লগইন করুন।", loggedInAs: "লগইন: ",
+    loginBtn: "Google দিয়ে লগইন", mergeBtn: "🤝 যৌথ বংশ যুক্ত করুন", pdfBtn: "📄 বংশতালিকা PDF (₹5)",
+    searchBtn: "🔍 খুঁজুন", clearBtn: "🗑️ টেস্ট ডেটা মুছুন", logoutBtn: "লগআউট",
+    viewDetails: "বিস্তারিত দেখুন", addTag: "যুক্ত করুন", paidAmt: "স্থায়ী ₹", gen: "প্রজন্ম",
+    sons: "পুত্র", daughters: "কন্যা", startTree: "বংশ শুরু করুন", tapHere: "এখানে চাপুন",
+    extraBtn: "➕ অতিরিক্ত অনুদান যোগ করুন", editBtn: "✏️ তথ্য সংশোধন করুন"
+  },
+  ta: {
+    hdrTitle: "வம்ச தரோஹர்", hdrSub: "உங்கள் முன்னோர்களின் வரலாற்றை நிரந்தரமாகப் பாதுகாக்கவும்",
+    loginPrompt: "மொழியைத் தேர்ந்தெடுத்து Google மூலம் உள்நுழையவும்.", loggedInAs: "உள்நுழைவு: ",
+    loginBtn: "Google உள்நுழைவு", mergeBtn: "🤝 பொது வம்சம் இணை", pdfBtn: "📄 வம்சாவளி PDF (₹5)",
+    searchBtn: "🔍 தேடு", clearBtn: "🗑️ சோதனை தரவை அழி", logoutBtn: "வெளியேறு",
+    viewDetails: "விவரம் பார்", addTag: "சேர்", paidAmt: "நிரந்தர ₹", gen: "தலைமுறை",
+    sons: "மகன்கள்", daughters: "மகள்கள்", startTree: "வம்சம் தொடங்கு", tapHere: "இங்கே தட்டவும்",
+    extraBtn: "➕ கூடுதல் பங்களிப்பு சேர்", editBtn: "✏️ விவரம் திருத்து"
   }
 };
 const t = k => (I18N[currentLang] && I18N[currentLang][k]) || I18N.hi[k] || k;
@@ -369,8 +458,7 @@ const t = k => (I18N[currentLang] && I18N[currentLang][k]) || I18N.hi[k] || k;
 function applyLanguage(lang){
   currentLang = lang;
   localStorage.setItem("vansh_lang", lang);
-  $("langHiBtn").classList.toggle("active", lang === "hi");
-  $("langEnBtn").classList.toggle("active", lang === "en");
+  $("languageSelect").value = lang;
   const map = {
     hdrTitle:"hdrTitle", hdrSub:"hdrSub", loginBtn:"loginBtn", mergeBtn:"mergeBtn",
     pdfDownloadBtn:"pdfBtn", toggleSearchBtn:"searchBtn", clearTestBtn:"clearBtn", logoutBtn:"logoutBtn",
@@ -385,8 +473,7 @@ function applyLanguage(lang){
   $("loginStatus").textContent = auth.currentUser ? (t("loggedInAs") + (auth.currentUser.displayName || auth.currentUser.email)) : t("loginPrompt");
   if(Object.keys(allPeople).length) renderSingleTree();
 }
-$("langHiBtn").addEventListener("click", ()=>applyLanguage("hi"));
-$("langEnBtn").addEventListener("click", ()=>applyLanguage("en"));
+$("languageSelect").addEventListener("change", e=>applyLanguage(e.target.value));
 
 function formatNumberedLines(text){
   let counter = 1;
@@ -437,15 +524,41 @@ $("zoomInBtn").addEventListener("click", ()=>{ zoomLevel = Math.min(1.5, +(zoomL
 $("zoomOutBtn").addEventListener("click", ()=>{ zoomLevel = Math.max(0.65, +(zoomLevel-0.15).toFixed(2)); applyZoom(); });
 $("zoomResetBtn").addEventListener("click", ()=>{ zoomLevel = 1; applyZoom(); });
 
-/* परीक्षण (Test) डेटा एक क्लिक में मिटाना */
 $("clearTestBtn").addEventListener("click", async()=>{
   if(!auth.currentUser) return;
   if(!confirm("क्या आप वाकई अभी तक डाला गया सारा परीक्षण (Test) डेटा मिटाकर बिल्कुल नई शुरुआत करना चाहते हैं?")) return;
   await remove(ref(db, `users/${auth.currentUser.uid}/people`));
-  allPeople = {};
-  activeTreeRootId = null;
-  renderSingleTree();
+  allPeople = {}; activeTreeRootId = null; renderSingleTree();
   alert("सभी परीक्षण रिकॉर्ड साफ़ कर दिए गए हैं। अब आप नए सिरे से वंशावली शुरू कर सकते हैं।");
+});
+
+/* अतिरिक्त योगदान बढ़ाने का फंक्शन */
+function openExtraContribModal(id){
+  const p = allPeople[id]; if(!p) return;
+  extraContribPersonId = id;
+  const currentAmt = Number(p.amount || 51);
+  $("extraPersonSummary").textContent = `सदस्य: ${p.name} | वर्तमान जमा राशि: ₹${currentAmt}`;
+  $("extraDonorName").value = p.contributor || "";
+  $("extraAddAmount").value = 51;
+  $("extraContribModal").classList.remove("hidden");
+}
+$("closeExtraModal").addEventListener("click", ()=>$("extraContribModal").classList.add("hidden"));
+$("confirmExtraBtn").addEventListener("click", async()=>{
+  if(!auth.currentUser || !extraContribPersonId) return;
+  const p = allPeople[extraContribPersonId]; if(!p) return;
+  const addVal = Number($("extraAddAmount").value || 0);
+  const donor = val("extraDonorName") || p.contributor || "योगदानकर्ता";
+  if(addVal < 1){ alert("कृपया कम से कम ₹1 अतिरिक्त राशि लिखें।"); return; }
+  const newTotal = Number(p.amount || 51) + addVal;
+  const updatedContrib = p.contributor && !p.contributor.includes(donor) ? `${p.contributor}, ${donor}` : donor;
+  await set(child(ref(db, `users/${auth.currentUser.uid}/people`), extraContribPersonId), {
+    ...p,
+    amount: newTotal,
+    contributor: updatedContrib,
+    paymentStatus: "भुगतान पूर्ण"
+  });
+  $("extraContribModal").classList.add("hidden");
+  await loadPeople();
 });
 
 function preview(file, imgId, kind){
@@ -558,7 +671,6 @@ $("personForm").addEventListener("submit", async e=>{
   } catch(err){ status("formStatus", "त्रुटि: " + err.message, true); }
   finally{ btn.disabled=false; btn.textContent=t("saveBtn"); }
 });
-/* दो परिवारों की साझा वंशावली सहमति से जोड़ना */
 let fetchedTargetPeople = {};
 $("mergeBtn").addEventListener("click", ()=>{
   if(!auth.currentUser) return;
@@ -597,13 +709,8 @@ $("sendMergeReqBtn").addEventListener("click", async()=>{
   if(!myPerson || !targetPerson) return;
   const reqRef = push(ref(db, `mergeRequests/${targetUid}`));
   await set(reqRef, {
-    fromUid: auth.currentUser.uid,
-    fromFamily: myPerson.family || "परिवार",
-    fromBranchName: myPerson.name,
-    targetAncestorId,
-    targetAncestorName: targetPerson.name,
-    branchSnapshot: allPeople,
-    myBranchRootId: myBranchId,
+    fromUid: auth.currentUser.uid, fromFamily: myPerson.family || "परिवार", fromBranchName: myPerson.name,
+    targetAncestorId, targetAncestorName: targetPerson.name, branchSnapshot: allPeople, myBranchRootId: myBranchId,
     createdAt: new Date().toISOString()
   });
   status("mergeStatus", `✅ "${targetPerson.name}" की शाखा से जुड़ने हेतु सहमति अनुरोध भेज दिया गया है।`);
@@ -663,11 +770,15 @@ async function openPersonDetails(id){
       ${p.tradition ? `<p><b>धार्मिक आस्था / परंपरा:</b> ${p.tradition}</p>` : ""}
       ${p.caste ? `<p><b>जाति / उपजाति:</b> ${p.caste} ${p.subCaste ? "("+p.subCaste+")" : ""}</p>` : ""}
       ${p.notes ? `<p><b>विशेष जानकारी:</b> ${p.notes}</p>` : ""}
-      <p><b>योगदानकर्ता:</b> ${p.contributor || "—"} (₹${p.amount || 51})</p>
+      <p><b>योगदानकर्ता:</b> ${p.contributor || "—"} (कुल जमा: ₹${p.amount || 51})</p>
       <div id="modalPhotos"></div>
-      <div class="actions"><button type="button" class="secondary" id="modalEditBtn">✏️ जानकारी सुधारें / संतान जोड़ें</button></div>
+      <div class="actions">
+        <button type="button" class="green-btn" id="modalExtraBtn">${t("extraBtn")}</button>
+        <button type="button" class="secondary" id="modalEditBtn">${t("editBtn")}</button>
+      </div>
     </div>`;
   $("detailModal").classList.remove("hidden");
+  $("modalExtraBtn").addEventListener("click", ()=>{ $("detailModal").classList.add("hidden"); openExtraContribModal(id); });
   $("modalEditBtn").addEventListener("click", ()=>{ $("detailModal").classList.add("hidden"); openPersonForm({ editId: id }); });
   const [u1, u2] = await Promise.all([signedUrl(p.personPhotoPath), signedUrl(p.familyPhotoPath)]);
   const ph = $("modalPhotos");
@@ -790,7 +901,6 @@ function renderSingleTree(){
   requestAnimationFrame(()=>drawConnectingTwigs(stage, svg));
 }
 
-/* ₹5 में पूरी वंशावली पीडीएफ डाउनलोड */
 $("pdfDownloadBtn").addEventListener("click", ()=>{
   const entries = Object.entries(allPeople);
   if(!entries.length) return;
