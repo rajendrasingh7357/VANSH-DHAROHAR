@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#71441c">
+<link rel="manifest" href="manifest.json">
 <title>वंश धरोहर – अपने पुरखों का इतिहास स्थायी रूप से सुरक्षित करें</title>
 <style>
 *{box-sizing:border-box}
@@ -123,7 +124,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
     </div>
   </div>
 
-  <!-- सक्रिय स्थायी वंशावली ID और रिकवरी स्थिति पट्टी -->
   <div id="lineageInfoBar" class="lineage-banner hidden">
     <div><b>🆔 स्थायी वंशावली ID:</b> <span id="activeLineageCode" style="color:#784819;font-weight:900">—</span> | <small style="display:inline" id="recoveryInfoText">पिन व रिकवरी सुरक्षित</small></div>
     <button type="button" class="secondary" id="managePinBtn" style="padding:5px 10px;font-size:12px">⚙️ पिन / रिकवरी सेटिंग</button>
@@ -191,7 +191,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
         <button type="button" class="danger" id="forgotPinToggleBtn">❓ पिन भूल गए?</button>
       </div>
 
-      <!-- पिन भूलने पर मोबाइल नंबर और ईमेल से रीसेट -->
       <div id="forgotPinBox" class="hidden" style="margin-top:12px;border-top:1px dashed #c4974b;padding-top:10px">
         <h3 style="margin-top:0;color:#8a2417">🔄 मोबाइल नंबर और ईमेल से नया पिन सेट करें</h3>
         <small>सत्यापन के लिए अपनी वंशावली ID के साथ पंजीकृत मोबाइल नंबर और ईमेल लिखें:</small>
@@ -562,7 +561,6 @@ $("managePinBtn").addEventListener("click", openPinModal);
 $("closePinModal").addEventListener("click", ()=>$("pinAccessModal").classList.add("hidden"));
 $("forgotPinToggleBtn").addEventListener("click", ()=>$("forgotPinBox").classList.toggle("hidden"));
 
-/* 1. पिन और मोबाइल/ईमेल रिकवरी सुरक्षित करना */
 $("savePinSettingsBtn").addEventListener("click", async()=>{
   if(!auth.currentUser || !activeLineageId) return;
   const pin = val("setupPinInput"), mob = val("recoveryMobileInput").replace(/\D/g,""), em = val("recoveryEmailInput").toLowerCase();
@@ -579,7 +577,6 @@ $("savePinSettingsBtn").addEventListener("click", async()=>{
   refreshLineageBanner();
 });
 
-/* 2. किसी भी फोन से वंशावली ID + 6-अंकीय पिन द्वारा खोलना */
 $("unlockLineageBtn").addEventListener("click", async()=>{
   const code = val("enterLineageIdInput").toUpperCase(), pin = val("enterLineagePinInput");
   if(!code || !/^\d{6}$/.test(pin)){ status("pinModalStatus", "वंशावली ID और 6-अंकीय पिन दोनों दर्ज करें।", true); return; }
@@ -597,7 +594,6 @@ $("unlockLineageBtn").addEventListener("click", async()=>{
   await loadPeople();
 });
 
-/* 3. पिन भूलने पर पंजीकृत मोबाइल नंबर और ईमेल से नया पिन रीसेट */
 $("confirmResetPinBtn").addEventListener("click", async()=>{
   const code = val("enterLineageIdInput").toUpperCase();
   const mob = val("resetMobileInput").replace(/\D/g,""), em = val("resetEmailInput").toLowerCase(), newPin = val("resetNewPinInput");
@@ -1078,6 +1074,7 @@ onAuthStateChanged(auth, async user=>{
 });
 applyLanguage(currentLang);
 updateReligionFields();
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js").catch(()=>{}); }
 </script>
 </body>
 </html>
