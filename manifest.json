@@ -1,0 +1,25 @@
+{
+  "name": "वंश धरोहर – पारिवारिक वंशावली",
+  "short_name": "वंश धरोहर",
+  "description": "अपने पुरखों का इतिहास स्थायी रूप से सुरक्षित करें",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5ecda",
+  "theme_color": "#71441c",
+  "icons": [
+    {
+      "src": "tree-bg.png.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "tree-bg.png.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
