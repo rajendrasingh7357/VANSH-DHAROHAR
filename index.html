@@ -45,6 +45,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .top-bar-info{font-size:13px;font-weight:700;color:#5e3514}
 .top-bar-btns{display:flex;gap:6px;flex-wrap:wrap}
 .top-bar-btns button{padding:7px 10px;font-size:12.5px}
+.lineage-banner{background:#f9f0dc;border:1.5px solid #c4974b;border-radius:12px;padding:8px 12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px}
 .merge-alert{background:#fff8e1;border:1.5px solid #d4a24c;border-radius:12px;padding:10px 14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 .tree-card{background:linear-gradient(180deg,#fffdf8,#f4e4c3);border:2.5px solid #c4974b;border-radius:20px;padding:10px;box-shadow:0 8px 24px #4a2c0f24}
 .tree-header-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #d9be8f}
@@ -113,12 +114,19 @@ button:disabled{opacity:.6;cursor:not-allowed}
     <div class="top-bar-info" id="loginStatus">कृपया भाषा चुनकर Google खाते से लॉगिन करें।</div>
     <div class="top-bar-btns">
       <button id="loginBtn" class="primary" style="margin:0;width:auto" type="button">Google से लॉगिन</button>
+      <button id="openPinModalBtn" class="secondary hidden" type="button">🔑 वंशावली ID / पिन</button>
       <button id="mergeBtn" class="secondary hidden" type="button">🤝 साझा वंश जोड़ें</button>
       <button id="pdfDownloadBtn" class="secondary hidden" type="button">📄 वंशावली PDF (₹5)</button>
       <button id="toggleSearchBtn" class="secondary hidden" type="button">🔍 खोज व सूची</button>
       <button id="clearTestBtn" class="danger hidden" type="button">🗑️ टेस्ट डेटा साफ़ करें</button>
       <button id="logoutBtn" class="secondary hidden" type="button">लॉगआउट</button>
     </div>
+  </div>
+
+  <!-- सक्रिय स्थायी वंशावली ID और रिकवरी स्थिति पट्टी -->
+  <div id="lineageInfoBar" class="lineage-banner hidden">
+    <div><b>🆔 स्थायी वंशावली ID:</b> <span id="activeLineageCode" style="color:#784819;font-weight:900">—</span> | <small style="display:inline" id="recoveryInfoText">पिन व रिकवरी सुरक्षित</small></div>
+    <button type="button" class="secondary" id="managePinBtn" style="padding:5px 10px;font-size:12px">⚙️ पिन / रिकवरी सेटिंग</button>
   </div>
 
   <div id="incomingMergeBox" class="hidden"></div>
@@ -154,11 +162,57 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </section>
 </main>
 
+<!-- वंशावली ID व पिन प्रबंधन / पिन भूलने पर मोबाइल व ईमेल रीसेट मॉडल -->
+<div class="modal-backdrop hidden" id="pinAccessModal">
+  <div class="modal-card" style="max-width:520px">
+    <button type="button" class="modal-close" id="closePinModal">बंद करें ✕</button>
+    <h2>🔑 स्थायी वंशावली ID, पिन व रिकवरी</h2>
+    <div class="status">आपकी वंशावली किसी एक Google खाते के बजाय इस स्थायी ID और 6-अंकीय पिन से सुरक्षित रहती है। फोन खोने या Google खाता भूलने पर परिवार का कोई भी सदस्य ID और पिन से वंशावली खोल सकता है।</div>
+
+    <div class="person-box" style="background:#f9f2e2">
+      <h3 style="margin-top:0">1. अपनी वर्तमान वंशावली का पिन व रिकवरी सेट/अपडेट करें</h3>
+      <label for="setupPinInput">6-अंकीय पारिवारिक पिन *</label>
+      <input id="setupPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="6 अंकों का गुप्त पिन (उदाहरण: 482910)">
+      <div class="row">
+        <div><label for="recoveryMobileInput">रिकवरी मोबाइल नंबर *</label><input id="recoveryMobileInput" type="tel" placeholder="10 अंकों का मोबाइल नंबर"></div>
+        <div><label for="recoveryEmailInput">रिकवरी ईमेल पता *</label><input id="recoveryEmailInput" type="email" placeholder="example@gmail.com"></div>
+      </div>
+      <button type="button" class="primary" id="savePinSettingsBtn" style="margin-top:10px">पिन व रिकवरी विवरण सुरक्षित करें</button>
+    </div>
+
+    <div class="person-box">
+      <h3 style="margin-top:0">2. दूसरी वंशावली ID और पिन से खोलें (नए फोन/खाते पर)</h3>
+      <label for="enterLineageIdInput">वंशावली ID *</label>
+      <input id="enterLineageIdInput" placeholder="उदाहरण: VD-749201">
+      <label for="enterLineagePinInput">6-अंकीय पिन *</label>
+      <input id="enterLineagePinInput" type="password" inputmode="numeric" maxlength="6" placeholder="6 अंकों का पिन">
+      <div class="actions">
+        <button type="button" class="secondary" id="unlockLineageBtn">🔓 वंशावली खोलें</button>
+        <button type="button" class="danger" id="forgotPinToggleBtn">❓ पिन भूल गए?</button>
+      </div>
+
+      <!-- पिन भूलने पर मोबाइल नंबर और ईमेल से रीसेट -->
+      <div id="forgotPinBox" class="hidden" style="margin-top:12px;border-top:1px dashed #c4974b;padding-top:10px">
+        <h3 style="margin-top:0;color:#8a2417">🔄 मोबाइल नंबर और ईमेल से नया पिन सेट करें</h3>
+        <small>सत्यापन के लिए अपनी वंशावली ID के साथ पंजीकृत मोबाइल नंबर और ईमेल लिखें:</small>
+        <label for="resetMobileInput">पंजीकृत मोबाइल नंबर *</label>
+        <input id="resetMobileInput" type="tel" placeholder="पंजीकृत मोबाइल नंबर लिखें">
+        <label for="resetEmailInput">पंजीकृत ईमेल पता *</label>
+        <input id="resetEmailInput" type="email" placeholder="पंजीकृत ईमेल लिखें">
+        <label for="resetNewPinInput">नया 6-अंकीय पिन सेट करें *</label>
+        <input id="resetNewPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="नया 6 अंकों का पिन">
+        <button type="button" class="primary" id="confirmResetPinBtn" style="margin-top:10px">सत्यापित कर नया पिन सेव करें</button>
+      </div>
+    </div>
+    <div id="pinModalStatus" class="status hidden"></div>
+  </div>
+</div>
+
 <!-- अतिरिक्त योगदान बढ़ाने का मॉडल -->
 <div class="modal-backdrop hidden" id="extraContribModal">
   <div class="modal-card" style="max-width:440px">
     <button type="button" class="modal-close" id="closeExtraModal">रद्द करें ✕</button>
-    <h2 id="extraModalTitle">➕ अतिरिक्त योगदान जोड़ें</h2>
+    <h2>➕ अतिरिक्त योगदान जोड़ें</h2>
     <div class="status" id="extraPersonSummary"></div>
     <label for="extraDonorName">योगदानकर्ता का नाम *</label>
     <input id="extraDonorName" placeholder="अपना नाम लिखें">
@@ -173,16 +227,16 @@ button:disabled{opacity:.6;cursor:not-allowed}
   <div class="modal-card">
     <button type="button" class="modal-close" id="closeMergeModal">बंद करें ✕</button>
     <h2>🤝 साझा वंशावली शाखा जोड़ें</h2>
-    <div class="status">यदि किसी दूसरे परिवार की वंशावली में आपके पूर्वज समान हैं, तो नीचे समान पूर्वज का नाम खोजकर विलय अनुरोध भेजें। दोनों परिवारों की सहमति मिलते ही दोनों शाखाएँ जुड़ जाएँगी।</div>
+    <div class="status">यदि किसी दूसरे परिवार की वंशावली में आपके पूर्वज समान हैं, तो नीचे दूसरे परिवार की वंशावली ID डालकर समान पूर्वज चुनें और सहमति अनुरोध भेजें।</div>
     <div class="person-box" style="background:#f9f1e0">
-      <b>आपका परिवार विलय कोड (दूसरों को भेजने हेतु):</b>
+      <b>आपकी स्थायी वंशावली ID (दूसरों को भेजने हेतु):</b>
       <div style="display:flex;gap:6px;margin-top:6px">
         <input id="myFamilyCode" readonly>
         <button type="button" class="secondary" id="copyCodeBtn" style="width:auto">कॉपी करें</button>
       </div>
     </div>
-    <label for="targetUidInput">दूसरे परिवार का विलय कोड *</label>
-    <input id="targetUidInput" placeholder="दूसरे परिवार का कोड यहाँ पेस्ट करें">
+    <label for="targetUidInput">दूसरे परिवार की वंशावली ID *</label>
+    <input id="targetUidInput" placeholder="उदाहरण: VD-749201">
     <button type="button" class="secondary" id="fetchTargetBtn" style="margin-top:8px">समान पूर्वज खोजें</button>
     <div id="targetMatchZone" class="hidden" style="margin-top:10px">
       <label for="targetAncestorSelect">दूसरे परिवार में समान पूर्वज चुनें *</label>
@@ -339,6 +393,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
 });
 
 let currentLang = localStorage.getItem("vansh_lang") || "hi";
+let activeLineageId = localStorage.getItem("vansh_active_lineage") || "";
 let allPeople = {}, activeTreeRootId = null, editingId = null, pendingAncestorForId = null, extraContribPersonId = null, personFile = null, familyFile = null, zoomLevel = 1;
 const $ = id => document.getElementById(id);
 const val = id => $(id) ? $(id).value.trim() : "";
@@ -348,7 +403,7 @@ const I18N = {
   hi: {
     hdrTitle: "वंश धरोहर", hdrSub: "अपने पुरखों का इतिहास स्थायी रूप से सुरक्षित करें",
     loginPrompt: "कृपया भाषा चुनकर Google खाते से लॉगिन करें।", loggedInAs: "लॉगिन: ",
-    loginBtn: "Google से लॉगिन", mergeBtn: "🤝 साझा वंश जोड़ें", pdfBtn: "📄 वंशावली PDF (₹5)",
+    loginBtn: "Google से लॉगिन", pinBtn: "🔑 वंशावली ID / पिन", mergeBtn: "🤝 साझा वंश जोड़ें", pdfBtn: "📄 वंशावली PDF (₹5)",
     searchBtn: "🔍 खोज व सूची", clearBtn: "🗑️ टेस्ट डेटा साफ़ करें", logoutBtn: "लॉगआउट",
     viewDetails: "विवरण देखें", addTag: "जोड़ें", paidAmt: "स्थायी ₹", gen: "पीढ़ी",
     sons: "पुत्र", daughters: "पुत्रियाँ", startTree: "वंश शुरू करें", tapHere: "यहाँ टैप करें",
@@ -369,7 +424,7 @@ const I18N = {
   en: {
     hdrTitle: "Vansh Dharohar", hdrSub: "Preserve Your Ancestral History Permanently",
     loginPrompt: "Please select a language and sign in with Google.", loggedInAs: "Logged in: ",
-    loginBtn: "Sign in with Google", mergeBtn: "🤝 Merge Shared Lineage", pdfBtn: "📄 Family PDF (₹5)",
+    loginBtn: "Sign in with Google", pinBtn: "🔑 Lineage ID / PIN", mergeBtn: "🤝 Merge Shared Lineage", pdfBtn: "📄 Family PDF (₹5)",
     searchBtn: "🔍 Search & List", clearBtn: "🗑️ Clear Test Data", logoutBtn: "Logout",
     viewDetails: "View Details", addTag: "Add", paidAmt: "Verified ₹", gen: "Generation",
     sons: "Sons", daughters: "Daughters", startTree: "Start Lineage", tapHere: "Tap Here",
@@ -390,68 +445,17 @@ const I18N = {
   raj: {
     hdrTitle: "वंश धरोहर", hdrSub: "आपणा पुरखां रो इतिहास सदा सारू सुरक्षित राखो",
     loginPrompt: "भाषा चुन'र Google खाता सूं लॉगिन करो सा।", loggedInAs: "लॉगिन: ",
-    loginBtn: "Google सूं लॉगिन", mergeBtn: "🤝 साझो वंश जोड़ो", pdfBtn: "📄 वंशावली PDF (₹5)",
+    loginBtn: "Google सूं लॉगिन", pinBtn: "🔑 वंशावली ID / पिन", mergeBtn: "🤝 साझो वंश जोड़ो", pdfBtn: "📄 वंशावली PDF (₹5)",
     searchBtn: "🔍 नाम खोजो", clearBtn: "🗑️ टेस्ट डेटा हटाओ", logoutBtn: "लॉगआउट",
     viewDetails: "विवरण देखो", addTag: "जोड़ो", paidAmt: "स्थायी ₹", gen: "पीढ़ी",
     sons: "बेटा", daughters: "बेटियां", startTree: "वंश शुरू करो", tapHere: "अठे दबाओ",
-    extraBtn: "➕ वत्ता योगदान बढ़ाओ", editBtn: "✏️ जानकारी सुधारो / संतान जोड़ो",
-    lblArea: "क्षेत्र / तहसील *", lblVillage: "गाँव *", lblFamily: "परिवार रो नाम *",
-    lblSys: "वंश री रीत *", lblGender: "लिंग *", lblName: "पूरो नाम *",
-    lblNick: "घर रो नाम (वैकल्पिक)", lblFather: "पिता रो नाम", lblMother: "माता रो नाम",
-    lblSpouse: "जीवनसाथी रो नाम", lblMarriage: "ब्याव री जगह",
-    lblSons: "बेटां रा नाम", lblDaughters: "बेटियां रा नाम",
-    lblBirth: "जन्म साल", lblDeath: "स्वर्गवास साल",
-    lblReligion: "धर्म चुनो", lblCaste: "जाति", lblSubCaste: "उपजाति / गोत्र",
-    lblPPhoto: "व्यक्ति री फोटो", lblFPhoto: "परिवार री फोटो", lblNotes: "विशेष बातां",
-    payBoxTitle: "नाम स्थायी करण रो शुल्क (कम सूं कम ₹51)", lblContrib: "योगदानकर्ता रो नाम *",
-    lblAmt: "राशि (कम सूं कम ₹51) *", lblPayStat: "भुगतान स्थिति",
-    lblConsent: "म्हारे कनै परिवार री सहमति है।", saveBtn: "₹51+ भुगतान व जानकारी सेव करो"
+    extraBtn: "➕ वत्ता योगदान बढ़ाओ", editBtn: "✏️ जानकारी सुधारो / संतान जोड़ो"
   },
-  gu: {
-    hdrTitle: "વંશ ધરોહર", hdrSub: "તમારા પૂર્વજોનો ઇતિહાસ કાયમી ધોરણે સુરક્ષિત કરો",
-    loginPrompt: "કૃપા કરીને ભાષા પસંદ કરી Google થી લોગિન કરો.", loggedInAs: "લોગિન: ",
-    loginBtn: "Google થી લોગિન", mergeBtn: "🤝 સહિયારો વંશ જોડો", pdfBtn: "📄 વંશાવળી PDF (₹5)",
-    searchBtn: "🔍 શોધો", clearBtn: "🗑️ ટેસ્ટ ડેટા સાફ કરો", logoutBtn: "લોગઆઉટ",
-    viewDetails: "વિગત જુઓ", addTag: "ઉમેરો", paidAmt: "કાયમી ₹", gen: "પેઢી",
-    sons: "પુત્રો", daughters: "પુત્રીઓ", startTree: "વંશ શરૂ કરો", tapHere: "અહીં ટેપ કરો",
-    extraBtn: "➕ વધારાનું યોગદાન ઉમેરો", editBtn: "✏️ વિગત સુધારો / સંતાન ઉમેરો"
-  },
-  mr: {
-    hdrTitle: "वंश धरोहर", hdrSub: "तुमच्या पूर्वजांचा इतिहास कायमस्वरूपी जतन करा",
-    loginPrompt: "कृपया भाषा निवडून Google खात्याने लॉगिन करा.", loggedInAs: "लॉगिन: ",
-    loginBtn: "Google ने लॉगिन करा", mergeBtn: "🤝 सामायिक वंश जोडा", pdfBtn: "📄 वंशावळ PDF (₹5)",
-    searchBtn: "🔍 शोधा", clearBtn: "🗑️ चाचणी डेटा पुसा", logoutBtn: "लॉगआउट",
-    viewDetails: "माहिती पहा", addTag: "जोडा", paidAmt: "कायम ₹", gen: "पिढी",
-    sons: "मुले", daughters: "मुली", startTree: "वंश सुरू करा", tapHere: "येथे टॅप करा",
-    extraBtn: "➕ अतिरिक्त योगदान वाढवा", editBtn: "✏️ माहिती बदला / मुले जोडा"
-  },
-  pa: {
-    hdrTitle: "ਵੰਸ਼ ਧਰੋਹਰ", hdrSub: "ਆਪਣੇ ਪੁਰਖਿਆਂ ਦਾ ਇਤਿਹਾਸ ਸਦਾ ਲਈ ਸੁਰੱਖਿਅਤ ਕਰੋ",
-    loginPrompt: "ਕਿਰਪਾ ਕਰਕੇ ਭਾਸ਼ਾ ਚੁਣ ਕੇ Google ਨਾਲ ਲੌਗਇਨ ਕਰੋ।", loggedInAs: "ਲੌਗਇਨ: ",
-    loginBtn: "Google ਨਾਲ ਲੌਗਇਨ", mergeBtn: "🤝 ਸਾਂਝਾ ਵੰਸ਼ ਜੋੜੋ", pdfBtn: "📄 ਵੰਸ਼ਾਵਲੀ PDF (₹5)",
-    searchBtn: "🔍 ਖੋਜੋ", clearBtn: "🗑️ ਟੈਸਟ ਡਾਟਾ ਮਿਟਾਓ", logoutBtn: "ਲੌਗਆਉਟ",
-    viewDetails: "ਵੇਰਵਾ ਵੇਖੋ", addTag: "ਜੋੜੋ", paidAmt: "ਪੱਕਾ ₹", gen: "ਪੀੜ੍ਹੀ",
-    sons: "ਪੁੱਤਰ", daughters: "ਧੀਆਂ", startTree: "ਵੰਸ਼ ਸ਼ੁਰੂ ਕਰੋ", tapHere: "ਇੱਥੇ ਦਬਾਓ",
-    extraBtn: "➕ ਵਾਧੂ ਯੋਗਦਾਨ ਵਧਾਓ", editBtn: "✏️ ਜਾਣਕਾਰੀ ਸੁਧਾਰੋ"
-  },
-  bn: {
-    hdrTitle: "বংশ ধরোহর", hdrSub: "আপনার পূর্বপুরুষদের ইতিহাস স্থায়ীভাবে সংরক্ষণ করুন",
-    loginPrompt: "অনুগ্রহ করে ভাষা নির্বাচন করে Google দিয়ে লগইন করুন।", loggedInAs: "লগইন: ",
-    loginBtn: "Google দিয়ে লগইন", mergeBtn: "🤝 যৌথ বংশ যুক্ত করুন", pdfBtn: "📄 বংশতালিকা PDF (₹5)",
-    searchBtn: "🔍 খুঁজুন", clearBtn: "🗑️ টেস্ট ডেটা মুছুন", logoutBtn: "লগআউট",
-    viewDetails: "বিস্তারিত দেখুন", addTag: "যুক্ত করুন", paidAmt: "স্থায়ী ₹", gen: "প্রজন্ম",
-    sons: "পুত্র", daughters: "কন্যা", startTree: "বংশ শুরু করুন", tapHere: "এখানে চাপুন",
-    extraBtn: "➕ অতিরিক্ত অনুদান যোগ করুন", editBtn: "✏️ তথ্য সংশোধন করুন"
-  },
-  ta: {
-    hdrTitle: "வம்ச தரோஹர்", hdrSub: "உங்கள் முன்னோர்களின் வரலாற்றை நிரந்தரமாகப் பாதுகாக்கவும்",
-    loginPrompt: "மொழியைத் தேர்ந்தெடுத்து Google மூலம் உள்நுழையவும்.", loggedInAs: "உள்நுழைவு: ",
-    loginBtn: "Google உள்நுழைவு", mergeBtn: "🤝 பொது வம்சம் இணை", pdfBtn: "📄 வம்சாவளி PDF (₹5)",
-    searchBtn: "🔍 தேடு", clearBtn: "🗑️ சோதனை தரவை அழி", logoutBtn: "வெளியேறு",
-    viewDetails: "விவரம் பார்", addTag: "சேர்", paidAmt: "நிரந்தர ₹", gen: "தலைமுறை",
-    sons: "மகன்கள்", daughters: "மகள்கள்", startTree: "வம்சம் தொடங்கு", tapHere: "இங்கே தட்டவும்",
-    extraBtn: "➕ கூடுதல் பங்களிப்பு சேர்", editBtn: "✏️ விவரம் திருத்து"
-  }
+  gu: { hdrTitle: "વંશ ધરોહર", hdrSub: "તમારા પૂર્વજોનો ઇતિહાસ કાયમી ધોરણે સુરક્ષિત કરો", loginPrompt: "ભાષા પસંદ કરી Google થી લોગિન કરો.", loggedInAs: "લોગિન: ", loginBtn: "Google થી લોગિન", pinBtn: "🔑 વંશાવળી ID / પિન", mergeBtn: "🤝 સહિયારો વંશ જોડો", pdfBtn: "📄 વંશાવળી PDF (₹5)", searchBtn: "🔍 શોધો", clearBtn: "🗑️ ટેસ્ટ ડેટા સાફ કરો", logoutBtn: "લોગઆઉટ", viewDetails: "વિગત જુઓ", addTag: "ઉમેરો", paidAmt: "કાયમી ₹", gen: "પેઢી", sons: "પુત્રો", daughters: "પુત્રીઓ", startTree: "વંશ શરૂ કરો", tapHere: "અહીં ટેપ કરો", extraBtn: "➕ વધારાનું યોગદાન ઉમેરો", editBtn: "✏️ વિગત સુધારો" },
+  mr: { hdrTitle: "वंश धरोहर", hdrSub: "तुमच्या पूर्वजांचा इतिहास कायमस्वरूपी जतन करा", loginPrompt: "भाषा निवडून Google खात्याने लॉगिन करा.", loggedInAs: "लॉगिन: ", loginBtn: "Google ने लॉगिन करा", pinBtn: "🔑 वंशावळ ID / पिन", mergeBtn: "🤝 सामायिक वंश जोडा", pdfBtn: "📄 वंशावळ PDF (₹5)", searchBtn: "🔍 शोधा", clearBtn: "🗑️ चाचणी डेटा पुसा", logoutBtn: "लॉगआउट", viewDetails: "माहिती पहा", addTag: "जोडा", paidAmt: "कायम ₹", gen: "पिढी", sons: "मुले", daughters: "मुली", startTree: "वंश सुरू करा", tapHere: "येथे टॅप करा", extraBtn: "➕ अतिरिक्त योगदान वाढवा", editBtn: "✏️ माहिती बदला" },
+  pa: { hdrTitle: "ਵੰਸ਼ ਧਰੋਹਰ", hdrSub: "ਆਪਣੇ ਪੁਰਖਿਆਂ ਦਾ ਇਤਿਹਾਸ ਸਦਾ ਲਈ ਸੁਰੱਖਿਅਤ ਕਰੋ", loginPrompt: "ਭਾਸ਼ਾ ਚੁਣ ਕੇ Google ਨਾਲ ਲੌਗਇਨ ਕਰੋ।", loggedInAs: "ਲੌਗਇਨ: ", loginBtn: "Google ਨਾਲ ਲੌਗਇਨ", pinBtn: "🔑 ਵੰਸ਼ਾਵਲੀ ID / ਪਿੰਨ", mergeBtn: "🤝 ਸਾਂਝਾ ਵੰਸ਼ ਜੋੜੋ", pdfBtn: "📄 ਵੰਸ਼ਾਵਲੀ PDF (₹5)", searchBtn: "🔍 ਖੋਜੋ", clearBtn: "🗑️ ਟੈਸਟ ਡਾਟਾ ਮਿਟਾਓ", logoutBtn: "ਲੌਗਆਉਟ", viewDetails: "ਵੇਰਵਾ ਵੇਖੋ", addTag: "ਜੋੜੋ", paidAmt: "ਪੱਕਾ ₹", gen: "ਪੀੜ੍ਹੀ", sons: "ਪੁੱਤਰ", daughters: "ਧੀਆਂ", startTree: "ਵੰਸ਼ ਸ਼ੁਰੂ ਕਰੋ", tapHere: "ਇੱਥੇ ਦਬਾਓ", extraBtn: "➕ ਵਾਧੂ ਯੋਗਦਾਨ ਵਧਾਓ", editBtn: "✏️ ਜਾਣਕਾਰੀ ਸੁਧਾਰੋ" },
+  bn: { hdrTitle: "বংশ ধরোহর", hdrSub: "আপনার পূর্বপুরুষদের ইতিহাস স্থায়ীভাবে সংরক্ষণ করুন", loginPrompt: "ভাষা নির্বাচন করে Google দিয়ে লগইন করুন।", loggedInAs: "লগইন: ", loginBtn: "Google দিয়ে লগইন", pinBtn: "🔑 বংশতালিকা ID / পিন", mergeBtn: "🤝 যৌথ বংশ যুক্ত করুন", pdfBtn: "📄 বংশতালিকা PDF (₹5)", searchBtn: "🔍 খুঁজুন", clearBtn: "🗑️ টেস্ট ডেটা মুছুন", logoutBtn: "লগআউট", viewDetails: "বিস্তারিত দেখুন", addTag: "যুক্ত করুন", paidAmt: "স্থায়ী ₹", gen: "প্রজন্ম", sons: "পুত্র", daughters: "কন্যা", startTree: "বংশ শুরু করুন", tapHere: "এখানে চাপুন", extraBtn: "➕ অতিরিক্ত অনুদান যোগ করুন", editBtn: "✏️ তথ্য সংশোধন করুন" },
+  ta: { hdrTitle: "வம்ச தரோஹர்", hdrSub: "உங்கள் முன்னோர்களின் வரலாற்றை நிரந்தரமாகப் பாதுகாக்கவும்", loginPrompt: "மொழியைத் தேர்ந்தெடுத்து Google மூலம் உள்நுழையவும்.", loggedInAs: "உள்நுழைவு: ", loginBtn: "Google உள்நுழைவு", pinBtn: "🔑 வம்சாவளி ID / பின்", mergeBtn: "🤝 பொது வம்சம் இணை", pdfBtn: "📄 வம்சாவளி PDF (₹5)", searchBtn: "🔍 தேடு", clearBtn: "🗑️ சோதனை தரவை அழி", logoutBtn: "வெளியேறு", viewDetails: "விவரம் பார்", addTag: "சேர்", paidAmt: "நிரந்தர ₹", gen: "தலைமுறை", sons: "மகன்கள்", daughters: "மகள்கள்", startTree: "வம்சம் தொடங்கு", tapHere: "இங்கே தட்டவும்", extraBtn: "➕ கூடுதல் பங்களிப்பு சேர்", editBtn: "✏️ விவரம் திருத்து" }
 };
 const t = k => (I18N[currentLang] && I18N[currentLang][k]) || I18N.hi[k] || k;
 
@@ -460,7 +464,7 @@ function applyLanguage(lang){
   localStorage.setItem("vansh_lang", lang);
   $("languageSelect").value = lang;
   const map = {
-    hdrTitle:"hdrTitle", hdrSub:"hdrSub", loginBtn:"loginBtn", mergeBtn:"mergeBtn",
+    hdrTitle:"hdrTitle", hdrSub:"hdrSub", loginBtn:"loginBtn", openPinModalBtn:"pinBtn", mergeBtn:"mergeBtn",
     pdfDownloadBtn:"pdfBtn", toggleSearchBtn:"searchBtn", clearTestBtn:"clearBtn", logoutBtn:"logoutBtn",
     lblArea:"lblArea", lblVillage:"lblVillage", lblFamily:"lblFamily", lblSys:"lblSys", lblGender:"lblGender",
     lblName:"lblName", lblNick:"lblNick", lblFather:"lblFather", lblMother:"lblMother", lblSpouse:"lblSpouse",
@@ -519,43 +523,139 @@ $("loginBtn").addEventListener("click", async()=>{
 });
 $("logoutBtn").addEventListener("click", ()=>signOut(auth));
 try{ await getRedirectResult(auth); }catch(e){}
+async function hashPin(pin, salt){
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${salt}:${pin}`));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+
+async function ensureLineageId(){
+  if(!auth.currentUser) return "";
+  if(activeLineageId){
+    const check = await get(ref(db, `lineages/${activeLineageId}`));
+    if(check.exists()) return activeLineageId;
+  }
+  const userMapSnap = await get(ref(db, `users/${auth.currentUser.uid}/defaultLineageId`));
+  if(userMapSnap.exists()){
+    activeLineageId = userMapSnap.val();
+    localStorage.setItem("vansh_active_lineage", activeLineageId);
+    return activeLineageId;
+  }
+  const newCode = "VD-" + Math.floor(100000 + Math.random()*900000);
+  await set(ref(db, `lineages/${newCode}/meta`), {
+    createdBy: auth.currentUser.uid,
+    recoveryEmail: auth.currentUser.email || "",
+    createdAt: new Date().toISOString()
+  });
+  await set(ref(db, `users/${auth.currentUser.uid}/defaultLineageId`), newCode);
+  activeLineageId = newCode;
+  localStorage.setItem("vansh_active_lineage", newCode);
+  return newCode;
+}
+
+function openPinModal(){
+  $("pinModalStatus").classList.add("hidden");
+  $("forgotPinBox").classList.add("hidden");
+  $("pinAccessModal").classList.remove("hidden");
+}
+$("openPinModalBtn").addEventListener("click", openPinModal);
+$("managePinBtn").addEventListener("click", openPinModal);
+$("closePinModal").addEventListener("click", ()=>$("pinAccessModal").classList.add("hidden"));
+$("forgotPinToggleBtn").addEventListener("click", ()=>$("forgotPinBox").classList.toggle("hidden"));
+
+/* 1. पिन और मोबाइल/ईमेल रिकवरी सुरक्षित करना */
+$("savePinSettingsBtn").addEventListener("click", async()=>{
+  if(!auth.currentUser || !activeLineageId) return;
+  const pin = val("setupPinInput"), mob = val("recoveryMobileInput").replace(/\D/g,""), em = val("recoveryEmailInput").toLowerCase();
+  if(!/^\d{6}$/.test(pin)){ status("pinModalStatus", "कृपया ठीक 6 अंकों का पिन लिखें।", true); return; }
+  if(mob.length < 10 || !em.includes("@")){ status("pinModalStatus", "कृपया सही 10-अंकीय मोबाइल नंबर और ईमेल पता लिखें।", true); return; }
+  const pinHash = await hashPin(pin, activeLineageId);
+  const metaSnap = await get(ref(db, `lineages/${activeLineageId}/meta`));
+  const oldMeta = metaSnap.exists() ? metaSnap.val() : {};
+  await set(ref(db, `lineages/${activeLineageId}/meta`), {
+    ...oldMeta, pinHash, recoveryMobile: mob, recoveryEmail: em, updatedAt: new Date().toISOString()
+  });
+  $("setupPinInput").value = "";
+  status("pinModalStatus", `✅ आपकी वंशावली ID (${activeLineageId}) के लिए 6-अंकीय पिन तथा मोबाइल/ईमेल रिकवरी सुरक्षित हो गई है।`);
+  refreshLineageBanner();
+});
+
+/* 2. किसी भी फोन से वंशावली ID + 6-अंकीय पिन द्वारा खोलना */
+$("unlockLineageBtn").addEventListener("click", async()=>{
+  const code = val("enterLineageIdInput").toUpperCase(), pin = val("enterLineagePinInput");
+  if(!code || !/^\d{6}$/.test(pin)){ status("pinModalStatus", "वंशावली ID और 6-अंकीय पिन दोनों दर्ज करें।", true); return; }
+  const metaSnap = await get(ref(db, `lineages/${code}/meta`));
+  if(!metaSnap.exists()){ status("pinModalStatus", "यह वंशावली ID नहीं मिली। कृपया सही ID जाँचें।", true); return; }
+  const meta = metaSnap.val();
+  if(!meta.pinHash){ status("pinModalStatus", "इस वंशावली ID पर अभी तक पिन सेट नहीं किया गया है।", true); return; }
+  const enteredHash = await hashPin(pin, code);
+  if(enteredHash !== meta.pinHash){ status("pinModalStatus", "गलत पिन! यदि पिन भूल गए हैं तो नीचे 'पिन भूल गए?' से मोबाइल व ईमेल द्वारा रीसेट करें।", true); return; }
+  activeLineageId = code;
+  localStorage.setItem("vansh_active_lineage", code);
+  if(auth.currentUser) await set(ref(db, `users/${auth.currentUser.uid}/defaultLineageId`), code);
+  $("enterLineagePinInput").value = "";
+  $("pinAccessModal").classList.add("hidden");
+  await loadPeople();
+});
+
+/* 3. पिन भूलने पर पंजीकृत मोबाइल नंबर और ईमेल से नया पिन रीसेट */
+$("confirmResetPinBtn").addEventListener("click", async()=>{
+  const code = val("enterLineageIdInput").toUpperCase();
+  const mob = val("resetMobileInput").replace(/\D/g,""), em = val("resetEmailInput").toLowerCase(), newPin = val("resetNewPinInput");
+  if(!code){ status("pinModalStatus", "पहले ऊपर बॉक्स में अपनी वंशावली ID लिखें।", true); return; }
+  if(!/^\d{6}$/.test(newPin)){ status("pinModalStatus", "नया पिन ठीक 6 अंकों का होना चाहिए।", true); return; }
+  const metaSnap = await get(ref(db, `lineages/${code}/meta`));
+  if(!metaSnap.exists()){ status("pinModalStatus", "वंशावली ID नहीं मिली।", true); return; }
+  const meta = metaSnap.val();
+  if(meta.recoveryMobile !== mob || (meta.recoveryEmail||"").toLowerCase() !== em){
+    status("pinModalStatus", "❌ दर्ज किया गया मोबाइल नंबर या ईमेल इस वंशावली ID के रिकवरी रिकॉर्ड से मेल नहीं खा रहा है।", true); return;
+  }
+  const newHash = await hashPin(newPin, code);
+  await set(ref(db, `lineages/${code}/meta`), { ...meta, pinHash: newHash, resetAt: new Date().toISOString() });
+  $("resetNewPinInput").value = "";
+  status("pinModalStatus", "✅ सत्यापन सफल! नया 6-अंकीय पिन सेव हो गया है। अब आप इस नए पिन से वंशावली खोल सकते हैं।");
+});
+
+async function refreshLineageBanner(){
+  if(!activeLineageId) return;
+  $("lineageInfoBar").classList.remove("hidden");
+  $("activeLineageCode").textContent = activeLineageId;
+  const metaSnap = await get(ref(db, `lineages/${activeLineageId}/meta`));
+  const meta = metaSnap.exists() ? metaSnap.val() : {};
+  $("recoveryInfoText").textContent = meta.pinHash ? "🔒 पिन व मोबाइल/ईमेल रिकवरी सक्रिय" : "⚠️ कृपया पिन व मोबाइल/ईमेल रिकवरी सेट करें";
+}
+
 const applyZoom = () => $("treeZoomInner").style.transform = `scale(${zoomLevel})`;
 $("zoomInBtn").addEventListener("click", ()=>{ zoomLevel = Math.min(1.5, +(zoomLevel+0.15).toFixed(2)); applyZoom(); });
 $("zoomOutBtn").addEventListener("click", ()=>{ zoomLevel = Math.max(0.65, +(zoomLevel-0.15).toFixed(2)); applyZoom(); });
 $("zoomResetBtn").addEventListener("click", ()=>{ zoomLevel = 1; applyZoom(); });
 
 $("clearTestBtn").addEventListener("click", async()=>{
-  if(!auth.currentUser) return;
+  if(!auth.currentUser || !activeLineageId) return;
   if(!confirm("क्या आप वाकई अभी तक डाला गया सारा परीक्षण (Test) डेटा मिटाकर बिल्कुल नई शुरुआत करना चाहते हैं?")) return;
-  await remove(ref(db, `users/${auth.currentUser.uid}/people`));
+  await remove(ref(db, `lineages/${activeLineageId}/people`));
   allPeople = {}; activeTreeRootId = null; renderSingleTree();
   alert("सभी परीक्षण रिकॉर्ड साफ़ कर दिए गए हैं। अब आप नए सिरे से वंशावली शुरू कर सकते हैं।");
 });
 
-/* अतिरिक्त योगदान बढ़ाने का फंक्शन */
 function openExtraContribModal(id){
   const p = allPeople[id]; if(!p) return;
   extraContribPersonId = id;
-  const currentAmt = Number(p.amount || 51);
-  $("extraPersonSummary").textContent = `सदस्य: ${p.name} | वर्तमान जमा राशि: ₹${currentAmt}`;
+  $("extraPersonSummary").textContent = `सदस्य: ${p.name} | वर्तमान जमा राशि: ₹${Number(p.amount || 51)}`;
   $("extraDonorName").value = p.contributor || "";
   $("extraAddAmount").value = 51;
   $("extraContribModal").classList.remove("hidden");
 }
 $("closeExtraModal").addEventListener("click", ()=>$("extraContribModal").classList.add("hidden"));
 $("confirmExtraBtn").addEventListener("click", async()=>{
-  if(!auth.currentUser || !extraContribPersonId) return;
+  if(!auth.currentUser || !activeLineageId || !extraContribPersonId) return;
   const p = allPeople[extraContribPersonId]; if(!p) return;
   const addVal = Number($("extraAddAmount").value || 0);
   const donor = val("extraDonorName") || p.contributor || "योगदानकर्ता";
   if(addVal < 1){ alert("कृपया कम से कम ₹1 अतिरिक्त राशि लिखें।"); return; }
   const newTotal = Number(p.amount || 51) + addVal;
   const updatedContrib = p.contributor && !p.contributor.includes(donor) ? `${p.contributor}, ${donor}` : donor;
-  await set(child(ref(db, `users/${auth.currentUser.uid}/people`), extraContribPersonId), {
-    ...p,
-    amount: newTotal,
-    contributor: updatedContrib,
-    paymentStatus: "भुगतान पूर्ण"
+  await set(child(ref(db, `lineages/${activeLineageId}/people`), extraContribPersonId), {
+    ...p, amount: newTotal, contributor: updatedContrib, paymentStatus: "भुगतान पूर्ण"
   });
   $("extraContribModal").classList.add("hidden");
   await loadPeople();
@@ -637,7 +737,7 @@ $("closeFormModal").addEventListener("click", ()=>$("formModal").classList.add("
 $("closeDetailModal").addEventListener("click", ()=>$("detailModal").classList.add("hidden"));
 
 $("personForm").addEventListener("submit", async e=>{
-  e.preventDefault(); if(!auth.currentUser) return;
+  e.preventDefault(); if(!auth.currentUser || !activeLineageId) return;
   const amt = Number($("amount").value || 0);
   if(amt < 51){
     status("formStatus", "नाम स्थायी करने के लिए न्यूनतम ₹51 राशि अनिवार्य है। आप ₹51 से अधिक भी दे सकते हैं।", true);
@@ -658,7 +758,7 @@ $("personForm").addEventListener("submit", async e=>{
       personPhotoPath: personPhotoPath || old.personPhotoPath || null, familyPhotoPath: familyPhotoPath || old.familyPhotoPath || null,
       createdAt: old.createdAt || new Date().toISOString()
     };
-    const peopleRef = ref(db, `users/${auth.currentUser.uid}/people`);
+    const peopleRef = ref(db, `lineages/${activeLineageId}/people`);
     if(editingId){ await set(child(peopleRef, editingId), record); }
     else {
       const newRef = push(peopleRef); await set(newRef, record);
@@ -673,8 +773,8 @@ $("personForm").addEventListener("submit", async e=>{
 });
 let fetchedTargetPeople = {};
 $("mergeBtn").addEventListener("click", ()=>{
-  if(!auth.currentUser) return;
-  $("myFamilyCode").value = auth.currentUser.uid;
+  if(!auth.currentUser || !activeLineageId) return;
+  $("myFamilyCode").value = activeLineageId;
   $("mergeStatus").classList.add("hidden");
   $("targetMatchZone").classList.add("hidden");
   $("mergeModal").classList.remove("hidden");
@@ -682,15 +782,15 @@ $("mergeBtn").addEventListener("click", ()=>{
 $("closeMergeModal").addEventListener("click", ()=>$("mergeModal").classList.add("hidden"));
 $("copyCodeBtn").addEventListener("click", ()=>{
   navigator.clipboard?.writeText($("myFamilyCode").value);
-  status("mergeStatus", "आपका परिवार कोड कॉपी हो गया है। इसे दूसरे परिवार को भेजें।");
+  status("mergeStatus", "आपकी वंशावली ID कॉपी हो गई है। इसे दूसरे परिवार को भेजें।");
 });
 $("fetchTargetBtn").addEventListener("click", async()=>{
-  const targetUid = val("targetUidInput");
-  if(!targetUid || targetUid === auth.currentUser.uid){
-    status("mergeStatus", "कृपया दूसरे परिवार का सही विलय कोड दर्ज करें।", true); return;
+  const targetId = val("targetUidInput").toUpperCase();
+  if(!targetId || targetId === activeLineageId){
+    status("mergeStatus", "कृपया दूसरे परिवार की सही वंशावली ID दर्ज करें।", true); return;
   }
-  const snap = await get(child(ref(db), `users/${targetUid}/people`));
-  if(!snap.exists()){ status("mergeStatus", "इस कोड पर कोई सुरक्षित वंशावली नहीं मिली।", true); return; }
+  const snap = await get(child(ref(db), `lineages/${targetId}/people`));
+  if(!snap.exists()){ status("mergeStatus", "इस वंशावली ID पर कोई सुरक्षित रिकॉर्ड नहीं मिला।", true); return; }
   fetchedTargetPeople = snap.val();
   const tSel = $("targetAncestorSelect"), mSel = $("myBranchRootSelect");
   tSel.innerHTML = ""; mSel.innerHTML = "";
@@ -704,12 +804,12 @@ $("fetchTargetBtn").addEventListener("click", async()=>{
   status("mergeStatus", "समान पूर्वज चुनें और सहमति हेतु विलय अनुरोध भेजें।");
 });
 $("sendMergeReqBtn").addEventListener("click", async()=>{
-  const targetUid = val("targetUidInput"), targetAncestorId = val("targetAncestorSelect"), myBranchId = val("myBranchRootSelect");
+  const targetId = val("targetUidInput").toUpperCase(), targetAncestorId = val("targetAncestorSelect"), myBranchId = val("myBranchRootSelect");
   const myPerson = allPeople[myBranchId], targetPerson = fetchedTargetPeople[targetAncestorId];
   if(!myPerson || !targetPerson) return;
-  const reqRef = push(ref(db, `mergeRequests/${targetUid}`));
+  const reqRef = push(ref(db, `mergeRequests/${targetId}`));
   await set(reqRef, {
-    fromUid: auth.currentUser.uid, fromFamily: myPerson.family || "परिवार", fromBranchName: myPerson.name,
+    fromLineageId: activeLineageId, fromFamily: myPerson.family || "परिवार", fromBranchName: myPerson.name,
     targetAncestorId, targetAncestorName: targetPerson.name, branchSnapshot: allPeople, myBranchRootId: myBranchId,
     createdAt: new Date().toISOString()
   });
@@ -717,31 +817,31 @@ $("sendMergeReqBtn").addEventListener("click", async()=>{
 });
 
 async function checkIncomingMerges(){
-  if(!auth.currentUser) return;
+  if(!auth.currentUser || !activeLineageId) return;
   const box = $("incomingMergeBox");
-  const snap = await get(ref(db, `mergeRequests/${auth.currentUser.uid}`));
+  const snap = await get(ref(db, `mergeRequests/${activeLineageId}`));
   if(!snap.exists()){ box.classList.add("hidden"); box.innerHTML = ""; return; }
   box.classList.remove("hidden"); box.innerHTML = "";
   Object.entries(snap.val()).forEach(([reqId, r])=>{
     const div = document.createElement("div"); div.className = "merge-alert";
-    div.innerHTML = `<div><b>🤝 साझा वंशावली सहमति अनुरोध:</b> "${r.fromFamily}" अपनी शाखा (<b>${r.fromBranchName}</b>) को आपके पूर्वज <b>${r.targetAncestorName}</b> से जोड़ना चाहता है।</div>`;
+    div.innerHTML = `<div><b>🤝 साझा वंशावली सहमति अनुरोध:</b> "${r.fromFamily}" (${r.fromLineageId || ""}) अपनी शाखा (<b>${r.fromBranchName}</b>) को आपके पूर्वज <b>${r.targetAncestorName}</b> से जोड़ना चाहता है।</div>`;
     const btnWrap = document.createElement("div"); btnWrap.style.cssText = "display:flex;gap:6px";
     const accBtn = document.createElement("button"); accBtn.type = "button"; accBtn.className = "secondary"; accBtn.textContent = "✅ सहमति दें व जोड़ें";
     accBtn.addEventListener("click", async()=>{
-      const peopleRef = ref(db, `users/${auth.currentUser.uid}/people`);
+      const peopleRef = ref(db, `lineages/${activeLineageId}/people`);
       const idMap = {};
       Object.entries(r.branchSnapshot || {}).forEach(([oldId])=>{ idMap[oldId] = push(peopleRef).key; });
       for(const [oldId, p] of Object.entries(r.branchSnapshot || {})){
         const newParent = oldId === r.myBranchRootId ? r.targetAncestorId : (idMap[p.primaryParentId] || "");
         await set(child(peopleRef, idMap[oldId]), { ...p, primaryParentId: newParent });
       }
-      await remove(ref(db, `mergeRequests/${auth.currentUser.uid}/${reqId}`));
+      await remove(ref(db, `mergeRequests/${activeLineageId}/${reqId}`));
       await loadPeople();
       alert("दोनों परिवारों की साझा वंशावली सफलतापूर्वक जुड़ गई है!");
     });
     const rejBtn = document.createElement("button"); rejBtn.type = "button"; rejBtn.className = "danger"; rejBtn.textContent = "अस्वीकार";
     rejBtn.addEventListener("click", async()=>{
-      await remove(ref(db, `mergeRequests/${auth.currentUser.uid}/${reqId}`));
+      await remove(ref(db, `mergeRequests/${activeLineageId}/${reqId}`));
       checkIncomingMerges();
     });
     btnWrap.appendChild(accBtn); btnWrap.appendChild(rejBtn); div.appendChild(btnWrap); box.appendChild(div);
@@ -906,7 +1006,7 @@ $("pdfDownloadBtn").addEventListener("click", ()=>{
   if(!entries.length) return;
   const rootP = allPeople[activeTreeRootId] || entries[0][1];
   let html = `<div style="font-family:Arial,sans-serif;border:3px solid #b8893d;padding:18px;border-radius:12px;background:#fffdf7">
-    <h1 style="text-align:center;color:#4a290e;margin:0">वंश धरोहर — ${rootP.family || "पारिवारिक वंशावली"}</h1>
+    <h1 style="text-align:center;color:#4a290e;margin:0">वंश धरोहर — ${rootP.family || "पारिवारिक वंशावली"} (${activeLineageId})</h1>
     <p style="text-align:center;color:#6e4722;margin:4px 0 14px">गाँव: ${rootP.village || "—"}, क्षेत्र: ${rootP.area || "—"} | प्रकृति: ${rootP.familySystem || "पितृसत्तात्मक"}</p><hr style="border:1px solid #d9be8f">`;
   entries.forEach(([,p], i)=>{
     const sym = religionSymbol(p.religion);
@@ -949,7 +1049,9 @@ function renderSearchList(){
 
 async function loadPeople(){
   if(!auth.currentUser) return;
-  const snap = await get(child(ref(db), `users/${auth.currentUser.uid}/people`));
+  await ensureLineageId();
+  await refreshLineageBanner();
+  const snap = await get(child(ref(db), `lineages/${activeLineageId}/people`));
   allPeople = snap.exists() ? snap.val() : {};
   renderSingleTree();
   await checkIncomingMerges();
@@ -958,18 +1060,19 @@ async function loadPeople(){
 onAuthStateChanged(auth, async user=>{
   if(user){
     $("loginStatus").textContent = t("loggedInAs") + (user.displayName || user.email);
-    $("loginBtn").classList.add("hidden"); $("mergeBtn").classList.remove("hidden");
-    $("pdfDownloadBtn").classList.remove("hidden"); $("logoutBtn").classList.remove("hidden");
-    $("toggleSearchBtn").classList.remove("hidden"); $("clearTestBtn").classList.remove("hidden");
-    $("familyTreePanel").classList.remove("hidden");
+    $("loginBtn").classList.add("hidden"); $("openPinModalBtn").classList.remove("hidden");
+    $("mergeBtn").classList.remove("hidden"); $("pdfDownloadBtn").classList.remove("hidden");
+    $("logoutBtn").classList.remove("hidden"); $("toggleSearchBtn").classList.remove("hidden");
+    $("clearTestBtn").classList.remove("hidden"); $("familyTreePanel").classList.remove("hidden");
     await loadPeople();
   } else {
     $("loginStatus").textContent = t("loginPrompt");
-    $("loginBtn").classList.remove("hidden"); $("mergeBtn").classList.add("hidden");
-    $("pdfDownloadBtn").classList.add("hidden"); $("logoutBtn").classList.add("hidden");
-    $("toggleSearchBtn").classList.add("hidden"); $("clearTestBtn").classList.add("hidden");
-    $("familyTreePanel").classList.add("hidden"); $("peopleRecordsPanel").classList.add("hidden");
-    $("incomingMergeBox").classList.add("hidden");
+    $("loginBtn").classList.remove("hidden"); $("openPinModalBtn").classList.add("hidden");
+    $("mergeBtn").classList.add("hidden"); $("pdfDownloadBtn").classList.add("hidden");
+    $("logoutBtn").classList.add("hidden"); $("toggleSearchBtn").classList.add("hidden");
+    $("clearTestBtn").classList.add("hidden"); $("familyTreePanel").classList.add("hidden");
+    $("peopleRecordsPanel").classList.add("hidden"); $("incomingMergeBox").classList.add("hidden");
+    $("lineageInfoBar").classList.add("hidden");
     allPeople = {};
   }
 });
