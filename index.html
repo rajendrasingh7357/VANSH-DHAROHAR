@@ -41,7 +41,8 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .photo-preview{max-width:140px;max-height:140px;display:inline-block;margin:8px 8px 0 0;border-radius:10px;object-fit:cover;border:1.5px solid #c9a66b}
 .photo-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .religion-bg{position:relative;isolation:isolate;border-radius:12px;overflow:hidden}
-.religion-bg:before{content:attr(data-symbol);position:absolute;inset:0;z-index:-1;display:flex;align-items:center;justify-content:center;font-size:clamp(75px,18vw,140px);font-weight:700;color:#9e7838;opacity:.09;pointer-events:none}.top-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:#fffdf7;border:1.5px solid #d9be8f;border-radius:12px;padding:9px 14px;margin-bottom:10px}
+.religion-bg:before{content:attr(data-symbol);position:absolute;inset:0;z-index:-1;display:flex;align-items:center;justify-content:center;font-size:clamp(75px,18vw,140px);font-weight:700;color:#9e7838;opacity:.09;pointer-events:none}
+  .top-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:#fffdf7;border:1.5px solid #d9be8f;border-radius:12px;padding:9px 14px;margin-bottom:10px}
 .top-bar-info{font-size:13px;font-weight:700;color:#5e3514}
 .top-bar-btns{display:flex;gap:6px;flex-wrap:wrap}
 .top-bar-btns button{padding:7px 10px;font-size:12.5px}
@@ -60,7 +61,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .gen-label{font-size:10px;font-weight:800;color:#593312;background:#fffaf0f0;border:1px solid #c4974b;padding:1.5px 8px;border-radius:12px;margin-bottom:4px;box-shadow:0 2px 4px #0000001a}
 .twigs-row{display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;gap:10px}
 .twig-unit{display:flex;flex-direction:column;align-items:center}
-.peepal-leaf{position:relative;z-index:3;width:112px;min-height:88px;margin:2px;padding:12px 10px 16px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5px;color:#3d220c;background:radial-gradient(ellipse at 38% 28%,#fffef9 0%,#f7e8c8 56%,#dcc086 94%,#c29a54 100%);border:0;clip-path:polygon(50% 0%,56% 8%,68% 16%,81% 26%,92% 39%,96% 51%,89% 64%,77% 76%,64% 85%,52% 100%,40% 88%,26% 80%,13% 69%,5% 56%,7% 43%,18% 29%,32% 19%,44% 10%);filter:drop-shadow(0 3px 5px #2e180580);cursor:pointer;text-align:center;line-height:1.15;transition:transform .15s ease}
+.peepal-leaf{position:relative;z-index:3;width:116px;min-height:94px;margin:2px;padding:11px 10px 15px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5px;color:#3d220c;background:radial-gradient(ellipse at 38% 28%,#fffef9 0%,#f7e8c8 56%,#dcc086 94%,#c29a54 100%);border:0;clip-path:polygon(50% 0%,56% 8%,68% 16%,81% 26%,92% 39%,96% 51%,89% 64%,77% 76%,64% 85%,52% 100%,40% 88%,26% 80%,13% 69%,5% 56%,7% 43%,18% 29%,32% 19%,44% 10%);filter:drop-shadow(0 3px 5px #2e180580);cursor:pointer;text-align:center;line-height:1.15;transition:transform .15s ease}
 .peepal-leaf:hover{transform:scale(1.08)}
 .peepal-leaf:before{content:"";position:absolute;left:50%;top:12%;height:78%;width:1.3px;background:linear-gradient(#b38642,#7a521d);opacity:.6;pointer-events:none}
 .peepal-leaf[data-gender="पुरुष"]{outline:1.8px solid #486b8a;outline-offset:-5px}
@@ -68,6 +69,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .peepal-leaf .l-sym{font-size:13px;font-weight:800;color:#734614;line-height:1;z-index:4}
 .peepal-leaf .l-name{font-size:11.5px;font-weight:800;color:#381e09;z-index:4;overflow-wrap:anywhere}
 .peepal-leaf .l-amt{font-size:9px;font-weight:800;color:#1b5e20;background:#e8f5e9f2;border:1px solid #81c784;padding:1px 6px;border-radius:10px;margin-top:1px;z-index:4}
+.peepal-leaf .l-donor{font-size:7.5px;font-weight:700;color:#4a2b12;max-width:92px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:4}
 .peepal-leaf .l-sub{font-size:8px;font-weight:700;color:#6e4920;background:#f2dfb8eb;padding:0.5px 6px;border-radius:10px;z-index:4}
 .peepal-leaf.blur-leaf{background:radial-gradient(ellipse at 35% 25%,#fffdf7eb,#f2e4c7d9 58%,#d9c196c4 100%);opacity:.94;filter:drop-shadow(0 3px 5px #2e180560)}
 .peepal-leaf.blur-leaf:hover{opacity:1}
@@ -82,7 +84,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
   .row,.row-3,.photo-row{grid-template-columns:1fr}
   .real-tree-stage{min-height:580px;padding:95px 4px 20px}
   .canopy-zone{min-height:310px;padding-bottom:75px}
-  .peepal-leaf{width:98px;min-height:78px;padding:11px 8px 13px}
+  .peepal-leaf{width:102px;min-height:84px;padding:10px 8px 13px}
 }
 @media print{
   body *{visibility:hidden}
@@ -90,7 +92,8 @@ button:disabled{opacity:.6;cursor:not-allowed}
   #pdfPrintArea{position:fixed;left:0;top:0;width:100%;background:#fff;padding:16px}
 }
 </style>
-</head><body>
+</head>
+<body>
 <header>
   <h1 id="hdrTitle">वंश धरोहर</h1>
   <p id="hdrSub">अपने पुरखों का इतिहास स्थायी रूप से सुरक्षित करें</p>
@@ -160,7 +163,28 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </section>
 </main>
 
-<!-- वंशावली ID व पिन प्रबंधन / पिन भूलने पर मोबाइल व ईमेल रीसेट मॉडल -->
+<footer style="max-width:760px;margin:20px auto 30px;padding:14px 12px;text-align:center;border-top:1.5px solid #d9be8f;color:#5e3514;font-size:13px">
+  <div style="font-weight:800;margin-bottom:6px">वंश धरोहर — डिजिटल पारिवारिक अभिलेखागार</div>
+  <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:8px">
+    <a href="#policy" data-policy="privacy" class="policy-link" style="color:#784819;font-weight:700;text-decoration:underline">Privacy Policy</a>
+    <span>|</span>
+    <a href="#policy" data-policy="terms" class="policy-link" style="color:#784819;font-weight:700;text-decoration:underline">Terms &amp; Conditions</a>
+    <span>|</span>
+    <a href="#policy" data-policy="refund" class="policy-link" style="color:#784819;font-weight:700;text-decoration:underline">Refund &amp; Cancellation Policy</a>
+    <span>|</span>
+    <a href="#policy" data-policy="contact" class="policy-link" style="color:#784819;font-weight:700;text-decoration:underline">Contact Us</a>
+  </div>
+  <div style="font-size:12px;color:#7a6044">© 2026 Vansh Dharohar. All Rights Reserved.</div>
+</footer>
+
+<div class="modal-backdrop hidden" id="legalModal">
+  <div class="modal-card">
+    <button type="button" class="modal-close" id="closeLegalModal">बंद करें ✕</button>
+    <h2 id="legalModalTitle">नीति विवरण</h2>
+    <div id="legalModalBody" style="font-size:14px;line-height:1.65;color:#3d2410"></div>
+  </div>
+</div>
+
 <div class="modal-backdrop hidden" id="pinAccessModal">
   <div class="modal-card" style="max-width:520px">
     <button type="button" class="modal-close" id="closePinModal">बंद करें ✕</button>
@@ -205,7 +229,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </div>
 </div>
 
-<!-- अतिरिक्त योगदान बढ़ाने का मॉडल -->
 <div class="modal-backdrop hidden" id="extraContribModal">
   <div class="modal-card" style="max-width:440px">
     <button type="button" class="modal-close" id="closeExtraModal">रद्द करें ✕</button>
@@ -219,7 +242,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </div>
 </div>
 
-<!-- साझा वंश विलय मॉडल -->
 <div class="modal-backdrop hidden" id="mergeModal">
   <div class="modal-card">
     <button type="button" class="modal-close" id="closeMergeModal">बंद करें ✕</button>
@@ -246,7 +268,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </div>
 </div>
 
-<!-- ₹5 वंशावली PDF मॉडल -->
 <div class="modal-backdrop hidden" id="pdfModal">
   <div class="modal-card">
     <button type="button" class="modal-close" id="closePdfModal">बंद करें ✕</button>
@@ -263,7 +284,8 @@ button:disabled{opacity:.6;cursor:not-allowed}
     <button type="button" class="modal-close" id="closeDetailModal">बंद करें ✕</button>
     <div id="detailModalBody"></div>
   </div>
-</div><div class="modal-backdrop hidden" id="formModal">
+</div>
+<div class="modal-backdrop hidden" id="formModal">
   <div class="modal-card">
     <button type="button" class="modal-close" id="closeFormModal">रद्द करें ✕</button>
     <h2 id="formModalTitle">वंश विवरण दर्ज करें</h2>
@@ -359,7 +381,8 @@ button:disabled{opacity:.6;cursor:not-allowed}
     </form>
     <div id="formStatus" class="status hidden"></div>
   </div>
-</div><script type="module">
+</div>
+<script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { getDatabase, ref, push, set, get, child, remove } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
@@ -391,10 +414,9 @@ let currentLang = localStorage.getItem("vansh_lang") || "hi";
 let activeLineageId = localStorage.getItem("vansh_active_lineage") || "";
 let allPeople = {}, activeTreeRootId = null, editingId = null, pendingAncestorForId = null, extraContribPersonId = null, personFile = null, familyFile = null, zoomLevel = 1;
 const $ = id => document.getElementById(id);
-const val = id => $(id) ? $(id).value.trim() : "";
+const val = id => $(id) ?$(id).value.trim() : "";
 const status = (id, msg, err=false) => { const el = $(id); el.textContent = msg; el.classList.remove("hidden"); el.style.background = err ? "#fbe5df" : "#f7ecd6"; };
 
-/* सदस्य क्रम (1st -> ₹11, 2nd -> ₹21, 3rd -> ₹51, 4th+ -> ₹101) के अनुसार न्यूनतम शुल्क */
 function getRequiredMinFee(memberIndex1Based){
   if(memberIndex1Based <= 1) return 11;
   if(memberIndex1Based === 2) return 21;
@@ -486,8 +508,7 @@ function applyLanguage(lang){
     lblFPhoto:"lblFPhoto", lblNotes:"lblNotes", payBoxTitle:"payBoxTitle", lblContrib:"lblContrib",
     lblPayStat:"lblPayStat", lblConsent:"lblConsent", saveBtn:"saveBtn"
   };
-  Object.entries(map).forEach(([elId, key])=>{ if($(elId)) $(elId).textContent = t(key); });
-  $("loginStatus").textContent = auth.currentUser ? (t("loggedInAs") + (auth.currentUser.displayName || auth.currentUser.email)) : t("loginPrompt");
+  Object.entries(map).forEach(([elId, key])=>{ if($(elId)) $(elId).textContent = t(key); });$("loginStatus").textContent = auth.currentUser ? (t("loggedInAs") + (auth.currentUser.displayName || auth.currentUser.email)) : t("loginPrompt");
   if(Object.keys(allPeople).length) renderSingleTree();
 }
 $("languageSelect").addEventListener("change", e=>applyLanguage(e.target.value));
@@ -535,7 +556,8 @@ $("loginBtn").addEventListener("click", async()=>{
   }
 });
 $("logoutBtn").addEventListener("click", ()=>signOut(auth));
-try{ await getRedirectResult(auth); }catch(e){}async function hashPin(pin, salt){
+try{ await getRedirectResult(auth); }catch(e){}
+  async function hashPin(pin, salt){
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${salt}:${pin}`));
   return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
 }
@@ -773,6 +795,7 @@ $("personForm").addEventListener("submit", async e=>{
       ishtDevta: val("religion")==="हिन्दू" ? val("ishtDevta") : "", kuldevi: val("religion")==="हिन्दू" ? val("kuldevi") : "", kuldevta: val("religion")==="हिन्दू" ? val("kuldevta") : "",
       tradition: val("tradition"), caste: val("caste"), subCaste: val("subCaste"), notes: val("notes"), contributor: val("contributor"),
       amount: amt, paymentStatus: val("paymentStatus"), primaryParentId: val("primaryParentId"),
+      sourceLineageId: old.sourceLineageId || activeLineageId, sourceFamily: old.sourceFamily || val("family"),
       personPhotoPath: personPhotoPath || old.personPhotoPath || null, familyPhotoPath: familyPhotoPath || old.familyPhotoPath || null,
       createdAt: old.createdAt || new Date().toISOString()
     };
@@ -788,7 +811,8 @@ $("personForm").addEventListener("submit", async e=>{
     $("formModal").classList.add("hidden"); await loadPeople();
   } catch(err){ status("formStatus", "त्रुटि: " + err.message, true); }
   finally{ btn.disabled=false; btn.textContent=t("saveBtn"); }
-});let fetchedTargetPeople = {};
+});
+  let fetchedTargetPeople = {};
 $("mergeBtn").addEventListener("click", ()=>{
   if(!auth.currentUser || !activeLineageId) return;
   $("myFamilyCode").value = activeLineageId;
@@ -812,7 +836,7 @@ $("fetchTargetBtn").addEventListener("click", async()=>{
   const tSel = $("targetAncestorSelect"), mSel = $("myBranchRootSelect");
   tSel.innerHTML = ""; mSel.innerHTML = "";
   Object.entries(fetchedTargetPeople).forEach(([id,p])=>{
-    const o = document.createElement("option"); o.value = id; o.textContent = `${p.name} (पिता: ${p.father||"—"}, गाँव: ${p.village||"—"})`; tSel.appendChild(o);
+    const o = document.createElement("option"); o.value = id; o.textContent = `${p.name} (गाँव: ${p.village||"—"})`; tSel.appendChild(o);
   });
   Object.entries(allPeople).forEach(([id,p])=>{
     const o = document.createElement("option"); o.value = id; o.textContent = `${p.name} (${p.family||"शाखा"})`; mSel.appendChild(o);
@@ -850,7 +874,12 @@ async function checkIncomingMerges(){
       Object.entries(r.branchSnapshot || {}).forEach(([oldId])=>{ idMap[oldId] = push(peopleRef).key; });
       for(const [oldId, p] of Object.entries(r.branchSnapshot || {})){
         const newParent = oldId === r.myBranchRootId ? r.targetAncestorId : (idMap[p.primaryParentId] || "");
-        await set(child(peopleRef, idMap[oldId]), { ...p, primaryParentId: newParent });
+        await set(child(peopleRef, idMap[oldId]), {
+          ...p,
+          primaryParentId: newParent,
+          sourceLineageId: p.sourceLineageId || r.fromLineageId || "",
+          sourceFamily: p.sourceFamily || r.fromFamily || ""
+        });
       }
       await remove(ref(db, `mergeRequests/${activeLineageId}/${reqId}`));
       await loadPeople();
@@ -867,9 +896,31 @@ async function checkIncomingMerges(){
 
 async function openPersonDetails(id){
   const p = allPeople[id]; if(!p) return;
+  const isLinkedExternal = Boolean(p.sourceLineageId && p.sourceLineageId !== activeLineageId);
   const body = $("detailModalBody"), sys = p.familySystem || "पितृसत्तात्मक", sym = religionSymbol(p.religion);
+
+  if(isLinkedExternal){
+    body.innerHTML = `
+      <div class="person-box religion-bg" data-symbol="${sym}">
+        <div class="actions" style="margin-top:0;margin-bottom:10px">
+          <button type="button" class="green-btn" id="modalExtraBtn">${t("extraBtn")}</button>
+        </div>
+        <h2 style="margin-bottom:4px">${sym ? sym+" " : ""}${p.name}</h2>
+        <span class="badge">🤝 साझा जुड़ी हुई शाखा (${p.sourceFamily || p.family || "संबंधित परिवार"})</span>
+        <span class="badge">${p.paymentStatus || "भुगतान पूर्ण"} (₹${p.amount || 11})</span>
+        <p><b>योगदानकर्ता:</b> ${p.contributor || "—"}</p>
+        <div class="status" style="margin-top:10px">🔒 <b>पारिवारिक गोपनीयता सुरक्षित:</b> यह सदस्य दूसरे परिवार की वंशावली से जुड़ा है। यहाँ केवल वृक्ष पर इनका नाम व वंश-संबंध दिखाई देगा; अंदर की व्यक्तिगत जानकारी केवल मूल परिवार की वंशावली ID संचालक ही देख सकते हैं।</div>
+      </div>`;
+    $("detailModal").classList.remove("hidden");
+    $("modalExtraBtn").addEventListener("click", ()=>{ $("detailModal").classList.add("hidden"); openExtraContribModal(id); });
+    return;
+  }
+
   body.innerHTML = `
     <div class="person-box religion-bg" data-symbol="${sym}">
+      <div class="actions" style="margin-top:0;margin-bottom:12px">
+        <button type="button" class="green-btn" id="modalExtraBtn">${t("extraBtn")}</button>
+      </div>
       <h2 style="margin-bottom:4px">${sym ? sym+" " : ""}${p.name}</h2>
       <span class="badge">${sys}</span><span class="badge">${p.paymentStatus || "भुगतान पूर्ण"} (₹${p.amount || 11})</span>
       <p><b>गाँव / क्षेत्र:</b> ${p.village || ""}, ${p.area || ""} | <b>परिवार:</b> ${p.family || ""}</p>
@@ -890,7 +941,6 @@ async function openPersonDetails(id){
       <p><b>योगदानकर्ता:</b> ${p.contributor || "—"} (कुल जमा: ₹${p.amount || 11})</p>
       <div id="modalPhotos"></div>
       <div class="actions">
-        <button type="button" class="green-btn" id="modalExtraBtn">${t("extraBtn")}</button>
         <button type="button" class="secondary" id="modalEditBtn">${t("editBtn")}</button>
       </div>
     </div>`;
@@ -909,11 +959,11 @@ function createSolidLeaf(id, p){
   const amtBadge = (p.paymentStatus === "भुगतान पूर्ण" || Number(p.amount) >= 11)
     ? `<span class="l-amt">${t("paidAmt")}${p.amount || 11}</span>`
     : `<span class="l-sub">${t("viewDetails")}</span>`;
-  btn.innerHTML = `<span class="l-sym">${sym}</span><span class="l-name">${p.name}</span>${amtBadge}`;
+  const donorTag = p.contributor ? `<span class="l-donor" title="${p.contributor}">🙏 ${p.contributor}</span>` : "";
+  btn.innerHTML = `<span class="l-sym">${sym}</span><span class="l-name">${p.name}</span>${amtBadge}${donorTag}`;
   btn.addEventListener("click", ()=>openPersonDetails(id)); return btn;
 }
-
-function createBlurredLeaf(labelName, tagText, religion, onClick){
+  function createBlurredLeaf(labelName, tagText, religion, onClick){
   const btn = document.createElement("button"); btn.type = "button"; btn.className = "peepal-leaf blur-leaf";
   const sym = religionSymbol(religion);
   btn.innerHTML = `${sym ? `<span class="l-sym">${sym}</span>` : ""}<span class="l-name">${labelName}</span><span class="l-tag">＋ ${tagText}</span>`;
@@ -1026,9 +1076,13 @@ $("pdfDownloadBtn").addEventListener("click", ()=>{
     <h1 style="text-align:center;color:#4a290e;margin:0">वंश धरोहर — ${rootP.family || "पारिवारिक वंशावली"} (${activeLineageId})</h1>
     <p style="text-align:center;color:#6e4722;margin:4px 0 14px">गाँव: ${rootP.village || "—"}, क्षेत्र: ${rootP.area || "—"} | प्रकृति: ${rootP.familySystem || "पितृसत्तात्मक"}</p><hr style="border:1px solid #d9be8f">`;
   entries.forEach(([,p], i)=>{
+    if(p.sourceLineageId && p.sourceLineageId !== activeLineageId){
+      html += `<div style="border-bottom:1px solid #e6d3ad;padding:8px 0"><b>${i+1}. ${p.name}</b> — <i>साझा जुड़ी शाखा (${p.sourceFamily || "संबंधित परिवार"} — व्यक्तिगत विवरण गोपनीय)</i></div>`;
+      return;
+    }
     const sym = religionSymbol(p.religion);
     html += `<div style="border-bottom:1px solid #e6d3ad;padding:8px 0">
-      <b>${i+1}. ${sym} ${p.name}</b> (${p.gender || ""}) — <span style="color:#1b5e20">₹${p.amount || 11} (${p.paymentStatus || "स्थायी"})</span><br>
+      <b>${i+1}. ${sym} ${p.name}</b> (${p.gender || ""}) — <span style="color:#1b5e20">₹${p.amount || 11} (${p.paymentStatus || "स्थायी"})</span> | योगदानकर्ता: ${p.contributor || "—"}<br>
       <small>पिता: ${p.father || "—"} | माता: ${p.mother || "—"} | जीवनसाथी: ${p.spouses || "—"}</small><br>
       ${p.sons ? `<small>पुत्र: ${p.sons.replace(/\n/g,", ")}</small><br>` : ""}
       ${p.daughters ? `<small>पुत्रियाँ: ${p.daughters.replace(/\n/g,", ")}</small><br>` : ""}
@@ -1058,7 +1112,7 @@ function renderSearchList(){
   const q = val("searchQuery").toLowerCase(), list = $("peopleList"); list.innerHTML = "";
   Object.entries(allPeople).filter(([,p])=>!q || (p.name||"").toLowerCase().includes(q)).forEach(([id,p])=>{
     const b = document.createElement("button"); b.type = "button"; b.className = "secondary"; b.style.cssText = "width:100%;margin:4px 0;text-align:left";
-    b.textContent = `${religionSymbol(p.religion)} ${p.name} — ₹${p.amount || 11} (${p.family || ""})`;
+    b.textContent = `${religionSymbol(p.religion)} ${p.name} — ₹${p.amount || 11} (${p.contributor || ""})`;
     b.addEventListener("click", ()=>{ $("peopleRecordsPanel").classList.add("hidden"); openPersonDetails(id); });
     list.appendChild(b);
   });
@@ -1073,6 +1127,60 @@ async function loadPeople(){
   renderSingleTree();
   await checkIncomingMerges();
 }
+
+const LEGAL_DOCS = {
+  privacy: {
+    title: "Privacy Policy (गोपनीयता नीति)",
+    html: `
+      <p><b>प्रभावी तिथि:</b> दिसम्बर 2026</p>
+      <p><b>1. एकत्रित की जाने वाली जानकारी:</b> "वंश धरोहर" (Vansh Dharohar) केवल उपयोगकर्ता की सहमति से वंशावली निर्माण हेतु आवश्यक विवरण (जैसे नाम, माता-पिता/संतान के नाम, गाँव/क्षेत्र, धर्म/कुल परंपरा तथा स्वेच्छा से अपलोड की गई पारिवारिक तस्वीरें) संग्रहीत करता है।</p>
+      <p><b>2. डेटा सुरक्षा एवं पारिवारिक गोपनीयता:</b> प्रत्येक वंशावली एक अद्वितीय वंशावली ID और उपयोगकर्ता द्वारा निर्धारित 6-अंकीय पिन से सुरक्षित रहती है। दो वंशावलियों के जुड़ने पर भी दूसरे परिवार को केवल वृक्ष पर नाम दिखाई देते हैं; आंतरिक विवरण मूल परिवार की ID संचालक के पास ही सुरक्षित रहता है।</p>
+      <p><b>3. भुगतान सुरक्षा:</b> ऑनलाइन भुगतान (UPI / कार्ड / नेटबैंकिंग) अधिकृत पेमेंट गेटवे (Razorpay) के सुरक्षित एन्क्रिप्टेड माध्यम से संसाधित होते हैं। हम अपने सर्वर पर किसी भी बैंक खाते, कार्ड या UPI पिन का विवरण संग्रहीत नहीं करते हैं।</p>
+    `
+  },
+  terms: {
+    title: "Terms & Conditions (नियम एवं शर्तें)",
+    html: `
+      <p><b>1. सेवा का उद्देश्य:</b> "वंश धरोहर" परिवारों को अपने पूर्वजों और पीढ़ियों का डिजिटल अभिलेख सुरक्षित रखने तथा PDF के रूप में डाउनलोड करने की सुविधा प्रदान करता है।</p>
+      <p><b>2. पारिवारिक सहमति एवं सटीकता:</b> उपयोगकर्ता यह सुनिश्चित करने के लिए स्वयं उत्तरदायी है कि वह जिस व्यक्ति का नाम या विवरण वंशावली में दर्ज कर रहा है, उसके लिए उसके पास पारिवारिक सहमति है और जानकारी सही है।</p>
+      <p><b>3. क्रमिक अभिलेख शुल्क:</b> डिजिटल अभिलेख रखरखाव हेतु वंशावली में प्रथम सदस्य के लिए न्यूनतम ₹11, द्वितीय के लिए ₹21, तृतीय के लिए ₹51 तथा चतुर्थ व आगामी सदस्यों के लिए न्यूनतम ₹101 (अधिक स्वेच्छानुसार) तथा संपूर्ण वंशावली PDF डाउनलोड हेतु ₹5 शुल्क निर्धारित है।</p>
+    `
+  },
+  refund: {
+    title: "Refund & Cancellation Policy (धनवापसी एवं निरस्तीकरण नीति)",
+    html: `
+      <p><b>1. डिजिटल सेवा की प्रकृति:</b> वंशावली में नाम का स्थायी अभिलेखन तथा PDF डाउनलोड तत्काल डिजिटल सेवाएँ हैं। अतः सेवा सफलतापूर्वक पूर्ण हो जाने के बाद शुल्क वापस (Refund) नहीं किया जाएगा।</p>
+      <p><b>2. असफल या दोहरे भुगतान (Failed / Duplicate Transactions):</b> यदि तकनीकी त्रुटि के कारण किसी उपयोगकर्ता के खाते से राशि कट जाती है और वंशावली में नाम दर्ज नहीं होता है, या एक ही प्रविष्टि के लिए दो बार भुगतान हो जाता है, तो शिकायत प्राप्त होने के <b>5 से 7 कार्यदिवसों (Working Days)</b> के भीतर पूरी राशि मूल भुगतान माध्यम में वापस कर दी जाएगी।</p>
+      <p><b>3. सहायता हेतु संपर्क:</b> भुगतान संबंधी किसी भी समस्या के लिए ट्रांज़ैक्शन ID और वंशावली ID के साथ हमारे Contact Us विवरण पर संपर्क करें।</p>
+    `
+  },
+  contact: {
+    title: "Contact Us (संपर्क विवरण)",
+    html: `
+      <p>किसी भी तकनीकी सहायता, डेटा सुधार या भुगतान संबंधी प्रश्न के लिए नीचे दिए गए विवरण पर संपर्क करें:</p>
+      <div class="person-box" style="background:#f9f1e0">
+        <p><b>प्लेटफ़ॉर्म नाम:</b> वंश धरोहर (Vansh Dharohar)</p>
+        <p><b>संचालक (Proprietor):</b> [यहाँ पत्नी का पूरा नाम लिखें]</p>
+        <p><b>पता:</b> [गाँव / शहर, तहसील, जिला, राजस्थान — पिनकोड]</p>
+        <p><b>सहायता ईमेल:</b> [यहाँ Razorpay में दिया जाने वाला ईमेल लिखें]</p>
+        <p><b>सहायता मोबाइल / WhatsApp:</b> +91-[यहाँ संपर्क नंबर लिखें]</p>
+        <p><b>कार्य समय:</b> सोमवार से शनिवार, प्रातः 10:00 बजे से सायं 6:00 बजे तक</p>
+      </div>
+    `
+  }
+};
+
+document.querySelectorAll(".policy-link").forEach(link=>{
+  link.addEventListener("click", e=>{
+    e.preventDefault();
+    const doc = LEGAL_DOCS[link.dataset.policy];
+    if(!doc) return;
+    $("legalModalTitle").textContent = doc.title;
+    $("legalModalBody").innerHTML = doc.html;
+    $("legalModal").classList.remove("hidden");
+  });
+});
+$("closeLegalModal").addEventListener("click", ()=>$("legalModal").classList.add("hidden"));
 
 onAuthStateChanged(auth, async user=>{
   if(user){
